@@ -1,0 +1,215 @@
+VERSION "2.0_BODY_CANFD_SubNetwork"
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIG_VALTYPE_VAL_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: CGW BCM_ZCU PEPS TPMS SRS
+
+BO_ 83 CGW_BODY_NM_Frame: 8 CGW
+ SG_ CGW_NM_SourceNodeID : 7|8@0+ (1,0) [0|255] "" BCM_ZCU,PEPS,TPMS,SRS
+ SG_ CGW_NM_RepeatMsgReq : 8|1@0+ (1,0) [0|1] "" BCM_ZCU,PEPS,TPMS,SRS
+ SG_ CGW_NM_ActiveWakeup : 12|1@0+ (1,0) [0|1] "" BCM_ZCU,PEPS
+ SG_ CGW_WakeupReason : 23|8@0+ (1,0) [0|255] "" BCM_ZCU,PEPS
+
+BO_ 99 CGW_BODY_SysMode_100ms: 16 CGW
+ SG_ CGW_Sync_Checksum : 7|8@0+ (1,0) [0|255] "" BCM_ZCU,PEPS,SRS
+ SG_ CGW_Sync_AliveCnt : 11|4@0+ (1,0) [0|15] "" BCM_ZCU,PEPS,SRS
+ SG_ CGW_VehPowerMode : 14|3@0+ (1,0) [0|7] "" BCM_ZCU,PEPS,TPMS,SRS
+ SG_ CGW_VehUsageMode : 19|4@0+ (1,0) [0|15] "" BCM_ZCU,PEPS
+ SG_ CGW_OTA_GlobalSts : 22|3@0+ (1,0) [0|7] "" BCM_ZCU,PEPS,TPMS,SRS
+ SG_ CGW_SecOC_FreshnessVal : 39|16@0+ (1,0) [0|65535] "" BCM_ZCU,PEPS
+
+BO_ 138 CGW_Routed_FastDyn_To_BODY_20ms: 24 CGW
+ SG_ GW_BD_Checksum : 7|8@0+ (1,0) [0|255] "" BCM_ZCU,PEPS,TPMS,SRS
+ SG_ GW_BD_RollingCnt : 11|4@0+ (1,0) [0|15] "" BCM_ZCU,PEPS,TPMS,SRS
+ SG_ GW_VCU_ActGearPos : 14|3@0+ (1,0) [0|7] "" BCM_ZCU,PEPS
+ SG_ GW_VCU_BrakePedalPressed : 15|1@0+ (1,0) [0|1] "" BCM_ZCU,PEPS
+ SG_ GW_VCU_BrakeLightReq_Regen : 16|1@0+ (1,0) [0|1] "" BCM_ZCU
+ SG_ GW_ESP_BrakeLightReq : 17|1@0+ (1,0) [0|1] "" BCM_ZCU
+ SG_ GW_ESP_AEB_DecelActive : 18|1@0+ (1,0) [0|1] "" BCM_ZCU,SRS
+ SG_ GW_ADAS_PreCrashBeltReq : 19|1@0+ (1,0) [0|1] "" SRS,BCM_ZCU
+ SG_ GW_ADAS_TurnLightCtrlReq : 22|3@0+ (1,0) [0|7] "" BCM_ZCU
+ SG_ GW_ADAS_HazardLightReq : 23|1@0+ (1,0) [0|1] "" BCM_ZCU
+ SG_ GW_ADAS_IHBC_HighBeamReq : 25|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ GW_ADAS_ADS_BlueLightReq : 26|1@0+ (1,0) [0|1] "" BCM_ZCU
+ SG_ GW_ADAS_DOW_LeftWarn : 29|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ GW_ADAS_DOW_RightWarn : 31|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ GW_ESP_VehSpeed : 39|16@0+ (0.01,0) [0|350] "km/h" BCM_ZCU,PEPS,TPMS,SRS
+ SG_ GW_ESP_LongAccel : 55|16@0- (0.001,0) [-20|20] "m/s2" SRS,BCM_ZCU
+ SG_ GW_ESP_LatAccel : 71|16@0- (0.001,0) [-20|20] "m/s2" SRS
+ SG_ GW_ESP_YawRate : 87|16@0- (0.01,0) [-150|150] "deg/s" SRS
+ SG_ GW_EPS_SteerWheelAngle : 103|16@0- (0.1,0) [-900|900] "deg" BCM_ZCU
+
+BO_ 152 CGW_Routed_CabinRemote_50ms: 16 CGW
+ SG_ GW_BMS_ThermalRunawayWarn : 1|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ GW_BMS_ChargingState : 5|4@0+ (1,0) [0|15] "" BCM_ZCU
+ SG_ GW_APA_FoldMirrorReq : 7|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ GW_IVI_CentralLockReq : 9|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ GW_IVI_TrunkCtrlReq : 11|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ GW_IVI_ChgPortCapReq : 14|3@0+ (1,0) [0|7] "" BCM_ZCU
+ SG_ GW_IVI_SentryModeReq : 17|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ GW_IVI_SpoilerModeReq : 20|3@0+ (1,0) [0|7] "" BCM_ZCU
+ SG_ GW_TBOX_RemoteLockCmd : 22|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ GW_TBOX_RemoteFlashHorn : 25|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ GW_TBOX_RemoteWinVent : 27|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ GW_IVI_SeatHeatVent_FL : 31|4@0- (1,0) [-3|3] "" BCM_ZCU
+ SG_ GW_IVI_WinPosReq_All : 39|8@0+ (1,0) [0|100] "%" BCM_ZCU
+ SG_ GW_IVI_EC_RoofDimReq : 47|8@0+ (1,0) [0|100] "%" BCM_ZCU
+ SG_ GW_IVI_AmbientColorReq : 55|8@0+ (1,0) [0|255] "%" BCM_ZCU
+ SG_ GW_IVI_AmbientBrightReq : 63|8@0+ (1,0) [0|100] "%" BCM_ZCU
+
+BO_ 640 BCM_ZCU_Doors_Windows_50ms: 24 BCM_ZCU
+ SG_ BCM_DW_Checksum : 7|8@0+ (1,0) [0|255] "" PEPS,CGW
+ SG_ BCM_DW_RollingCnt : 11|4@0+ (1,0) [0|15] "" PEPS,CGW
+ SG_ BCM_CentralLockSts : 13|2@0+ (1,0) [0|3] "" PEPS,CGW
+ SG_ BCM_DoorAjar_FL : 14|1@0+ (1,0) [0|1] "" PEPS,CGW
+ SG_ BCM_DoorAjar_FR : 15|1@0+ (1,0) [0|1] "" PEPS,CGW
+ SG_ BCM_DoorAjar_RL : 16|1@0+ (1,0) [0|1] "" PEPS,CGW
+ SG_ BCM_DoorAjar_RR : 17|1@0+ (1,0) [0|1] "" PEPS,CGW
+ SG_ BCM_FrontHoodAjar : 18|1@0+ (1,0) [0|1] "" CGW
+ SG_ BCM_RearTrunkAjar : 19|1@0+ (1,0) [0|1] "" PEPS,CGW
+ SG_ BCM_ChgPortCapSts_AC : 21|2@0+ (1,0) [0|3] "" CGW
+ SG_ BCM_ChgPortCapSts_DC : 23|2@0+ (1,0) [0|3] "" CGW
+ SG_ BCM_FlushHandleSts_FL : 25|2@0+ (1,0) [0|3] "" PEPS,CGW
+ SG_ BCM_MirrorFoldSts_L : 35|2@0+ (1,0) [0|3] "" CGW
+ SG_ BCM_AntiTheftAlarmSts : 40|3@0+ (1,0) [0|7] "" PEPS,CGW
+ SG_ BCM_SentryModeCamTrig : 41|1@0+ (1,0) [0|1] "" CGW
+ SG_ BCM_WinPos_FL : 63|8@0+ (0.5,0) [0|100] "%" CGW
+ SG_ BCM_WinPos_FR : 71|8@0+ (0.5,0) [0|100] "%" CGW
+ SG_ BCM_EC_RoofDimmingLevel : 87|8@0+ (1,0) [0|100] "%" CGW
+ SG_ BCM_ActiveSpoilerPos : 95|8@0+ (1,0) [0|100] "%" CGW
+ SG_ BCM_12V_BattSOC : 103|8@0+ (0.5,0) [0|100] "%" CGW
+ SG_ BCM_12V_BattVolt : 111|8@0+ (0.1,0) [0|25.5] "V" CGW
+
+BO_ 642 BCM_ZCU_Lights_Wipers_50ms: 24 BCM_ZCU
+ SG_ BCM_LW_Checksum : 7|8@0+ (1,0) [0|255] "" CGW
+ SG_ BCM_LW_RollingCnt : 11|4@0+ (1,0) [0|15] "" CGW
+ SG_ BCM_LightSwitchPos : 14|3@0+ (1,0) [0|7] "" CGW
+ SG_ BCM_TurnLightSts_L : 15|1@0+ (1,0) [0|1] "" CGW
+ SG_ BCM_TurnLightSts_R : 16|1@0+ (1,0) [0|1] "" CGW
+ SG_ BCM_HazardLightSts : 17|1@0+ (1,0) [0|1] "" CGW
+ SG_ BCM_LowBeamSts : 20|1@0+ (1,0) [0|1] "" CGW
+ SG_ BCM_HighBeamSts : 21|1@0+ (1,0) [0|1] "" CGW
+ SG_ BCM_ADB_MatrixBeamAct : 23|2@0+ (1,0) [0|3] "" CGW
+ SG_ BCM_BrakeLightActSts : 25|1@0+ (1,0) [0|1] "" CGW
+ SG_ BCM_ADS_BlueLightSts : 27|1@0+ (1,0) [0|1] "" CGW
+ SG_ BCM_TurnStalkInput : 30|3@0+ (1,0) [0|7] "" CGW
+ SG_ BCM_FrontWiperSts : 34|3@0+ (1,0) [0|7] "" CGW
+ SG_ BCM_RainFallIntensity : 47|8@0+ (1,0) [0|100] "%" CGW
+ SG_ BCM_SolarIrradiance_L : 55|16@0+ (1,0) [0|1500] "W/m2" CGW
+ SG_ BCM_DriverSeatOccupySts : 81|2@0+ (1,0) [0|3] "" SRS,CGW
+ SG_ BCM_PassSeatOccupySts : 83|2@0+ (1,0) [0|3] "" SRS,CGW
+ SG_ BCM_SeatHeatVentLvl_FL : 87|4@0- (1,0) [-3|3] "" CGW
+ SG_ BCM_AmbientLightColorIdx : 111|8@0+ (1,0) [0|255] "" CGW
+
+BO_ 656 PEPS_DigitalKey_Auth_50ms: 16 PEPS
+ SG_ PEPS_Checksum : 7|8@0+ (1,0) [0|255] "" BCM_ZCU,CGW
+ SG_ PEPS_RollingCnt : 11|4@0+ (1,0) [0|15] "" BCM_ZCU,CGW
+ SG_ PEPS_ImmobilizerAuthSts : 13|2@0+ (1,0) [0|3] "" CGW
+ SG_ PEPS_ActiveKeyType : 18|3@0+ (1,0) [0|7] "" BCM_ZCU,CGW
+ SG_ PEPS_ActiveUserID : 23|5@0+ (1,0) [0|31] "" BCM_ZCU,CGW
+ SG_ PEPS_KeyInCabinSts : 25|2@0+ (1,0) [0|3] "" BCM_ZCU,CGW
+ SG_ PEPS_WalkAwayLockTrig : 26|1@0+ (1,0) [0|1] "" BCM_ZCU,CGW
+ SG_ PEPS_ApproachWelcomeTrig : 27|1@0+ (1,0) [0|1] "" BCM_ZCU,CGW
+ SG_ PEPS_UWB_KeyZone : 35|4@0+ (1,0) [0|15] "" BCM_ZCU,CGW
+ SG_ PEPS_UWB_KeyDistance : 47|16@0+ (0.01,0) [0|100] "m" BCM_ZCU,CGW
+ SG_ PEPS_UWB_KeyAzimuth : 63|16@0- (0.1,0) [-180|180] "deg" BCM_ZCU,CGW
+
+BO_ 672 TPMS_TireState_200ms: 16 TPMS
+ SG_ TPMS_Checksum : 7|8@0+ (1,0) [0|255] "" CGW
+ SG_ TPMS_RollingCnt : 11|4@0+ (1,0) [0|15] "" CGW
+ SG_ TPMS_RapidLeakFlag_Mask : 19|4@0+ (1,0) [0|15] "" CGW
+ SG_ TPMS_WarnSts_FL : 25|2@0+ (1,0) [0|3] "" CGW
+ SG_ TPMS_WarnSts_FR : 27|2@0+ (1,0) [0|3] "" CGW
+ SG_ TPMS_WarnSts_RL : 29|2@0+ (1,0) [0|3] "" CGW
+ SG_ TPMS_WarnSts_RR : 31|2@0+ (1,0) [0|3] "" CGW
+ SG_ TPMS_Press_FL : 39|8@0+ (2.5,0) [0|637.5] "kPa" CGW
+ SG_ TPMS_Press_FR : 47|8@0+ (2.5,0) [0|637.5] "kPa" CGW
+ SG_ TPMS_Press_RL : 55|8@0+ (2.5,0) [0|637.5] "kPa" CGW
+ SG_ TPMS_Press_RR : 63|8@0+ (2.5,0) [0|637.5] "kPa" CGW
+ SG_ TPMS_Temp_FL : 71|8@0+ (1,-50) [-50|205] "degC" CGW
+ SG_ TPMS_Temp_FR : 79|8@0+ (1,-50) [-50|205] "degC" CGW
+
+BO_ 128 SRS_Crash_Safety_20ms: 16 SRS
+ SG_ SRS_Checksum : 7|8@0+ (1,0) [0|255] "" BCM_ZCU,CGW
+ SG_ SRS_RollingCnt : 11|4@0+ (1,0) [0|15] "" BCM_ZCU,CGW
+ SG_ SRS_CrashOutputSts : 14|3@0+ (1,0) [0|7] "" BCM_ZCU,CGW
+ SG_ SRS_HV_PyroFuseCutReq : 15|1@0+ (1,0) [0|1] "" CGW
+ SG_ SRS_ECall_AutoTrigReq : 22|1@0+ (1,0) [0|1] "" CGW
+ SG_ SRS_AirbagWarningLamp : 23|1@0+ (1,0) [0|1] "" CGW
+ SG_ SRS_BeltBuckle_Driver : 25|2@0+ (1,0) [0|3] "" BCM_ZCU,CGW
+ SG_ SRS_BeltBuckle_Pass : 27|2@0+ (1,0) [0|3] "" BCM_ZCU,CGW
+ SG_ SRS_MotorPreTensionAct_L : 34|1@0+ (1,0) [0|1] "" CGW
+ SG_ SRS_CrashDeltaV_Long : 47|16@0- (0.1,0) [-150|150] "km/h" CGW
+
+BO_ 2015 UDS_BODY_FuncReq: 64 CGW
+ SG_ UDS_BODY_FuncData : 7|64@0+ (1,0) [0|0] "" BCM_ZCU,PEPS,TPMS,SRS
+
+BO_ 1856 UDS_PhysReq_BCM: 64 CGW
+ SG_ UDS_Req_BCM : 7|64@0+ (1,0) [0|0] "" BCM_ZCU
+
+BO_ 1864 UDS_PhysResp_BCM: 64 BCM_ZCU
+ SG_ UDS_Resp_BCM : 7|64@0+ (1,0) [0|0] "" CGW
+
+BO_ 1859 UDS_PhysReq_SRS: 64 CGW
+ SG_ UDS_Req_SRS : 7|64@0+ (1,0) [0|0] "" SRS
+
+BO_ 1867 UDS_PhysResp_SRS: 64 SRS
+ SG_ UDS_Resp_SRS : 7|64@0+ (1,0) [0|0] "" CGW
+
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "DBName" STRING ;
+BA_DEF_  "Baudrate" INT 0 1000000;
+BA_DEF_  "BaudrateCANFD" INT 0 8000000;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_DEF_  "BusType" "CAN FD";
+BA_DEF_DEF_  "DBName" "BODY_CANFD";
+BA_DEF_DEF_  "Baudrate" 500000;
+BA_DEF_DEF_  "BaudrateCANFD" 2000000;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "VFrameFormat" "StandardCAN_FD";
+
+BA_ "DBName" "BODY_CANFD";
+BA_ "GenMsgCycleTime" BO_ 99 100;
+BA_ "GenMsgCycleTime" BO_ 128 20;
+BA_ "GenMsgCycleTime" BO_ 138 20;
+BA_ "GenMsgCycleTime" BO_ 152 50;
+BA_ "GenMsgCycleTime" BO_ 640 50;
+BA_ "GenMsgCycleTime" BO_ 642 50;
+BA_ "GenMsgCycleTime" BO_ 656 50;
+BA_ "GenMsgCycleTime" BO_ 672 200;
+
+VAL_ 128 SRS_CrashOutputSts 4 "Rollover" 3 "Severe_HVCut" 2 "Airbag_Deploy" 1 "Belt_Only" 0 "No_Crash" ;
+VAL_ 640 BCM_CentralLockSts 3 "DriverOnly_Unlock" 2 "SuperLocked" 1 "All_Locked" 0 "All_Unlocked" ;
+VAL_ 656 PEPS_ActiveKeyType 5 "Cloud_Key" 4 "NFC_Card" 3 "UWB_Phone" 2 "BLE_Phone" 1 "RF_Fob" 0 "None" ;
+VAL_ 672 TPMS_WarnSts_FL 3 "Rapid_Leak" 2 "HighPress" 1 "LowPress" 0 "Normal" ;

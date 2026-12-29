@@ -1,0 +1,1236 @@
+VERSION "2.0_Full_Smart_EV_Architecture"
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIG_VALTYPE_VAL_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: CGW VCU BMS MCU_F MCU_R OBC_DCDC TMS ESP_IB EPS_RWS SUSP_CDC EPB ADAS_DCU FCR_RADAR APA_USS BCM_ZCU PEPS TPMS SRS IVI_CDC TBOX HUD HVAC
+
+BO_ 80 CGW_NM_Frame: 8 CGW
+ SG_ CGW_NM_SourceNodeID : 7|8@0+ (1,0) [0|255] "" VCU,BMS,MCU_F,MCU_R,OBC_DCDC,TMS,ESP_IB,EPS_RWS,SUSP_CDC,EPB,ADAS_DCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ CGW_NM_RepeatMsgReq : 8|1@0+ (1,0) [0|1] "" VCU,BMS,MCU_F,MCU_R,ADAS_DCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ CGW_NM_ActiveWakeup : 12|1@0+ (1,0) [0|1] "" VCU,BMS,BCM_ZCU,TBOX
+ SG_ CGW_NM_PartialNetInfo : 14|1@0+ (1,0) [0|1] "" VCU,BMS,ADAS_DCU,BCM_ZCU,IVI_CDC
+ SG_ CGW_WakeupReason : 23|8@0+ (1,0) [0|255] "" VCU,BMS,BCM_ZCU,IVI_CDC,TBOX
+ SG_ CGW_PN_PowertrainCluster : 24|1@0+ (1,0) [0|1] "" VCU,BMS,MCU_F,MCU_R,OBC_DCDC,TMS
+ SG_ CGW_PN_ChassisCluster : 25|1@0+ (1,0) [0|1] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ CGW_PN_ADASCluster : 26|1@0+ (1,0) [0|1] "" ADAS_DCU,FCR_RADAR,APA_USS
+ SG_ CGW_PN_CabinCluster : 27|1@0+ (1,0) [0|1] "" IVI_CDC,HUD,HVAC
+
+BO_ 96 CGW_TimeSync_VehMode_100ms: 16 CGW
+ SG_ CGW_Sync_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,BMS,ADAS_DCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ CGW_Sync_AliveCnt : 11|4@0+ (1,0) [0|15] "" VCU,BMS,ADAS_DCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ CGW_VehPowerMode : 14|3@0+ (1,0) [0|7] "" VCU,BMS,MCU_F,MCU_R,ESP_IB,EPS_RWS,ADAS_DCU,BCM_ZCU,IVI_CDC,HUD,HVAC
+ SG_ CGW_VehUsageMode : 19|4@0+ (1,0) [0|15] "" VCU,BMS,ADAS_DCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ CGW_OTA_GlobalSts : 22|3@0+ (1,0) [0|7] "" VCU,BMS,MCU_F,MCU_R,ESP_IB,EPS_RWS,ADAS_DCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ CGW_HighVoltInterlockSts : 23|1@0+ (1,0) [0|1] "" VCU,BMS,MCU_F,MCU_R,OBC_DCDC
+ SG_ CGW_UnixTimestamp_Sec : 31|32@0+ (1,0) [0|4294967295] "s" VCU,BMS,ADAS_DCU,IVI_CDC,TBOX
+ SG_ CGW_UnixTimestamp_Ms : 63|16@0+ (1,0) [0|999] "ms" ADAS_DCU,IVI_CDC,TBOX
+ SG_ CGW_TotalOdometer : 79|24@0+ (0.1,0) [0|1677721.5] "km" VCU,BMS,IVI_CDC,TBOX
+ SG_ CGW_AmbientTemp_Filtered : 103|8@0+ (0.5,-40) [-40|87.5] "degC" VCU,BMS,TMS,ADAS_DCU,IVI_CDC,HVAC
+ SG_ CGW_SecOC_FreshnessVal : 111|16@0+ (1,0) [0|65535] "" VCU,ADAS_DCU,BCM_ZCU,TBOX
+
+BO_ 256 VCU_TorqueCtrl_10ms: 24 VCU
+ SG_ VCU_Tq_Checksum : 7|8@0+ (1,0) [0|255] "" MCU_F,MCU_R,ESP_IB,BMS
+ SG_ VCU_Tq_RollingCnt : 11|4@0+ (1,0) [0|15] "" MCU_F,MCU_R,ESP_IB,BMS
+ SG_ VCU_PTReadySts : 13|2@0+ (1,0) [0|3] "" MCU_F,MCU_R,BMS,ESP_IB,ADAS_DCU,IVI_CDC,HUD
+ SG_ VCU_HVStateMachine : 19|4@0+ (1,0) [0|15] "" BMS,MCU_F,MCU_R,OBC_DCDC,TMS,IVI_CDC
+ SG_ VCU_FrontMtrModeReq : 22|3@0+ (1,0) [0|7] "" MCU_F
+ SG_ VCU_FrontMtrActiveDampEn : 23|1@0+ (1,0) [0|1] "" MCU_F
+ SG_ VCU_RearMtrModeReq : 26|3@0+ (1,0) [0|7] "" MCU_R
+ SG_ VCU_RearMtrActiveDampEn : 27|1@0+ (1,0) [0|1] "" MCU_R
+ SG_ VCU_FrontMtrTrqReq : 39|16@0- (0.1,0) [-1000|1000] "Nm" MCU_F
+ SG_ VCU_RearMtrTrqReq : 55|16@0- (0.1,0) [-1000|1000] "Nm" MCU_R
+ SG_ VCU_FrontMtrSpdLimit : 71|16@0+ (1,0) [0|25000] "rpm" MCU_F
+ SG_ VCU_RearMtrSpdLimit : 87|16@0+ (1,0) [0|25000] "rpm" MCU_R
+ SG_ VCU_ActWheelTrqTotal : 103|16@0- (1,0) [-15000|15000] "Nm" ESP_IB,ADAS_DCU,SUSP_CDC
+ SG_ VCU_MaxAvailWheelTrq : 119|16@0+ (1,0) [0|15000] "Nm" ESP_IB,ADAS_DCU
+ SG_ VCU_MinAvailRegenWheelTrq : 135|16@0- (1,0) [-15000|0] "Nm" ESP_IB,ADAS_DCU
+ SG_ VCU_RegenTorqueCutReq_ESP : 144|1@0+ (1,0) [0|1] "" MCU_F,MCU_R
+ SG_ VCU_LaunchControlSts : 146|2@0+ (1,0) [0|3] "" ESP_IB,SUSP_CDC,IVI_CDC
+ SG_ VCU_CreepActiveSts : 147|1@0+ (1,0) [0|1] "" ESP_IB,ADAS_DCU
+ SG_ VCU_AllowedPowerDischarge : 159|16@0+ (0.1,0) [0|1000] "kW" MCU_F,MCU_R
+ SG_ VCU_AllowedPowerRegen : 175|16@0+ (0.1,0) [0|1000] "kW" MCU_F,MCU_R,ESP_IB
+
+BO_ 258 VCU_DriverInput_Gear_10ms: 16 VCU
+ SG_ VCU_Drv_Checksum : 7|8@0+ (1,0) [0|255] "" ESP_IB,EPB,ADAS_DCU,BCM_ZCU,IVI_CDC
+ SG_ VCU_Drv_RollingCnt : 11|4@0+ (1,0) [0|15] "" ESP_IB,EPB,ADAS_DCU,BCM_ZCU,IVI_CDC
+ SG_ VCU_ActGearPos : 14|3@0+ (1,0) [0|7] "" MCU_F,MCU_R,ESP_IB,EPB,ADAS_DCU,APA_USS,BCM_ZCU,IVI_CDC,HUD
+ SG_ VCU_GearShiftFault : 15|1@0+ (1,0) [0|1] "" IVI_CDC,HUD
+ SG_ VCU_TargetGearReq_Shifter : 18|3@0+ (1,0) [0|7] "" IVI_CDC
+ SG_ VCU_ParkLockSts : 20|2@0+ (1,0) [0|3] "" EPB,ADAS_DCU,IVI_CDC
+ SG_ VCU_BrakePedalPressed : 21|1@0+ (1,0) [0|1] "" ESP_IB,ADAS_DCU,BCM_ZCU,PEPS,IVI_CDC
+ SG_ VCU_BrakePedalValid : 22|1@0+ (1,0) [0|1] "" ESP_IB,ADAS_DCU
+ SG_ VCU_AccelPedalOverride : 23|1@0+ (1,0) [0|1] "" ADAS_DCU,ESP_IB
+ SG_ VCU_RawAccelPedalPos : 31|8@0+ (0.4,0) [0|100] "%" ESP_IB,ADAS_DCU,TBOX
+ SG_ VCU_VirtAccelPedalPos : 39|8@0+ (0.4,0) [0|100] "%" ESP_IB,ADAS_DCU
+ SG_ VCU_AccelPedalValid : 40|1@0+ (1,0) [0|1] "" ESP_IB,ADAS_DCU
+ SG_ VCU_OnePedalModeAct : 41|1@0+ (1,0) [0|1] "" ESP_IB,BCM_ZCU,IVI_CDC
+ SG_ VCU_BrakeLightReq_Regen : 42|1@0+ (1,0) [0|1] "" BCM_ZCU,IVI_CDC
+ SG_ VCU_DriveModeAct : 46|4@0+ (1,0) [0|15] "" ESP_IB,EPS_RWS,SUSP_CDC,ADAS_DCU,TMS,IVI_CDC,HUD
+ SG_ VCU_RegenLevelAct : 49|2@0+ (1,0) [0|3] "" ESP_IB,IVI_CDC,HUD
+ SG_ VCU_SnowTerrainModeAct : 50|1@0+ (1,0) [0|1] "" ESP_IB,SUSP_CDC,IVI_CDC
+ SG_ VCU_ADAS_LongCtrlAuth : 52|2@0+ (1,0) [0|3] "" ADAS_DCU,ESP_IB
+ SG_ VCU_APA_GearCtrlAuth : 54|2@0+ (1,0) [0|3] "" ADAS_DCU,APA_USS
+ SG_ VCU_TrailerModeSts : 55|1@0+ (1,0) [0|1] "" ESP_IB,SUSP_CDC,ADAS_DCU,BCM_ZCU
+ SG_ VCU_InstEnergyConsump : 63|16@0- (0.1,0) [-100|150] "kWh/100km" IVI_CDC,TBOX
+ SG_ VCU_AvgEnergyConsump : 79|16@0+ (0.1,0) [0|100] "kWh/100km" IVI_CDC,TBOX
+ SG_ VCU_CLTC_RemainRange : 95|16@0+ (1,0) [0|1500] "km" IVI_CDC,HUD,TBOX
+ SG_ VCU_Dynamic_RemainRange : 111|16@0+ (1,0) [0|1500] "km" IVI_CDC,HUD,TBOX
+ SG_ VCU_LimphomeLevel : 115|3@0+ (1,0) [0|7] "" ESP_IB,ADAS_DCU,IVI_CDC,HUD,TBOX
+
+BO_ 272 MCU_F_Feedback_10ms: 24 MCU_F
+ SG_ MCUF_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,ESP_IB
+ SG_ MCUF_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,ESP_IB
+ SG_ MCUF_WorkModeSts : 14|3@0+ (1,0) [0|7] "" VCU,IVI_CDC
+ SG_ MCUF_FaultSeverity : 17|2@0+ (1,0) [0|3] "" VCU,IVI_CDC,TBOX
+ SG_ MCUF_ActiveDischargeSts : 19|2@0+ (1,0) [0|3] "" VCU,BMS
+ SG_ MCUF_HvInterlockFault : 20|1@0+ (1,0) [0|1] "" VCU,BMS
+ SG_ MCUF_DeratingActive : 21|1@0+ (1,0) [0|1] "" VCU
+ SG_ MCUF_ActSpeed : 31|16@0- (1,0) [-25000|25000] "rpm" VCU,ESP_IB,IVI_CDC
+ SG_ MCUF_ActTorque : 47|16@0- (0.1,0) [-1000|1000] "Nm" VCU,ESP_IB,IVI_CDC
+ SG_ MCUF_MaxAvailPosTrq : 63|16@0+ (0.1,0) [0|1000] "Nm" VCU
+ SG_ MCUF_MinAvailNegTrq : 79|16@0- (0.1,0) [-1000|0] "Nm" VCU
+ SG_ MCUF_DcBusVoltage : 95|16@0+ (0.1,0) [0|1200] "V" VCU,BMS
+ SG_ MCUF_DcBusCurrent : 111|16@0- (0.1,0) [-1000|1000] "A" VCU,BMS
+ SG_ MCUF_PhaseCurrentRMS : 127|16@0+ (0.1,0) [0|1500] "A" VCU
+ SG_ MCUF_StatorTemp : 143|8@0+ (1,-40) [-40|215] "degC" VCU,TMS,IVI_CDC
+ SG_ MCUF_RotorTempEst : 151|8@0+ (1,-40) [-40|215] "degC" VCU,TMS
+ SG_ MCUF_SiC_IGBT_Temp : 159|8@0+ (1,-40) [-40|215] "degC" VCU,TMS
+ SG_ MCUF_CoolantInletTemp : 167|8@0+ (1,-40) [-40|215] "degC" VCU,TMS
+ SG_ MCUF_DiagFaultCode : 175|16@0+ (1,0) [0|65535] "" VCU,TBOX
+
+BO_ 274 MCU_R_Feedback_10ms: 24 MCU_R
+ SG_ MCUR_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,ESP_IB
+ SG_ MCUR_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,ESP_IB
+ SG_ MCUR_WorkModeSts : 14|3@0+ (1,0) [0|7] "" VCU,IVI_CDC
+ SG_ MCUR_FaultSeverity : 17|2@0+ (1,0) [0|3] "" VCU,IVI_CDC,TBOX
+ SG_ MCUR_ActiveDischargeSts : 19|2@0+ (1,0) [0|3] "" VCU,BMS
+ SG_ MCUR_HvInterlockFault : 20|1@0+ (1,0) [0|1] "" VCU,BMS
+ SG_ MCUR_DeratingActive : 21|1@0+ (1,0) [0|1] "" VCU
+ SG_ MCUR_ActSpeed : 31|16@0- (1,0) [-25000|25000] "rpm" VCU,ESP_IB,IVI_CDC
+ SG_ MCUR_ActTorque : 47|16@0- (0.1,0) [-1000|1000] "Nm" VCU,ESP_IB,IVI_CDC
+ SG_ MCUR_MaxAvailPosTrq : 63|16@0+ (0.1,0) [0|1000] "Nm" VCU
+ SG_ MCUR_MinAvailNegTrq : 79|16@0- (0.1,0) [-1000|0] "Nm" VCU
+ SG_ MCUR_DcBusVoltage : 95|16@0+ (0.1,0) [0|1200] "V" VCU,BMS
+ SG_ MCUR_DcBusCurrent : 111|16@0- (0.1,0) [-1000|1000] "A" VCU,BMS
+ SG_ MCUR_PhaseCurrentRMS : 127|16@0+ (0.1,0) [0|1500] "A" VCU
+ SG_ MCUR_StatorTemp : 143|8@0+ (1,-40) [-40|215] "degC" VCU,TMS,IVI_CDC
+ SG_ MCUR_RotorTempEst : 151|8@0+ (1,-40) [-40|215] "degC" VCU,TMS
+ SG_ MCUR_SiC_IGBT_Temp : 159|8@0+ (1,-40) [-40|215] "degC" VCU,TMS
+ SG_ MCUR_CoolantInletTemp : 167|8@0+ (1,-40) [-40|215] "degC" VCU,TMS
+ SG_ MCUR_DiagFaultCode : 175|16@0+ (1,0) [0|65535] "" VCU,TBOX
+
+BO_ 608 OBC_DCDC_State_100ms: 24 OBC_DCDC
+ SG_ OBCDCDC_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,BMS
+ SG_ OBCDCDC_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,BMS
+ SG_ OBC_WorkMode : 15|4@0+ (1,0) [0|15] "" VCU,BMS,IVI_CDC,TBOX
+ SG_ OBC_CC_PlugResistanceSts : 18|3@0+ (1,0) [0|7] "" VCU,BMS,BCM_ZCU,IVI_CDC
+ SG_ OBC_CP_DutyCycle : 23|8@0+ (0.5,0) [0|100] "%" VCU,BMS
+ SG_ OBC_S2_SwitchSts : 24|1@0+ (1,0) [0|1] "" VCU,BMS
+ SG_ OBC_ElecLockSts : 26|2@0+ (1,0) [0|3] "" VCU,BMS,BCM_ZCU,IVI_CDC
+ SG_ OBC_V2L_V2G_Active : 28|2@0+ (1,0) [0|3] "" VCU,BMS,IVI_CDC
+ SG_ OBC_FaultLevel : 30|2@0+ (1,0) [0|3] "" VCU,BMS,IVI_CDC,TBOX
+ SG_ OBC_AC_GridVolt_L1 : 39|16@0+ (0.1,0) [0|500] "V" VCU,BMS,IVI_CDC
+ SG_ OBC_AC_GridCurr_L1 : 55|16@0- (0.1,0) [-100|100] "A" VCU,BMS,IVI_CDC
+ SG_ OBC_AC_GridFreq : 71|8@0+ (0.5,0) [0|100] "Hz" VCU,BMS
+ SG_ OBC_Temp : 79|8@0+ (1,-40) [-40|215] "degC" VCU,TMS
+ SG_ OBC_HV_OutputVolt : 87|16@0+ (0.1,0) [0|1000] "V" VCU,BMS
+ SG_ OBC_HV_OutputCurr : 103|16@0- (0.1,0) [-100|100] "A" VCU,BMS
+ SG_ DCDC_WorkSts : 114|3@0+ (1,0) [0|7] "" VCU,BMS,BCM_ZCU
+ SG_ DCDC_FaultLevel : 116|2@0+ (1,0) [0|3] "" VCU,BCM_ZCU,IVI_CDC
+ SG_ DCDC_Temp : 127|8@0+ (1,-40) [-40|215] "degC" VCU,TMS
+ SG_ DCDC_LV_OutputVolt : 135|8@0+ (0.1,0) [0|25.5] "V" VCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ DCDC_LV_OutputCurr : 143|16@0+ (0.1,0) [0|500] "A" VCU,BCM_ZCU
+ SG_ DCDC_HV_InputCurr : 159|8@0+ (0.1,0) [0|25.5] "A" VCU,BMS
+
+BO_ 384 BMS_HV_PowerState_20ms: 32 BMS
+ SG_ BMS_Pwr_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,MCU_F,MCU_R,OBC_DCDC
+ SG_ BMS_Pwr_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,MCU_F,MCU_R,OBC_DCDC
+ SG_ BMS_MainPosRelaySts : 13|2@0+ (1,0) [0|3] "" VCU,IVI_CDC,TBOX
+ SG_ BMS_MainNegRelaySts : 15|2@0+ (1,0) [0|3] "" VCU,IVI_CDC,TBOX
+ SG_ BMS_PrechargeRelaySts : 17|2@0+ (1,0) [0|3] "" VCU
+ SG_ BMS_DCFastChgPosRelaySts : 19|2@0+ (1,0) [0|3] "" VCU,TBOX
+ SG_ BMS_DCFastChgNegRelaySts : 21|2@0+ (1,0) [0|3] "" VCU,TBOX
+ SG_ BMS_ThermalRunawayWarn : 23|2@0+ (1,0) [0|3] "" VCU,BCM_ZCU,IVI_CDC,HUD,TBOX
+ SG_ BMS_HVIL_Sts : 24|1@0+ (1,0) [0|1] "" VCU
+ SG_ BMS_IsolationWarnLevel : 26|2@0+ (1,0) [0|3] "" VCU,IVI_CDC,TBOX
+ SG_ BMS_CrashDisconnectSts : 27|1@0+ (1,0) [0|1] "" VCU,BCM_ZCU,TBOX
+ SG_ BMS_FaultSeverity : 30|3@0+ (1,0) [0|7] "" VCU,IVI_CDC,TBOX
+ SG_ BMS_HV_LoopClosed : 31|1@0+ (1,0) [0|1] "" VCU,MCU_F,MCU_R
+ SG_ BMS_PackVolt_Internal : 39|16@0+ (0.1,0) [0|1200] "V" VCU,MCU_F,MCU_R,OBC_DCDC,IVI_CDC,TBOX
+ SG_ BMS_PackVolt_LinkSide : 55|16@0+ (0.1,0) [0|1200] "V" VCU,MCU_F,MCU_R
+ SG_ BMS_PackCurrent : 71|16@0- (0.1,0) [-1500|1500] "A" VCU,MCU_F,MCU_R,IVI_CDC,TBOX
+ SG_ BMS_SOC_Display : 87|8@0+ (0.4,0) [0|100] "%" VCU,IVI_CDC,HUD,TBOX
+ SG_ BMS_SOC_True : 95|16@0+ (0.01,0) [0|100] "%" VCU,TMS,TBOX
+ SG_ BMS_SOH : 111|8@0+ (0.5,0) [0|100] "%" VCU,IVI_CDC,TBOX
+ SG_ BMS_SOE_RemainEnergy : 119|16@0+ (0.01,0) [0|200] "kWh" VCU,IVI_CDC,TBOX
+ SG_ BMS_MaxDischgPower_10s : 135|16@0+ (0.1,0) [0|1200] "kW" VCU
+ SG_ BMS_MaxDischgPower_Cont : 151|16@0+ (0.1,0) [0|1200] "kW" VCU
+ SG_ BMS_MaxRegenPower_10s : 167|16@0+ (0.1,0) [0|1200] "kW" VCU,ESP_IB
+ SG_ BMS_MaxRegenPower_Cont : 183|16@0+ (0.1,0) [0|1200] "kW" VCU,ESP_IB
+ SG_ BMS_MaxAllowDischgCurr : 199|16@0+ (0.1,0) [0|1500] "A" VCU
+ SG_ BMS_MaxAllowChgCurr : 215|16@0+ (0.1,0) [0|1500] "A" VCU,OBC_DCDC
+ SG_ BMS_IsolationResistance : 231|16@0+ (1,0) [0|65535] "kOhm" VCU,TBOX
+ SG_ BMS_DiagFaultCode : 247|16@0+ (1,0) [0|65535] "" VCU,TBOX
+
+BO_ 386 BMS_Cell_Thermal_100ms: 24 BMS
+ SG_ BMS_Cell_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,TMS,TBOX
+ SG_ BMS_Cell_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,TMS,TBOX
+ SG_ BMS_BalanceActiveSts : 12|1@0+ (1,0) [0|1] "" VCU,TBOX
+ SG_ BMS_ThermalReqMode : 15|3@0+ (1,0) [0|7] "" VCU,TMS
+ SG_ BMS_MaxCellVolt : 23|16@0+ (0.001,0) [0|6] "V" VCU,TBOX
+ SG_ BMS_MinCellVolt : 39|16@0+ (0.001,0) [0|6] "V" VCU,TBOX
+ SG_ BMS_AvgCellVolt : 55|16@0+ (0.001,0) [0|6] "V" VCU,TBOX
+ SG_ BMS_MaxCellVolt_Index : 71|8@0+ (1,0) [0|255] "" VCU,TBOX
+ SG_ BMS_MinCellVolt_Index : 79|8@0+ (1,0) [0|255] "" VCU,TBOX
+ SG_ BMS_MaxCellTemp : 87|8@0+ (1,-40) [-40|215] "degC" VCU,TMS,IVI_CDC,TBOX
+ SG_ BMS_MinCellTemp : 95|8@0+ (1,-40) [-40|215] "degC" VCU,TMS,IVI_CDC,TBOX
+ SG_ BMS_AvgCellTemp : 103|8@0+ (1,-40) [-40|215] "degC" VCU,TMS,TBOX
+ SG_ BMS_MaxTempProbe_Index : 111|8@0+ (1,0) [0|255] "" VCU,TMS,TBOX
+ SG_ BMS_MinTempProbe_Index : 119|8@0+ (1,0) [0|255] "" VCU,TMS,TBOX
+ SG_ BMS_CoolantInletTemp : 127|8@0+ (0.5,-40) [-40|87.5] "degC" VCU,TMS
+ SG_ BMS_CoolantOutletTemp : 135|8@0+ (0.5,-40) [-40|87.5] "degC" VCU,TMS
+ SG_ BMS_TargetThermalPower : 143|16@0- (0.1,0) [-30|30] "kW" VCU,TMS
+ SG_ BMS_TargetFlowRateReq : 159|8@0+ (0.2,0) [0|51] "L/min" TMS
+ SG_ BMS_PreHeatPreCoolSts : 162|3@0+ (1,0) [0|7] "" VCU,TMS,IVI_CDC,TBOX
+ SG_ BMS_PressureSensorVal : 175|16@0+ (0.1,0) [0|500] "kPa" VCU,TBOX
+
+BO_ 388 BMS_ChargingManage_100ms: 24 BMS
+ SG_ BMS_Chg_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,OBC_DCDC,IVI_CDC,TBOX
+ SG_ BMS_Chg_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,OBC_DCDC,IVI_CDC,TBOX
+ SG_ BMS_ChargingState : 15|4@0+ (1,0) [0|15] "" VCU,OBC_DCDC,BCM_ZCU,IVI_CDC,HUD,TBOX
+ SG_ BMS_ChgModeType : 18|3@0+ (1,0) [0|7] "" VCU,IVI_CDC,TBOX
+ SG_ BMS_DC_CC2_ConnectSts : 20|2@0+ (1,0) [0|3] "" VCU,BCM_ZCU,IVI_CDC
+ SG_ BMS_AC_PlugConnectSts : 22|2@0+ (1,0) [0|3] "" VCU,BCM_ZCU,IVI_CDC
+ SG_ BMS_DC_PortElecLockSts : 25|2@0+ (1,0) [0|3] "" VCU,BCM_ZCU,IVI_CDC
+ SG_ BMS_ChgStopReason : 31|6@0+ (1,0) [0|63] "" VCU,IVI_CDC,TBOX
+ SG_ BMS_ReqChgVoltage : 39|16@0+ (0.1,0) [0|1200] "V" OBC_DCDC,TBOX
+ SG_ BMS_ReqChgCurrent : 55|16@0+ (0.1,0) [0|1000] "A" OBC_DCDC,TBOX
+ SG_ BMS_RemainChgTime_Min : 71|16@0+ (1,0) [0|1440] "min" IVI_CDC,HUD,TBOX
+ SG_ BMS_TargetSOC_Setting : 87|8@0+ (1,0) [0|100] "%" VCU,IVI_CDC,TBOX
+ SG_ BMS_DC_PortPosTemp : 95|8@0+ (1,-40) [-40|215] "degC" VCU,TBOX
+ SG_ BMS_DC_PortNegTemp : 103|8@0+ (1,-40) [-40|215] "degC" VCU,TBOX
+ SG_ BMS_TotalChgEnergy_Session : 111|16@0+ (0.01,0) [0|250] "kWh" IVI_CDC,TBOX
+ SG_ BMS_CumulativeChgEnergy : 127|32@0+ (0.1,0) [0|429496729.5] "kWh" TBOX
+ SG_ BMS_CumulativeDischgEnergy : 159|32@0+ (0.1,0) [0|429496729.5] "kWh" TBOX
+
+BO_ 624 TMS_ThermalLoop_100ms: 24 TMS
+ SG_ TMS_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,BMS,HVAC
+ SG_ TMS_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,BMS,HVAC
+ SG_ TMS_HeatPumpWorkMode : 15|4@0+ (1,0) [0|15] "" VCU,BMS,HVAC,IVI_CDC
+ SG_ TMS_OctoValvePosSts : 19|4@0+ (1,0) [0|15] "" VCU,BMS
+ SG_ TMS_FaultLevel : 21|2@0+ (1,0) [0|3] "" VCU,IVI_CDC,TBOX
+ SG_ TMS_ChillerSolenoidSts : 22|1@0+ (1,0) [0|1] "" VCU,BMS
+ SG_ TMS_CabinCondenserSts : 23|1@0+ (1,0) [0|1] "" VCU,HVAC
+ SG_ TMS_CompressorActSpd : 31|16@0+ (1,0) [0|12000] "rpm" VCU,HVAC
+ SG_ TMS_CompressorHVPower : 47|16@0+ (0.01,0) [0|15] "kW" VCU,BMS,IVI_CDC
+ SG_ TMS_WPTC_LiquidHeaterPwr : 63|16@0+ (0.01,0) [0|15] "kW" VCU,BMS,IVI_CDC
+ SG_ TMS_BattPumpDuty : 79|8@0+ (0.5,0) [0|100] "%" VCU,BMS
+ SG_ TMS_EDrivePumpDuty : 87|8@0+ (0.5,0) [0|100] "%" VCU,MCU_F,MCU_R
+ SG_ TMS_CoolingFanDuty : 95|8@0+ (0.5,0) [0|100] "%" VCU,BCM_ZCU
+ SG_ TMS_AGS_GrilleShutterPos : 103|8@0+ (1,0) [0|100] "%" VCU,BCM_ZCU
+ SG_ TMS_EXV_BattOpening : 111|8@0+ (0.5,0) [0|100] "%" VCU
+ SG_ TMS_EXV_CabinOpening : 119|8@0+ (0.5,0) [0|100] "%" HVAC
+ SG_ TMS_RefrigHighPress : 127|16@0+ (1,0) [0|4000] "kPa" VCU,HVAC
+ SG_ TMS_RefrigLowPress : 143|16@0+ (1,0) [0|2000] "kPa" VCU,HVAC
+ SG_ TMS_RefrigDischgTemp : 159|8@0+ (1,-40) [-40|215] "degC" VCU,HVAC
+ SG_ TMS_RadiatorOutTemp : 167|8@0+ (0.5,-40) [-40|87.5] "degC" VCU
+ SG_ TMS_TotalThermalHVPower : 175|16@0+ (0.01,0) [0|30] "kW" VCU,BMS,IVI_CDC,TBOX
+
+BO_ 304 ESP_VehDyn_Brake_10ms: 32 ESP_IB
+ SG_ ESP_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,EPS_RWS,SUSP_CDC,EPB,ADAS_DCU,IVI_CDC
+ SG_ ESP_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,EPS_RWS,SUSP_CDC,EPB,ADAS_DCU,IVI_CDC
+ SG_ ESP_VehSpeed_Valid : 12|1@0+ (1,0) [0|1] "" VCU,EPS_RWS,SUSP_CDC,ADAS_DCU,BCM_ZCU,IVI_CDC,HUD
+ SG_ ESP_ABS_Active : 13|1@0+ (1,0) [0|1] "" VCU,MCU_F,MCU_R,SUSP_CDC,ADAS_DCU,IVI_CDC,HUD
+ SG_ ESP_TCS_Active : 14|1@0+ (1,0) [0|1] "" VCU,MCU_F,MCU_R,ADAS_DCU,IVI_CDC,HUD
+ SG_ ESP_VDC_Active : 15|1@0+ (1,0) [0|1] "" VCU,MCU_F,MCU_R,SUSP_CDC,ADAS_DCU,IVI_CDC,HUD
+ SG_ ESP_VDC_OffSts : 16|1@0+ (1,0) [0|1] "" VCU,ADAS_DCU,IVI_CDC,HUD
+ SG_ ESP_AEB_DecelActive : 17|1@0+ (1,0) [0|1] "" VCU,BCM_ZCU,SRS,IVI_CDC,HUD
+ SG_ ESP_AVH_AutoHoldSts : 19|2@0+ (1,0) [0|3] "" VCU,EPB,ADAS_DCU,IVI_CDC,HUD
+ SG_ ESP_HDC_HillDescentSts : 21|2@0+ (1,0) [0|3] "" VCU,IVI_CDC,HUD
+ SG_ ESP_HHC_HillHoldActive : 22|1@0+ (1,0) [0|1] "" VCU,ADAS_DCU
+ SG_ ESP_CDD_ADASDecelAvail : 23|1@0+ (1,0) [0|1] "" ADAS_DCU
+ SG_ ESP_CDD_ADASDecelAct : 24|1@0+ (1,0) [0|1] "" VCU,ADAS_DCU,BCM_ZCU
+ SG_ ESP_StandstillSts : 26|2@0+ (1,0) [0|3] "" VCU,EPB,ADAS_DCU,SUSP_CDC
+ SG_ ESP_BrakeLightReq : 27|1@0+ (1,0) [0|1] "" BCM_ZCU,IVI_CDC
+ SG_ ESP_IBooster_FaultLevel : 29|2@0+ (1,0) [0|3] "" VCU,ADAS_DCU,IVI_CDC,HUD,TBOX
+ SG_ ESP_CRBS_BlendingActive : 30|1@0+ (1,0) [0|1] "" VCU
+ SG_ ESP_BrakeDiskOverheat : 31|1@0+ (1,0) [0|1] "" VCU,IVI_CDC
+ SG_ ESP_VehSpeed : 39|16@0+ (0.01,0) [0|350] "km/h" VCU,BMS,EPS_RWS,SUSP_CDC,EPB,ADAS_DCU,APA_USS,BCM_ZCU,SRS,IVI_CDC,HUD,TBOX
+ SG_ ESP_LongAccel : 55|16@0- (0.001,0) [-20|20] "m/s2" VCU,SUSP_CDC,EPB,ADAS_DCU,SRS,IVI_CDC
+ SG_ ESP_LatAccel : 71|16@0- (0.001,0) [-20|20] "m/s2" VCU,EPS_RWS,SUSP_CDC,ADAS_DCU,SRS,IVI_CDC
+ SG_ ESP_YawRate : 87|16@0- (0.01,0) [-150|150] "deg/s" VCU,EPS_RWS,SUSP_CDC,ADAS_DCU,SRS
+ SG_ ESP_MasterCylPress : 103|16@0+ (0.1,0) [0|250] "bar" VCU,ADAS_DCU,TBOX
+ SG_ ESP_IBooster_PedalStroke : 119|8@0+ (0.4,0) [0|100] "%" VCU,ADAS_DCU
+ SG_ ESP_ReqRegenWheelTrq : 127|16@0- (1,0) [-15000|0] "Nm" VCU
+ SG_ ESP_ActHydBrakeWheelTrq : 143|16@0+ (1,0) [0|25000] "Nm" VCU,ADAS_DCU
+ SG_ ESP_RoadSlopeEst : 159|16@0- (0.1,0) [-45|45] "%" VCU,EPB,SUSP_CDC,ADAS_DCU
+ SG_ ESP_VehMassEst : 175|16@0+ (1,0) [1000|4500] "kg" VCU,SUSP_CDC,ADAS_DCU
+ SG_ ESP_SurfaceMuEst : 191|8@0+ (0.01,0) [0|1.2] "" VCU,MCU_F,MCU_R,ADAS_DCU
+
+BO_ 306 ESP_WheelSpeed_Pulse_10ms: 24 ESP_IB
+ SG_ ESP_Whl_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,EPS_RWS,ADAS_DCU,APA_USS,TPMS
+ SG_ ESP_Whl_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,EPS_RWS,ADAS_DCU,APA_USS,TPMS
+ SG_ ESP_WhlDir_FL : 13|2@0+ (1,0) [0|3] "" VCU,ADAS_DCU,APA_USS
+ SG_ ESP_WhlDir_FR : 15|2@0+ (1,0) [0|3] "" VCU,ADAS_DCU,APA_USS
+ SG_ ESP_WhlDir_RL : 17|2@0+ (1,0) [0|3] "" VCU,ADAS_DCU,APA_USS
+ SG_ ESP_WhlDir_RR : 19|2@0+ (1,0) [0|3] "" VCU,ADAS_DCU,APA_USS
+ SG_ ESP_WhlSpdValid_Mask : 23|4@0+ (1,0) [0|15] "" VCU,ADAS_DCU,APA_USS,TPMS
+ SG_ ESP_WhlSpd_FL : 31|16@0+ (0.01,0) [0|350] "km/h" VCU,MCU_F,EPS_RWS,ADAS_DCU,APA_USS,TPMS
+ SG_ ESP_WhlSpd_FR : 47|16@0+ (0.01,0) [0|350] "km/h" VCU,MCU_F,EPS_RWS,ADAS_DCU,APA_USS,TPMS
+ SG_ ESP_WhlSpd_RL : 63|16@0+ (0.01,0) [0|350] "km/h" VCU,MCU_R,EPS_RWS,ADAS_DCU,APA_USS,TPMS
+ SG_ ESP_WhlSpd_RR : 79|16@0+ (0.01,0) [0|350] "km/h" VCU,MCU_R,EPS_RWS,ADAS_DCU,APA_USS,TPMS
+ SG_ ESP_WhlPulseCnt_FL : 95|16@0+ (1,0) [0|65535] "" ADAS_DCU,APA_USS,TPMS
+ SG_ ESP_WhlPulseCnt_FR : 111|16@0+ (1,0) [0|65535] "" ADAS_DCU,APA_USS,TPMS
+ SG_ ESP_WhlPulseCnt_RL : 127|16@0+ (1,0) [0|65535] "" ADAS_DCU,APA_USS,TPMS
+ SG_ ESP_WhlPulseCnt_RR : 143|16@0+ (1,0) [0|65535] "" ADAS_DCU,APA_USS,TPMS
+
+BO_ 320 EPS_RWS_Steering_10ms: 24 EPS_RWS
+ SG_ EPS_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,ESP_IB,SUSP_CDC,ADAS_DCU,APA_USS
+ SG_ EPS_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,ESP_IB,SUSP_CDC,ADAS_DCU,APA_USS
+ SG_ EPS_CalibratedSts : 12|1@0+ (1,0) [0|1] "" ESP_IB,ADAS_DCU
+ SG_ EPS_LatCtrlAvail_ADAS : 14|2@0+ (1,0) [0|3] "" ADAS_DCU,APA_USS
+ SG_ EPS_LatCtrlActiveSts : 17|3@0+ (1,0) [0|7] "" ESP_IB,ADAS_DCU,APA_USS,IVI_CDC
+ SG_ EPS_HandsOffDetectSts : 19|2@0+ (1,0) [0|3] "" ADAS_DCU,IVI_CDC,HUD
+ SG_ EPS_DriverOverrideFlg : 20|1@0+ (1,0) [0|1] "" ADAS_DCU,APA_USS
+ SG_ EPS_AssistModeAct : 22|2@0+ (1,0) [0|3] "" IVI_CDC
+ SG_ EPS_FaultLevel : 25|2@0+ (1,0) [0|3] "" VCU,ESP_IB,ADAS_DCU,IVI_CDC,HUD,TBOX
+ SG_ RWS_RearSteerWorkSts : 28|3@0+ (1,0) [0|7] "" VCU,ESP_IB,ADAS_DCU,IVI_CDC
+ SG_ RWS_CrabWalkModeAct : 29|1@0+ (1,0) [0|1] "" VCU,ESP_IB,IVI_CDC
+ SG_ EPS_SteerWheelAngle : 39|16@0- (0.1,0) [-900|900] "deg" VCU,ESP_IB,SUSP_CDC,ADAS_DCU,APA_USS,BCM_ZCU,IVI_CDC
+ SG_ EPS_SteerWheelSpd : 55|16@0- (0.1,0) [-1500|1500] "deg/s" ESP_IB,SUSP_CDC,ADAS_DCU,APA_USS
+ SG_ EPS_DriverTorsionBarTrq : 71|16@0- (0.01,0) [-20|20] "Nm" ESP_IB,ADAS_DCU
+ SG_ EPS_MotorAssistTrq : 87|16@0- (0.01,0) [-20|20] "Nm" ADAS_DCU
+ SG_ EPS_PinionAngleEst : 103|16@0- (0.05,0) [-60|60] "deg" ESP_IB,ADAS_DCU
+ SG_ RWS_RearWheelAngleAct : 119|16@0- (0.01,0) [-15|15] "deg" VCU,ESP_IB,SUSP_CDC,ADAS_DCU,APA_USS,IVI_CDC
+ SG_ RWS_RearWheelTargetEcho : 135|16@0- (0.01,0) [-15|15] "deg" ESP_IB,ADAS_DCU
+ SG_ EPS_CapaHandsOnRawVal : 151|8@0+ (1,0) [0|255] "" ADAS_DCU
+
+BO_ 336 SUSP_CDC_AirSusp_20ms: 24 SUSP_CDC
+ SG_ SUSP_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,ESP_IB,ADAS_DCU,IVI_CDC
+ SG_ SUSP_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,ESP_IB,ADAS_DCU,IVI_CDC
+ SG_ SUSP_TargetHeightLevel : 14|3@0+ (1,0) [0|7] "" VCU,ESP_IB,ADAS_DCU,IVI_CDC
+ SG_ SUSP_ActualHeightLevel : 18|3@0+ (1,0) [0|7] "" VCU,ESP_IB,ADAS_DCU,BCM_ZCU,IVI_CDC
+ SG_ SUSP_AdjustingDirSts : 20|2@0+ (1,0) [0|3] "" IVI_CDC
+ SG_ SUSP_EasyEntryActive : 21|1@0+ (1,0) [0|1] "" BCM_ZCU,IVI_CDC
+ SG_ SUSP_TrailerLoadMode : 22|1@0+ (1,0) [0|1] "" VCU,IVI_CDC
+ SG_ SUSP_JackRepairMode : 23|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX
+ SG_ SUSP_DualChamberStiffMode : 25|2@0+ (1,0) [0|3] "" ESP_IB,IVI_CDC
+ SG_ CDC_DampingModeAct : 27|2@0+ (1,0) [0|3] "" ESP_IB,IVI_CDC
+ SG_ CDC_RoadPreviewActive : 28|1@0+ (1,0) [0|1] "" ADAS_DCU,IVI_CDC
+ SG_ SUSP_AirCompressorRunSts : 29|1@0+ (1,0) [0|1] "" VCU
+ SG_ SUSP_FaultSeverity : 31|2@0+ (1,0) [0|3] "" VCU,ESP_IB,ADAS_DCU,IVI_CDC,TBOX
+ SG_ SUSP_HeightPos_FL : 39|16@0- (0.1,0) [-150|150] "mm" ESP_IB,ADAS_DCU,BCM_ZCU
+ SG_ SUSP_HeightPos_FR : 55|16@0- (0.1,0) [-150|150] "mm" ESP_IB,ADAS_DCU,BCM_ZCU
+ SG_ SUSP_HeightPos_RL : 71|16@0- (0.1,0) [-150|150] "mm" ESP_IB,ADAS_DCU,BCM_ZCU
+ SG_ SUSP_HeightPos_RR : 87|16@0- (0.1,0) [-150|150] "mm" ESP_IB,ADAS_DCU,BCM_ZCU
+ SG_ CDC_ValveCurr_FL : 103|8@0+ (10,0) [0|2000] "mA" ESP_IB
+ SG_ CDC_ValveCurr_FR : 111|8@0+ (10,0) [0|2000] "mA" ESP_IB
+ SG_ CDC_ValveCurr_RL : 119|8@0+ (10,0) [0|2000] "mA" ESP_IB
+ SG_ CDC_ValveCurr_RR : 127|8@0+ (10,0) [0|2000] "mA" ESP_IB
+ SG_ SUSP_TankAirPressure : 135|16@0+ (0.01,0) [0|25] "bar" VCU,TBOX
+ SG_ SUSP_CompTemp : 151|8@0+ (1,-40) [-40|215] "degC" VCU
+
+BO_ 352 EPB_ParkBrake_50ms: 8 EPB
+ SG_ EPB_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,ESP_IB,ADAS_DCU,IVI_CDC
+ SG_ EPB_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,ESP_IB,ADAS_DCU,IVI_CDC
+ SG_ EPB_ActuatorSts_L : 14|3@0+ (1,0) [0|7] "" VCU,ESP_IB,ADAS_DCU,IVI_CDC,HUD
+ SG_ EPB_ActuatorSts_R : 18|3@0+ (1,0) [0|7] "" VCU,ESP_IB,ADAS_DCU,IVI_CDC,HUD
+ SG_ EPB_SwitchInputSts : 20|2@0+ (1,0) [0|3] "" VCU,ESP_IB,IVI_CDC
+ SG_ EPB_DynamicDecelActive : 21|1@0+ (1,0) [0|1] "" VCU,ESP_IB,BCM_ZCU,IVI_CDC
+ SG_ EPB_FaultSts : 23|2@0+ (1,0) [0|3] "" VCU,ESP_IB,ADAS_DCU,IVI_CDC,HUD,TBOX
+ SG_ EPB_ClampForceEst_L : 31|16@0+ (0.1,0) [0|30] "kN" ESP_IB,TBOX
+ SG_ EPB_ClampForceEst_R : 47|16@0+ (0.1,0) [0|30] "kN" ESP_IB,TBOX
+
+BO_ 512 ADAS_MotionCtrl_20ms: 32 ADAS_DCU
+ SG_ ADAS_MC_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ ADAS_MC_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ ADAS_LongCtrlModeReq : 14|3@0+ (1,0) [0|7] "" VCU,ESP_IB
+ SG_ ADAS_AEB_DecelReqSts : 16|2@0+ (1,0) [0|3] "" VCU,ESP_IB,BCM_ZCU,SRS
+ SG_ ADAS_PrefillBrakeReq : 17|1@0+ (1,0) [0|1] "" ESP_IB
+ SG_ ADAS_BrakeHoldReq : 19|2@0+ (1,0) [0|3] "" ESP_IB,EPB
+ SG_ ADAS_EPB_ApplyReq : 21|2@0+ (1,0) [0|3] "" EPB,VCU
+ SG_ ADAS_TargetGearReq : 24|3@0+ (1,0) [0|7] "" VCU
+ SG_ ADAS_LatCtrlModeReq : 27|3@0+ (1,0) [0|7] "" EPS_RWS,ESP_IB
+ SG_ ADAS_SteerVibWarnReq : 29|2@0+ (1,0) [0|3] "" EPS_RWS
+ SG_ ADAS_AES_EvadeActive : 30|1@0+ (1,0) [0|1] "" ESP_IB,EPS_RWS,BCM_ZCU,IVI_CDC
+ SG_ ADAS_PreCrashBeltTightReq : 31|1@0+ (1,0) [0|1] "" SRS,BCM_ZCU
+ SG_ ADAS_TargetLongAccel : 39|16@0- (0.01,0) [-15|10] "m/s2" VCU,ESP_IB
+ SG_ ADAS_JerkUpperLimit : 55|8@0+ (0.1,0) [0|25.5] "m/s3" VCU,ESP_IB
+ SG_ ADAS_JerkLowerLimit : 63|8@0- (0.1,0) [-25.5|0] "m/s3" VCU,ESP_IB
+ SG_ ADAS_TargetWheelTrqReq : 71|16@0- (1,0) [-10000|10000] "Nm" VCU
+ SG_ ADAS_TargetSteerWhlAng : 87|16@0- (0.1,0) [-900|900] "deg" EPS_RWS
+ SG_ ADAS_TargetSteerAngSpdLimit : 103|16@0+ (0.1,0) [0|1000] "deg/s" EPS_RWS
+ SG_ ADAS_TargetSteerTrqOverlay : 119|16@0- (0.01,0) [-10|10] "Nm" EPS_RWS
+ SG_ ADAS_RWS_RearAngleReq : 135|16@0- (0.01,0) [-15|15] "deg" EPS_RWS
+ SG_ ADAS_TurnLightCtrlReq : 146|3@0+ (1,0) [0|7] "" BCM_ZCU,IVI_CDC
+ SG_ ADAS_HazardLightReq : 147|1@0+ (1,0) [0|1] "" BCM_ZCU
+ SG_ ADAS_IHBC_HighBeamReq : 149|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ ADAS_HornChirpReq : 150|1@0+ (1,0) [0|1] "" BCM_ZCU
+ SG_ ADAS_RoadPreviewBumpType : 154|3@0+ (1,0) [0|7] "" SUSP_CDC
+ SG_ ADAS_RoadPreviewBumpDist : 167|8@0+ (0.2,0) [0|50] "m" SUSP_CDC
+ SG_ ADAS_RoadPreviewBumpHeight : 175|8@0- (1,0) [-128|127] "mm" SUSP_CDC
+ SG_ ADAS_CDC_PreDampStiffReq : 183|8@0+ (1,0) [0|100] "%" SUSP_CDC
+
+BO_ 514 ADAS_FuncState_HMI_50ms: 32 ADAS_DCU
+ SG_ ADAS_HMI_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,BCM_ZCU,IVI_CDC,HUD,TBOX
+ SG_ ADAS_HMI_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,BCM_ZCU,IVI_CDC,HUD,TBOX
+ SG_ ADAS_ACC_WorkSts : 14|3@0+ (1,0) [0|7] "" VCU,IVI_CDC,HUD,TBOX
+ SG_ ADAS_LCC_PilotSts : 18|3@0+ (1,0) [0|7] "" IVI_CDC,HUD,TBOX
+ SG_ ADAS_NOA_NaviPilotSts : 22|4@0+ (1,0) [0|15] "" VCU,BCM_ZCU,IVI_CDC,HUD,TBOX
+ SG_ ADAS_NOA_ScenarioType : 26|3@0+ (1,0) [0|7] "" IVI_CDC,HUD
+ SG_ ADAS_ALC_AutoLaneChgSts : 30|4@0+ (1,0) [0|15] "" IVI_CDC,HUD
+ SG_ ADAS_TakeoverReqLevel : 34|3@0+ (1,0) [0|7] "" EPS_RWS,BCM_ZCU,IVI_CDC,HUD,TBOX
+ SG_ ADAS_HandsOnWarnLevel : 37|3@0+ (1,0) [0|7] "" IVI_CDC,HUD
+ SG_ ADAS_MRM_MinRiskManeuver : 39|2@0+ (1,0) [0|3] "" VCU,ESP_IB,BCM_ZCU,IVI_CDC,HUD,TBOX
+ SG_ ADAS_FCW_WarnLevel : 41|2@0+ (1,0) [0|3] "" IVI_CDC,HUD
+ SG_ ADAS_LDW_LKA_Sts : 44|3@0+ (1,0) [0|7] "" IVI_CDC,HUD
+ SG_ ADAS_ELK_Active : 45|1@0+ (1,0) [0|1] "" IVI_CDC,HUD
+ SG_ ADAS_BSD_LeftWarn : 47|2@0+ (1,0) [0|3] "" BCM_ZCU,IVI_CDC,HUD
+ SG_ ADAS_BSD_RightWarn : 49|2@0+ (1,0) [0|3] "" BCM_ZCU,IVI_CDC,HUD
+ SG_ ADAS_DOW_DoorOpenWarn_L : 51|2@0+ (1,0) [0|3] "" BCM_ZCU,IVI_CDC
+ SG_ ADAS_DOW_DoorOpenWarn_R : 53|2@0+ (1,0) [0|3] "" BCM_ZCU,IVI_CDC
+ SG_ ADAS_RCTA_RearCrossWarn : 55|2@0+ (1,0) [0|3] "" ESP_IB,IVI_CDC
+ SG_ ADAS_RCW_RearCollWarn : 56|1@0+ (1,0) [0|1] "" BCM_ZCU,SRS,IVI_CDC
+ SG_ ADAS_TrafficLightColor : 59|3@0+ (1,0) [0|7] "" IVI_CDC,HUD
+ SG_ ADAS_TSR_OverspeedWarn : 60|1@0+ (1,0) [0|1] "" IVI_CDC,HUD
+ SG_ ADAS_LiDAR_CameraBlockSts : 63|3@0+ (1,0) [0|7] "" BCM_ZCU,IVI_CDC,TBOX
+ SG_ ADAS_ACC_SetSpeed : 71|8@0+ (1,0) [0|250] "km/h" IVI_CDC,HUD
+ SG_ ADAS_ACC_TimeGapLevel : 74|3@0+ (1,0) [0|7] "" IVI_CDC,HUD
+ SG_ ADAS_TSR_SpeedLimitVal : 87|8@0+ (1,0) [0|250] "km/h" IVI_CDC,HUD
+ SG_ ADAS_CIPV_TargetID : 95|8@0+ (1,0) [0|255] "" IVI_CDC,HUD
+ SG_ ADAS_CIPV_ObjType : 99|4@0+ (1,0) [0|15] "" IVI_CDC,HUD
+ SG_ ADAS_CIPV_LongDist : 111|16@0+ (0.05,0) [0|300] "m" IVI_CDC,HUD
+ SG_ ADAS_CIPV_LatDist : 127|16@0- (0.05,0) [-50|50] "m" IVI_CDC,HUD
+ SG_ ADAS_CIPV_RelLongVel : 143|16@0- (0.05,0) [-100|100] "m/s" IVI_CDC,HUD
+ SG_ ADAS_EgoLaneLeftLineType : 147|4@0+ (1,0) [0|15] "" IVI_CDC,HUD
+ SG_ ADAS_EgoLaneRightLineType : 151|4@0+ (1,0) [0|15] "" IVI_CDC,HUD
+ SG_ ADAS_LaneCurvature_C2 : 159|16@0- (0.00001,0) [-0.1|0.1] "1/m" EPS_RWS,SUSP_CDC,IVI_CDC,HUD
+ SG_ ADAS_LaneHeadingAngle_C1 : 175|16@0- (0.001,0) [-1.5|1.5] "rad" IVI_CDC,HUD
+ SG_ ADAS_NOA_RemainDistToAction : 191|16@0+ (1,0) [0|10000] "m" IVI_CDC,HUD
+ SG_ ADAS_DCU_SocTemp : 207|8@0+ (1,-40) [-40|215] "degC" TMS,TBOX
+ SG_ ADAS_ADS_BlueLightReq : 208|1@0+ (1,0) [0|1] "" BCM_ZCU,IVI_CDC
+
+BO_ 528 FCR_Radar_TrackSummary_20ms: 24 FCR_RADAR
+ SG_ FCR_Checksum : 7|8@0+ (1,0) [0|255] "" ADAS_DCU,ESP_IB
+ SG_ FCR_RollingCnt : 11|4@0+ (1,0) [0|15] "" ADAS_DCU,ESP_IB
+ SG_ FCR_RadarWorkSts : 14|3@0+ (1,0) [0|7] "" ADAS_DCU,IVI_CDC,TBOX
+ SG_ FCR_BlindnessBlockFlg : 15|1@0+ (1,0) [0|1] "" ADAS_DCU,IVI_CDC
+ SG_ FCR_MisalignmentFault : 16|1@0+ (1,0) [0|1] "" ADAS_DCU,TBOX
+ SG_ FCR_ValidObjCount : 23|7@0+ (1,0) [0|127] "" ADAS_DCU
+ SG_ FCR_Obj01_TrackID : 31|8@0+ (1,0) [0|255] "" ADAS_DCU
+ SG_ FCR_Obj01_Class : 35|4@0+ (1,0) [0|15] "" ADAS_DCU
+ SG_ FCR_Obj01_ExistProb : 39|4@0+ (6.66,0) [0|100] "%" ADAS_DCU
+ SG_ FCR_Obj01_DistX : 47|16@0+ (0.02,0) [0|350] "m" ADAS_DCU,ESP_IB
+ SG_ FCR_Obj01_DistY : 63|16@0- (0.02,0) [-100|100] "m" ADAS_DCU,ESP_IB
+ SG_ FCR_Obj01_HeightZ : 79|8@0- (0.1,0) [-5|15] "m" ADAS_DCU
+ SG_ FCR_Obj01_RelVelX : 87|16@0- (0.02,0) [-120|120] "m/s" ADAS_DCU,ESP_IB
+ SG_ FCR_Obj01_RelVelY : 103|16@0- (0.02,0) [-50|50] "m/s" ADAS_DCU
+ SG_ FCR_Obj01_RelAccelX : 119|16@0- (0.01,0) [-20|20] "m/s2" ADAS_DCU,ESP_IB
+ SG_ FCR_Obj01_RCS : 135|8@0- (0.5,0) [-64|63.5] "dBsm" ADAS_DCU
+ SG_ FCR_TTC_PrimaryTarget : 143|8@0+ (0.05,0) [0|12.75] "s" ADAS_DCU,ESP_IB
+
+BO_ 544 APA_USS_Parking_20ms: 32 APA_USS
+ SG_ APA_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,ESP_IB,EPS_RWS,EPB,ADAS_DCU,IVI_CDC
+ SG_ APA_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,ESP_IB,EPS_RWS,EPB,ADAS_DCU,IVI_CDC
+ SG_ APA_SystemSts : 15|4@0+ (1,0) [0|15] "" VCU,ESP_IB,EPS_RWS,EPB,BCM_ZCU,IVI_CDC,HUD,TBOX
+ SG_ APA_ParkModeActive : 19|4@0+ (1,0) [0|15] "" VCU,IVI_CDC,TBOX
+ SG_ APA_SlotSearchSts : 21|2@0+ (1,0) [0|3] "" IVI_CDC
+ SG_ APA_RPA_PhoneHeartbeatOk : 22|1@0+ (1,0) [0|1] "" VCU,BCM_ZCU,TBOX
+ SG_ APA_MEB_LowSpdBrakeTrig : 23|1@0+ (1,0) [0|1] "" ESP_IB,IVI_CDC
+ SG_ APA_GearReq : 26|3@0+ (1,0) [0|7] "" VCU
+ SG_ APA_EPB_Req : 28|2@0+ (1,0) [0|3] "" EPB
+ SG_ APA_SteerCtrlActive : 29|1@0+ (1,0) [0|1] "" EPS_RWS
+ SG_ APA_FoldMirrorReq : 31|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ APA_StopDistRemain : 39|16@0+ (0.01,0) [0|50] "m" ESP_IB,IVI_CDC
+ SG_ APA_SpeedLimitReq : 55|8@0+ (0.1,0) [0|15] "km/h" VCU,ESP_IB
+ SG_ APA_TargetSteerWhlAng : 63|16@0- (0.1,0) [-900|900] "deg" EPS_RWS
+ SG_ APA_ParkProgressPct : 79|8@0+ (1,0) [0|100] "%" IVI_CDC,TBOX
+ SG_ USS_Dist_FL_Corner : 87|8@0+ (2,0) [0|510] "cm" ADAS_DCU,IVI_CDC
+ SG_ USS_Dist_FL_Mid : 95|8@0+ (2,0) [0|510] "cm" ADAS_DCU,IVI_CDC
+ SG_ USS_Dist_FR_Mid : 103|8@0+ (2,0) [0|510] "cm" ADAS_DCU,IVI_CDC
+ SG_ USS_Dist_FR_Corner : 111|8@0+ (2,0) [0|510] "cm" ADAS_DCU,IVI_CDC
+ SG_ USS_Dist_RL_Corner : 119|8@0+ (2,0) [0|510] "cm" ADAS_DCU,IVI_CDC
+ SG_ USS_Dist_RL_Mid : 127|8@0+ (2,0) [0|510] "cm" ADAS_DCU,IVI_CDC
+ SG_ USS_Dist_RR_Mid : 135|8@0+ (2,0) [0|510] "cm" ADAS_DCU,IVI_CDC
+ SG_ USS_Dist_RR_Corner : 143|8@0+ (2,0) [0|510] "cm" ADAS_DCU,IVI_CDC
+ SG_ USS_Dist_Side_FL : 151|8@0+ (2,0) [0|510] "cm" ADAS_DCU,IVI_CDC
+ SG_ USS_Dist_Side_FR : 159|8@0+ (2,0) [0|510] "cm" ADAS_DCU,IVI_CDC
+ SG_ USS_Dist_Side_RL : 167|8@0+ (2,0) [0|510] "cm" ADAS_DCU,IVI_CDC
+ SG_ USS_Dist_Side_RR : 175|8@0+ (2,0) [0|510] "cm" ADAS_DCU,IVI_CDC
+ SG_ USS_SensorFaultMask : 183|16@0+ (1,0) [0|4095] "" IVI_CDC,TBOX
+
+BO_ 640 BCM_ZCU_Doors_Windows_50ms: 32 BCM_ZCU
+ SG_ BCM_DW_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,ESP_IB,EPB,ADAS_DCU,IVI_CDC,TBOX
+ SG_ BCM_DW_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,ESP_IB,EPB,ADAS_DCU,IVI_CDC,TBOX
+ SG_ BCM_CentralLockSts : 13|2@0+ (1,0) [0|3] "" VCU,PEPS,IVI_CDC,TBOX
+ SG_ BCM_DoorAjar_FL : 14|1@0+ (1,0) [0|1] "" VCU,ESP_IB,EPB,SUSP_CDC,ADAS_DCU,APA_USS,IVI_CDC,HUD,TBOX
+ SG_ BCM_DoorAjar_FR : 15|1@0+ (1,0) [0|1] "" VCU,ESP_IB,EPB,SUSP_CDC,ADAS_DCU,APA_USS,IVI_CDC,HUD,TBOX
+ SG_ BCM_DoorAjar_RL : 16|1@0+ (1,0) [0|1] "" VCU,ESP_IB,EPB,SUSP_CDC,ADAS_DCU,APA_USS,IVI_CDC,HUD,TBOX
+ SG_ BCM_DoorAjar_RR : 17|1@0+ (1,0) [0|1] "" VCU,ESP_IB,EPB,SUSP_CDC,ADAS_DCU,APA_USS,IVI_CDC,HUD,TBOX
+ SG_ BCM_FrontHoodAjar : 18|1@0+ (1,0) [0|1] "" VCU,ADAS_DCU,APA_USS,IVI_CDC,HUD,TBOX
+ SG_ BCM_RearTrunkAjar : 19|1@0+ (1,0) [0|1] "" VCU,SUSP_CDC,ADAS_DCU,APA_USS,IVI_CDC,HUD,TBOX
+ SG_ BCM_ChgPortCapSts_AC : 21|2@0+ (1,0) [0|3] "" VCU,BMS,IVI_CDC,TBOX
+ SG_ BCM_ChgPortCapSts_DC : 23|2@0+ (1,0) [0|3] "" VCU,BMS,IVI_CDC,TBOX
+ SG_ BCM_FlushHandleSts_FL : 25|2@0+ (1,0) [0|3] "" PEPS,IVI_CDC
+ SG_ BCM_FlushHandleSts_FR : 27|2@0+ (1,0) [0|3] "" PEPS,IVI_CDC
+ SG_ BCM_FlushHandleSts_RL : 29|2@0+ (1,0) [0|3] "" PEPS,IVI_CDC
+ SG_ BCM_FlushHandleSts_RR : 31|2@0+ (1,0) [0|3] "" PEPS,IVI_CDC
+ SG_ BCM_ChildLockSts_L : 32|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX
+ SG_ BCM_ChildLockSts_R : 33|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX
+ SG_ BCM_MirrorFoldSts_L : 35|2@0+ (1,0) [0|3] "" ADAS_DCU,APA_USS,IVI_CDC
+ SG_ BCM_MirrorFoldSts_R : 37|2@0+ (1,0) [0|3] "" ADAS_DCU,APA_USS,IVI_CDC
+ SG_ BCM_AntiTheftAlarmSts : 40|3@0+ (1,0) [0|7] "" PEPS,IVI_CDC,TBOX
+ SG_ BCM_SentryModeCamTrig : 41|1@0+ (1,0) [0|1] "" ADAS_DCU,IVI_CDC,TBOX
+ SG_ BCM_WinAntiPinchTrig_Mask : 45|4@0+ (1,0) [0|15] "" IVI_CDC,TBOX
+ SG_ BCM_FramelessShortDrop_Mask : 51|4@0+ (1,0) [0|15] "" IVI_CDC
+ SG_ BCM_WinPos_FL : 63|8@0+ (0.5,0) [0|100] "%" IVI_CDC,HVAC,TBOX
+ SG_ BCM_WinPos_FR : 71|8@0+ (0.5,0) [0|100] "%" IVI_CDC,HVAC,TBOX
+ SG_ BCM_WinPos_RL : 79|8@0+ (0.5,0) [0|100] "%" IVI_CDC,HVAC,TBOX
+ SG_ BCM_WinPos_RR : 87|8@0+ (0.5,0) [0|100] "%" IVI_CDC,HVAC,TBOX
+ SG_ BCM_SunshadeCurtainPos : 95|8@0+ (1,0) [0|100] "%" IVI_CDC,HVAC,TBOX
+ SG_ BCM_EC_RoofDimmingLevel : 103|8@0+ (1,0) [0|100] "%" IVI_CDC,HVAC
+ SG_ BCM_PowerTrunkPos : 111|8@0+ (1,0) [0|100] "%" IVI_CDC,TBOX
+ SG_ BCM_PowerDoorAngle_FL : 119|8@0+ (0.5,0) [0|90] "deg" ADAS_DCU,APA_USS,IVI_CDC
+ SG_ BCM_PowerDoorAngle_FR : 127|8@0+ (0.5,0) [0|90] "deg" ADAS_DCU,APA_USS,IVI_CDC
+ SG_ BCM_ActiveSpoilerPos : 135|8@0+ (1,0) [0|100] "%" VCU,ESP_IB,IVI_CDC
+ SG_ BCM_ActiveSpoilerMode : 138|3@0+ (1,0) [0|7] "" IVI_CDC
+ SG_ BCM_12V_BattSOC : 151|8@0+ (0.5,0) [0|100] "%" VCU,OBC_DCDC,IVI_CDC,TBOX
+ SG_ BCM_12V_BattVolt : 159|8@0+ (0.1,0) [0|25.5] "V" VCU,OBC_DCDC,IVI_CDC,TBOX
+ SG_ BCM_12V_BattCurrent : 167|16@0- (0.1,0) [-500|500] "A" VCU,OBC_DCDC,TBOX
+ SG_ BCM_12V_BattTemp : 183|8@0+ (1,-40) [-40|215] "degC" VCU,OBC_DCDC,TBOX
+
+BO_ 642 BCM_ZCU_Lights_Wipers_50ms: 24 BCM_ZCU
+ SG_ BCM_LW_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,ADAS_DCU,IVI_CDC,HUD,TBOX
+ SG_ BCM_LW_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,ADAS_DCU,IVI_CDC,HUD,TBOX
+ SG_ BCM_LightSwitchPos : 14|3@0+ (1,0) [0|7] "" ADAS_DCU,IVI_CDC,HUD
+ SG_ BCM_TurnLightSts_L : 15|1@0+ (1,0) [0|1] "" ESP_IB,ADAS_DCU,APA_USS,IVI_CDC,HUD
+ SG_ BCM_TurnLightSts_R : 16|1@0+ (1,0) [0|1] "" ESP_IB,ADAS_DCU,APA_USS,IVI_CDC,HUD
+ SG_ BCM_HazardLightSts : 17|1@0+ (1,0) [0|1] "" VCU,ADAS_DCU,APA_USS,IVI_CDC,HUD,TBOX
+ SG_ BCM_PositionLightSts : 18|1@0+ (1,0) [0|1] "" IVI_CDC,HUD,TBOX
+ SG_ BCM_DRL_DayRunLightSts : 19|1@0+ (1,0) [0|1] "" IVI_CDC
+ SG_ BCM_LowBeamSts : 20|1@0+ (1,0) [0|1] "" ADAS_DCU,IVI_CDC,HUD,TBOX
+ SG_ BCM_HighBeamSts : 21|1@0+ (1,0) [0|1] "" ADAS_DCU,IVI_CDC,HUD,TBOX
+ SG_ BCM_ADB_MatrixBeamAct : 23|2@0+ (1,0) [0|3] "" ADAS_DCU,IVI_CDC,HUD
+ SG_ BCM_RearFogLightSts : 24|1@0+ (1,0) [0|1] "" ADAS_DCU,IVI_CDC,HUD
+ SG_ BCM_BrakeLightActSts : 25|1@0+ (1,0) [0|1] "" VCU,ESP_IB,ADAS_DCU,IVI_CDC
+ SG_ BCM_ReverseLightSts : 26|1@0+ (1,0) [0|1] "" ADAS_DCU,APA_USS,IVI_CDC
+ SG_ BCM_ADS_BlueLightSts : 27|1@0+ (1,0) [0|1] "" ADAS_DCU,IVI_CDC
+ SG_ BCM_TurnStalkInput : 30|3@0+ (1,0) [0|7] "" ADAS_DCU,IVI_CDC
+ SG_ BCM_HighBeamFlashInput : 31|1@0+ (1,0) [0|1] "" ADAS_DCU,IVI_CDC
+ SG_ BCM_FrontWiperSts : 34|3@0+ (1,0) [0|7] "" ESP_IB,ADAS_DCU,IVI_CDC
+ SG_ BCM_FrontWasherAct : 35|1@0+ (1,0) [0|1] "" ADAS_DCU,IVI_CDC
+ SG_ BCM_LiDAR_CamWashAct : 36|1@0+ (1,0) [0|1] "" ADAS_DCU
+ SG_ BCM_RearMirrorHeatSts : 37|1@0+ (1,0) [0|1] "" VCU,IVI_CDC,HVAC
+ SG_ BCM_RearWindshieldHeatSts : 38|1@0+ (1,0) [0|1] "" VCU,IVI_CDC,HVAC
+ SG_ BCM_HornActSts : 39|1@0+ (1,0) [0|1] "" ADAS_DCU,TBOX
+ SG_ BCM_RainFallIntensity : 47|8@0+ (1,0) [0|100] "%" ESP_IB,ADAS_DCU,IVI_CDC,HVAC
+ SG_ BCM_SolarIrradiance_L : 55|16@0+ (1,0) [0|1500] "W/m2" IVI_CDC,HUD,HVAC
+ SG_ BCM_SolarIrradiance_R : 71|16@0+ (1,0) [0|1500] "W/m2" IVI_CDC,HUD,HVAC
+ SG_ BCM_DriverSeatOccupySts : 81|2@0+ (1,0) [0|3] "" VCU,ESP_IB,EPB,ADAS_DCU,SRS,IVI_CDC,HVAC
+ SG_ BCM_PassSeatOccupySts : 83|2@0+ (1,0) [0|3] "" SRS,IVI_CDC,HVAC
+ SG_ BCM_SeatHeatVentLvl_FL : 87|4@0- (1,0) [-3|3] "" IVI_CDC,HVAC,TBOX
+ SG_ BCM_SeatHeatVentLvl_FR : 91|4@0- (1,0) [-3|3] "" IVI_CDC,HVAC,TBOX
+ SG_ BCM_SeatMassageMode_FL : 95|4@0+ (1,0) [0|15] "" IVI_CDC
+ SG_ BCM_SteerWheelHeatLvl : 98|2@0+ (1,0) [0|3] "" VCU,IVI_CDC,TBOX
+ SG_ BCM_AmbientLightColorIdx : 111|8@0+ (1,0) [0|255] "" IVI_CDC
+ SG_ BCM_AmbientLightBright : 119|8@0+ (1,0) [0|100] "%" IVI_CDC
+ SG_ BCM_LightFaultMask : 127|16@0+ (1,0) [0|65535] "" IVI_CDC,TBOX
+
+BO_ 656 PEPS_DigitalKey_Auth_50ms: 16 PEPS
+ SG_ PEPS_Checksum : 7|8@0+ (1,0) [0|255] "" CGW,VCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ PEPS_RollingCnt : 11|4@0+ (1,0) [0|15] "" CGW,VCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ PEPS_ImmobilizerAuthSts : 13|2@0+ (1,0) [0|3] "" CGW,VCU,IVI_CDC
+ SG_ PEPS_ActiveKeyType : 18|3@0+ (1,0) [0|7] "" CGW,BCM_ZCU,IVI_CDC,TBOX
+ SG_ PEPS_ActiveUserID : 23|5@0+ (1,0) [0|31] "" BCM_ZCU,IVI_CDC,HUD,HVAC,TBOX
+ SG_ PEPS_KeyInCabinSts : 25|2@0+ (1,0) [0|3] "" CGW,VCU,BCM_ZCU,IVI_CDC
+ SG_ PEPS_WalkAwayLockTrig : 26|1@0+ (1,0) [0|1] "" BCM_ZCU,IVI_CDC
+ SG_ PEPS_ApproachWelcomeTrig : 27|1@0+ (1,0) [0|1] "" BCM_ZCU,SUSP_CDC,IVI_CDC
+ SG_ PEPS_NFC_CardTapZone : 30|3@0+ (1,0) [0|7] "" BCM_ZCU,IVI_CDC
+ SG_ PEPS_FobLowBattWarn : 31|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX
+ SG_ PEPS_UWB_KeyZone : 35|4@0+ (1,0) [0|15] "" BCM_ZCU,APA_USS,IVI_CDC
+ SG_ PEPS_BLE_ConnCount : 39|4@0+ (1,0) [0|15] "" IVI_CDC,TBOX
+ SG_ PEPS_UWB_KeyDistance : 47|16@0+ (0.01,0) [0|100] "m" BCM_ZCU,APA_USS,IVI_CDC
+ SG_ PEPS_UWB_KeyAzimuth : 63|16@0- (0.1,0) [-180|180] "deg" BCM_ZCU,APA_USS,IVI_CDC
+ SG_ PEPS_ChallengeSeedEcho : 79|32@0+ (1,0) [0|4294967295] "" CGW,VCU
+
+BO_ 672 TPMS_TireState_200ms: 16 TPMS
+ SG_ TPMS_Checksum : 7|8@0+ (1,0) [0|255] "" ESP_IB,ADAS_DCU,IVI_CDC,HUD,TBOX
+ SG_ TPMS_RollingCnt : 11|4@0+ (1,0) [0|15] "" ESP_IB,ADAS_DCU,IVI_CDC,HUD,TBOX
+ SG_ TPMS_SystemFault : 12|1@0+ (1,0) [0|1] "" IVI_CDC,HUD,TBOX
+ SG_ TPMS_LearnCalibSts : 14|2@0+ (1,0) [0|3] "" IVI_CDC
+ SG_ TPMS_RapidLeakFlag_Mask : 19|4@0+ (1,0) [0|15] "" ESP_IB,ADAS_DCU,IVI_CDC,HUD,TBOX
+ SG_ TPMS_SensorLowBatt_Mask : 23|4@0+ (1,0) [0|15] "" IVI_CDC,TBOX
+ SG_ TPMS_WarnSts_FL : 25|2@0+ (1,0) [0|3] "" IVI_CDC,HUD,TBOX
+ SG_ TPMS_WarnSts_FR : 27|2@0+ (1,0) [0|3] "" IVI_CDC,HUD,TBOX
+ SG_ TPMS_WarnSts_RL : 29|2@0+ (1,0) [0|3] "" IVI_CDC,HUD,TBOX
+ SG_ TPMS_WarnSts_RR : 31|2@0+ (1,0) [0|3] "" IVI_CDC,HUD,TBOX
+ SG_ TPMS_Press_FL : 39|8@0+ (2.5,0) [0|637.5] "kPa" ESP_IB,SUSP_CDC,IVI_CDC,HUD,TBOX
+ SG_ TPMS_Press_FR : 47|8@0+ (2.5,0) [0|637.5] "kPa" ESP_IB,SUSP_CDC,IVI_CDC,HUD,TBOX
+ SG_ TPMS_Press_RL : 55|8@0+ (2.5,0) [0|637.5] "kPa" ESP_IB,SUSP_CDC,IVI_CDC,HUD,TBOX
+ SG_ TPMS_Press_RR : 63|8@0+ (2.5,0) [0|637.5] "kPa" ESP_IB,SUSP_CDC,IVI_CDC,HUD,TBOX
+ SG_ TPMS_Temp_FL : 71|8@0+ (1,-50) [-50|205] "degC" IVI_CDC,HUD,TBOX
+ SG_ TPMS_Temp_FR : 79|8@0+ (1,-50) [-50|205] "degC" IVI_CDC,HUD,TBOX
+ SG_ TPMS_Temp_RL : 87|8@0+ (1,-50) [-50|205] "degC" IVI_CDC,HUD,TBOX
+ SG_ TPMS_Temp_RR : 95|8@0+ (1,-50) [-50|205] "degC" IVI_CDC,HUD,TBOX
+
+BO_ 128 SRS_Crash_Safety_20ms: 16 SRS
+ SG_ SRS_Checksum : 7|8@0+ (1,0) [0|255] "" CGW,VCU,BMS,MCU_F,MCU_R,ESP_IB,ADAS_DCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ SRS_RollingCnt : 11|4@0+ (1,0) [0|15] "" CGW,VCU,BMS,MCU_F,MCU_R,ESP_IB,ADAS_DCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ SRS_CrashOutputSts : 14|3@0+ (1,0) [0|7] "" CGW,VCU,BMS,MCU_F,MCU_R,ESP_IB,EPB,ADAS_DCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ SRS_HV_PyroFuseCutReq : 15|1@0+ (1,0) [0|1] "" VCU,BMS,MCU_F,MCU_R
+ SG_ SRS_FrontCrashDetected : 16|1@0+ (1,0) [0|1] "" VCU,BMS,BCM_ZCU,TBOX
+ SG_ SRS_RearCrashDetected : 17|1@0+ (1,0) [0|1] "" VCU,BMS,BCM_ZCU,TBOX
+ SG_ SRS_LeftSideCrashDetect : 18|1@0+ (1,0) [0|1] "" VCU,BMS,BCM_ZCU,TBOX
+ SG_ SRS_RightSideCrashDetect : 19|1@0+ (1,0) [0|1] "" VCU,BMS,BCM_ZCU,TBOX
+ SG_ SRS_RolloverDetected : 20|1@0+ (1,0) [0|1] "" VCU,BMS,ESP_IB,BCM_ZCU,TBOX
+ SG_ SRS_PedestrianPopHoodAct : 21|1@0+ (1,0) [0|1] "" ADAS_DCU,BCM_ZCU,IVI_CDC,TBOX
+ SG_ SRS_ECall_AutoTrigReq : 22|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX
+ SG_ SRS_AirbagWarningLamp : 23|1@0+ (1,0) [0|1] "" IVI_CDC,HUD,TBOX
+ SG_ SRS_BeltBuckle_Driver : 25|2@0+ (1,0) [0|3] "" VCU,ESP_IB,EPB,ADAS_DCU,APA_USS,BCM_ZCU,IVI_CDC,HUD
+ SG_ SRS_BeltBuckle_Pass : 27|2@0+ (1,0) [0|3] "" ADAS_DCU,BCM_ZCU,IVI_CDC,HUD
+ SG_ SRS_BeltBuckle_RL : 29|2@0+ (1,0) [0|3] "" IVI_CDC
+ SG_ SRS_BeltBuckle_RM : 31|2@0+ (1,0) [0|3] "" IVI_CDC
+ SG_ SRS_BeltBuckle_RR : 33|2@0+ (1,0) [0|3] "" IVI_CDC
+ SG_ SRS_MotorPreTensionAct_L : 34|1@0+ (1,0) [0|1] "" ESP_IB,ADAS_DCU,IVI_CDC
+ SG_ SRS_MotorPreTensionAct_R : 35|1@0+ (1,0) [0|1] "" ESP_IB,ADAS_DCU,IVI_CDC
+ SG_ SRS_PassAirbagCutOffSts : 37|2@0+ (1,0) [0|3] "" IVI_CDC
+ SG_ SRS_CrashDeltaV_Long : 47|16@0- (0.1,0) [-150|150] "km/h" TBOX
+ SG_ SRS_CrashDeltaV_Lat : 63|16@0- (0.1,0) [-150|150] "km/h" TBOX
+ SG_ SRS_EventCounter : 79|8@0+ (1,0) [0|255] "" VCU,BMS,TBOX
+
+BO_ 768 IVI_VehSetting_Ctrl_50ms: 32 IVI_CDC
+ SG_ IVI_Ctrl_Checksum : 7|8@0+ (1,0) [0|255] "" CGW,VCU,BMS,ESP_IB,EPS_RWS,SUSP_CDC,ADAS_DCU,BCM_ZCU,HUD,HVAC
+ SG_ IVI_Ctrl_RollingCnt : 11|4@0+ (1,0) [0|15] "" CGW,VCU,BMS,ESP_IB,EPS_RWS,SUSP_CDC,ADAS_DCU,BCM_ZCU,HUD,HVAC
+ SG_ IVI_DriveModeSetReq : 15|4@0+ (1,0) [0|15] "" VCU,ESP_IB,EPS_RWS,SUSP_CDC,TMS
+ SG_ IVI_RegenLevelSetReq : 17|2@0+ (1,0) [0|3] "" VCU
+ SG_ IVI_OnePedalSwitchReq : 19|2@0+ (1,0) [0|3] "" VCU
+ SG_ IVI_CreepModeSetReq : 21|2@0+ (1,0) [0|3] "" VCU
+ SG_ IVI_ESP_OffSwitchReq : 23|2@0+ (1,0) [0|3] "" ESP_IB
+ SG_ IVI_AVH_SwitchReq : 25|2@0+ (1,0) [0|3] "" ESP_IB
+ SG_ IVI_HDC_SwitchReq : 27|2@0+ (1,0) [0|3] "" ESP_IB
+ SG_ IVI_EPS_FeelSetReq : 29|2@0+ (1,0) [0|3] "" EPS_RWS
+ SG_ IVI_RWS_CrabWalkReq : 31|2@0+ (1,0) [0|3] "" EPS_RWS,VCU
+ SG_ IVI_SuspHeightSetReq : 34|3@0+ (1,0) [0|7] "" SUSP_CDC
+ SG_ IVI_SuspDampSetReq : 36|2@0+ (1,0) [0|3] "" SUSP_CDC
+ SG_ IVI_EasyEntrySwitchReq : 38|2@0+ (1,0) [0|3] "" SUSP_CDC,BCM_ZCU
+ SG_ IVI_SpoilerModeSetReq : 41|3@0+ (1,0) [0|7] "" BCM_ZCU
+ SG_ IVI_NOA_EnableSwitchReq : 43|2@0+ (1,0) [0|3] "" ADAS_DCU
+ SG_ IVI_AEB_EnableSwitchReq : 45|2@0+ (1,0) [0|3] "" ADAS_DCU
+ SG_ IVI_BSD_DOW_SwitchReq : 47|2@0+ (1,0) [0|3] "" ADAS_DCU
+ SG_ IVI_APA_SlotSelectID : 55|8@0+ (1,0) [0|255] "" APA_USS
+ SG_ IVI_APA_FuncCmd : 59|4@0+ (1,0) [0|15] "" APA_USS
+ SG_ IVI_SentryModeSwitchReq : 61|2@0+ (1,0) [0|3] "" BCM_ZCU,ADAS_DCU,TBOX
+ SG_ IVI_CampPetNapSceneMode : 66|3@0+ (1,0) [0|7] "" CGW,VCU,BCM_ZCU,HVAC,TBOX
+ SG_ IVI_V2L_DischargeSwitch : 68|2@0+ (1,0) [0|3] "" VCU,OBC_DCDC,BMS
+ SG_ IVI_BattPreHeatSwitch : 70|2@0+ (1,0) [0|3] "" BMS,TMS
+ SG_ IVI_ChgTargetSOC_Req : 79|8@0+ (1,0) [0|100] "%" BMS,TBOX
+ SG_ IVI_ChgPortCapCtrlReq : 82|3@0+ (1,0) [0|7] "" BCM_ZCU
+ SG_ IVI_CentralLockCtrlReq : 84|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ IVI_TrunkCtrlReq : 86|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ IVI_WinPosReq_All : 95|8@0+ (1,0) [0|100] "%" BCM_ZCU
+ SG_ IVI_EC_RoofDimReq : 103|8@0+ (1,0) [0|100] "%" BCM_ZCU
+ SG_ IVI_AmbientLightColorReq : 111|8@0+ (1,0) [0|255] "" BCM_ZCU
+ SG_ IVI_AmbientLightBrightReq : 119|8@0+ (1,0) [0|100] "%" BCM_ZCU
+ SG_ IVI_DMS_FatigueLevel : 122|3@0+ (1,0) [0|7] "" ADAS_DCU,BCM_ZCU,HUD,TBOX
+ SG_ IVI_DMS_DistractionWarn : 124|2@0+ (1,0) [0|3] "" ADAS_DCU,HUD
+ SG_ IVI_DMS_EyeGazeZone : 131|4@0+ (1,0) [0|15] "" ADAS_DCU,HUD
+ SG_ IVI_OMS_ChildLeftWarn : 133|2@0+ (1,0) [0|3] "" BCM_ZCU,HVAC,TBOX
+ SG_ IVI_HVAC_PowerSwitchReq : 135|2@0+ (1,0) [0|3] "" HVAC
+ SG_ IVI_HVAC_AutoModeReq : 137|2@0+ (1,0) [0|3] "" HVAC
+ SG_ IVI_HVAC_TempSet_FL : 143|8@0+ (0.5,16) [16|32] "degC" HVAC
+ SG_ IVI_HVAC_TempSet_FR : 151|8@0+ (0.5,16) [16|32] "degC" HVAC
+ SG_ IVI_HVAC_TempSet_Rear : 159|8@0+ (0.5,16) [16|32] "degC" HVAC
+ SG_ IVI_HVAC_BlowerLvlReq : 163|4@0+ (1,0) [0|15] "" HVAC
+ SG_ IVI_SeatHeatVentReq_FL : 167|4@0- (1,0) [-3|3] "" BCM_ZCU
+ SG_ IVI_SeatHeatVentReq_FR : 171|4@0- (1,0) [-3|3] "" BCM_ZCU
+ SG_ IVI_HUD_SwitchReq : 173|2@0+ (1,0) [0|3] "" HUD
+ SG_ IVI_HUD_HeightSetReq : 183|8@0+ (1,0) [0|100] "%" HUD
+ SG_ IVI_HUD_DisplayModeReq : 186|3@0+ (1,0) [0|7] "" HUD
+
+BO_ 770 IVI_Navi_MapHorizon_100ms: 24 IVI_CDC
+ SG_ IVI_Nav_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,BMS,TMS,ADAS_DCU,HUD
+ SG_ IVI_Nav_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,BMS,TMS,ADAS_DCU,HUD
+ SG_ IVI_NaviActiveSts : 13|2@0+ (1,0) [0|3] "" VCU,BMS,TMS,ADAS_DCU,HUD
+ SG_ IVI_NavRoadClass : 18|3@0+ (1,0) [0|7] "" VCU,SUSP_CDC,ADAS_DCU,BCM_ZCU
+ SG_ IVI_NavTunnelAheadFlg : 19|1@0+ (1,0) [0|1] "" BCM_ZCU,HVAC,ADAS_DCU
+ SG_ IVI_NavTollBoothAhead : 20|1@0+ (1,0) [0|1] "" ADAS_DCU,HUD
+ SG_ IVI_NavDestIsSuperChg : 21|1@0+ (1,0) [0|1] "" BMS,TMS,VCU
+ SG_ IVI_NavWeatherCond : 27|4@0+ (1,0) [0|15] "" VCU,TMS,ADAS_DCU,HUD
+ SG_ IVI_NavTurnIconType : 31|5@0+ (1,0) [0|31] "" ADAS_DCU,HUD
+ SG_ IVI_NavNextTurnDist : 47|16@0+ (1,0) [0|65535] "m" ADAS_DCU,HUD
+ SG_ IVI_NavRemainTotalDist : 63|24@0+ (0.1,0) [0|1677721.5] "km" VCU,BMS,HUD
+ SG_ IVI_NavDestChgStationDist : 95|16@0+ (0.1,0) [0|6553.5] "km" BMS,TMS
+ SG_ IVI_NavDestEstArriveSOC : 111|8@0+ (0.5,0) [0|100] "%" VCU,BMS,HUD
+ SG_ IVI_NavCurrRoadSpdLimit : 119|8@0+ (1,0) [0|250] "km/h" ADAS_DCU,HUD
+ SG_ IVI_NavNextSlopeGrad : 127|8@0- (0.5,0) [-45|45] "%" VCU,BMS,ADAS_DCU
+ SG_ IVI_NavTrafficJamLevel : 130|3@0+ (1,0) [0|7] "" VCU,HVAC,HUD
+
+BO_ 800 TBOX_Telematics_GNSS_100ms: 32 TBOX
+ SG_ TBOX_Checksum : 7|8@0+ (1,0) [0|255] "" CGW,VCU,BMS,ADAS_DCU,BCM_ZCU,IVI_CDC,HVAC
+ SG_ TBOX_RollingCnt : 11|4@0+ (1,0) [0|15] "" CGW,VCU,BMS,ADAS_DCU,BCM_ZCU,IVI_CDC,HVAC
+ SG_ TBOX_5G_NetSignalBar : 14|3@0+ (1,0) [0|7] "" IVI_CDC
+ SG_ TBOX_5G_ConnSts : 16|2@0+ (1,0) [0|3] "" CGW,IVI_CDC
+ SG_ TBOX_GNSS_FixQuality : 19|3@0+ (1,0) [0|7] "" ADAS_DCU,IVI_CDC
+ SG_ TBOX_V2X_ActiveSts : 21|2@0+ (1,0) [0|3] "" ADAS_DCU,IVI_CDC,HUD
+ SG_ TBOX_ECall_WorkSts : 24|3@0+ (1,0) [0|7] "" SRS,IVI_CDC
+ SG_ TBOX_OTA_DownloadPct : 31|8@0+ (1,0) [0|100] "%" CGW,IVI_CDC
+ SG_ TBOX_OTA_PkgReadyNotify : 33|2@0+ (1,0) [0|3] "" CGW,IVI_CDC
+ SG_ TBOX_RemoteLockCmd : 35|2@0+ (1,0) [0|3] "" CGW,BCM_ZCU
+ SG_ TBOX_RemoteAC_Cmd : 37|2@0+ (1,0) [0|3] "" CGW,VCU,TMS,HVAC
+ SG_ TBOX_RemoteAC_TargetTemp : 47|8@0+ (0.5,16) [16|32] "degC" HVAC
+ SG_ TBOX_RemoteSeatHeatCmd_FL : 51|4@0- (1,0) [-3|3] "" BCM_ZCU
+ SG_ TBOX_RemoteBattPreHeatCmd : 53|2@0+ (1,0) [0|3] "" VCU,BMS,TMS
+ SG_ TBOX_RemoteChgStartStopCmd : 55|2@0+ (1,0) [0|3] "" VCU,BMS,OBC_DCDC
+ SG_ TBOX_RemoteFlashHornCmd : 57|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ TBOX_RemoteWinVentCmd : 59|2@0+ (1,0) [0|3] "" BCM_ZCU
+ SG_ TBOX_RemoteSentryViewAct : 60|1@0+ (1,0) [0|1] "" ADAS_DCU,IVI_CDC
+ SG_ TBOX_GNSS_Longitude : 71|32@0- (0.0000001,0) [-180|180] "deg" ADAS_DCU,IVI_CDC
+ SG_ TBOX_GNSS_Latitude : 103|32@0- (0.0000001,0) [-90|90] "deg" ADAS_DCU,IVI_CDC
+ SG_ TBOX_GNSS_Altitude : 135|16@0- (0.1,0) [-1000|8848] "m" VCU,TMS,ADAS_DCU,IVI_CDC
+ SG_ TBOX_GNSS_Heading : 151|16@0+ (0.01,0) [0|360] "deg" ADAS_DCU,IVI_CDC
+ SG_ TBOX_V2X_GLOSA_RecSpd : 167|8@0+ (1,0) [0|150] "km/h" ADAS_DCU,IVI_CDC,HUD
+ SG_ TBOX_V2X_RedLightRemainSec : 175|8@0+ (1,0) [0|255] "s" ADAS_DCU,IVI_CDC,HUD
+
+BO_ 816 HUD_AR_DisplaySts_100ms: 16 HUD
+ SG_ HUD_Checksum : 7|8@0+ (1,0) [0|255] "" ADAS_DCU,IVI_CDC
+ SG_ HUD_RollingCnt : 11|4@0+ (1,0) [0|15] "" ADAS_DCU,IVI_CDC
+ SG_ HUD_PowerSts : 13|2@0+ (1,0) [0|3] "" IVI_CDC
+ SG_ HUD_DisplayModeAct : 18|3@0+ (1,0) [0|7] "" IVI_CDC
+ SG_ HUD_SnowHighContrastAct : 19|1@0+ (1,0) [0|1] "" IVI_CDC
+ SG_ HUD_AR_CalibSts : 21|2@0+ (1,0) [0|3] "" ADAS_DCU,IVI_CDC
+ SG_ HUD_SunburnProtectActive : 22|1@0+ (1,0) [0|1] "" IVI_CDC
+ SG_ HUD_OverTempDerating : 23|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX
+ SG_ HUD_MirrorHeightPosAct : 31|8@0+ (1,0) [0|100] "%" IVI_CDC
+ SG_ HUD_AutoBrightnessAct : 39|8@0+ (1,0) [0|100] "%" IVI_CDC
+ SG_ HUD_AR_FusionLatencyMs : 47|8@0+ (1,0) [0|255] "ms" ADAS_DCU
+ SG_ HUD_OpticalEngineTemp : 55|8@0+ (1,-40) [-40|215] "degC" TBOX
+ SG_ HUD_FaultCode : 63|16@0+ (1,0) [0|65535] "" IVI_CDC,TBOX
+
+BO_ 832 HVAC_CabinClimate_100ms: 24 HVAC
+ SG_ HVAC_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,TMS,BCM_ZCU,IVI_CDC,TBOX
+ SG_ HVAC_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,TMS,BCM_ZCU,IVI_CDC,TBOX
+ SG_ HVAC_SystemPowerSts : 12|1@0+ (1,0) [0|1] "" VCU,TMS,IVI_CDC,TBOX
+ SG_ HVAC_AutoModeSts : 13|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX
+ SG_ HVAC_AC_CompReq : 14|1@0+ (1,0) [0|1] "" VCU,TMS
+ SG_ HVAC_RecircModeSts : 17|2@0+ (1,0) [0|3] "" TMS,IVI_CDC,TBOX
+ SG_ HVAC_FrontDefrostSts : 18|1@0+ (1,0) [0|1] "" VCU,TMS,IVI_CDC,TBOX
+ SG_ HVAC_EcoClimateSts : 19|1@0+ (1,0) [0|1] "" VCU,TMS,IVI_CDC
+ SG_ HVAC_AirDistMode_Front : 22|3@0+ (1,0) [0|7] "" IVI_CDC
+ SG_ HVAC_AutoAntiFogActive : 23|1@0+ (1,0) [0|1] "" TMS,IVI_CDC
+ SG_ HVAC_AfterblowDryActive : 24|1@0+ (1,0) [0|1] "" CGW,BCM_ZCU,IVI_CDC
+ SG_ HVAC_AnionPurifierSts : 25|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX
+ SG_ HVAC_FragranceSts : 27|2@0+ (1,0) [0|3] "" IVI_CDC
+ SG_ HVAC_FragranceChannelAct : 29|2@0+ (1,0) [0|3] "" IVI_CDC
+ SG_ HVAC_BlowerSpdLevelAct : 35|4@0+ (1,0) [0|15] "" TMS,IVI_CDC,TBOX
+ SG_ HVAC_SetTempAct_FL : 47|8@0+ (0.5,16) [16|32] "degC" TMS,IVI_CDC,TBOX
+ SG_ HVAC_SetTempAct_FR : 55|8@0+ (0.5,16) [16|32] "degC" TMS,IVI_CDC,TBOX
+ SG_ HVAC_SetTempAct_Rear : 63|8@0+ (0.5,16) [16|32] "degC" TMS,IVI_CDC,TBOX
+ SG_ HVAC_InCarTemp_Front : 71|8@0+ (0.5,-40) [-40|87.5] "degC" VCU,TMS,IVI_CDC,TBOX
+ SG_ HVAC_EvaporatorTemp : 79|8@0+ (0.5,-40) [-40|87.5] "degC" TMS
+ SG_ HVAC_CabinRelativeHumid : 87|8@0+ (0.5,0) [0|100] "%" TMS,IVI_CDC
+ SG_ HVAC_WinGlassDewPointTemp : 95|8@0+ (0.5,-40) [-40|87.5] "degC" TMS
+ SG_ HVAC_PM25_InCarVal : 103|16@0+ (1,0) [0|999] "ug/m3" IVI_CDC,TBOX
+ SG_ HVAC_PM25_OutCarVal : 119|16@0+ (1,0) [0|999] "ug/m3" IVI_CDC
+ SG_ HVAC_CO2_Concentration : 135|16@0+ (1,0) [0|5000] "ppm" IVI_CDC,TBOX
+ SG_ HVAC_AQS_OutsideAirQual : 154|3@0+ (1,0) [0|7] "" IVI_CDC
+ SG_ HVAC_APTC_AirHeaterPwr : 167|16@0+ (0.01,0) [0|10] "kW" VCU,BMS,TMS
+
+BO_ 2015 UDS_Diag_FuncReq_All: 64 CGW
+ SG_ UDS_Func_Payload_B0_7 : 7|64@0+ (1,0) [0|0] "" VCU,BMS,MCU_F,MCU_R,OBC_DCDC,TMS,ESP_IB,EPS_RWS,SUSP_CDC,EPB,ADAS_DCU,FCR_RADAR,APA_USS,BCM_ZCU,PEPS,TPMS,SRS,IVI_CDC,TBOX,HUD,HVAC
+
+BO_ 1808 UDS_PhysReq_VCU: 64 CGW
+ SG_ UDS_Req_VCU_Data : 7|64@0+ (1,0) [0|0] "" VCU
+
+BO_ 1816 UDS_PhysResp_VCU: 64 VCU
+ SG_ UDS_Resp_VCU_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1809 UDS_PhysReq_BMS: 64 CGW
+ SG_ UDS_Req_BMS_Data : 7|64@0+ (1,0) [0|0] "" BMS
+
+BO_ 1817 UDS_PhysResp_BMS: 64 BMS
+ SG_ UDS_Resp_BMS_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1810 UDS_PhysReq_MCUF: 64 CGW
+ SG_ UDS_Req_MCUF_Data : 7|64@0+ (1,0) [0|0] "" MCU_F
+
+BO_ 1818 UDS_PhysResp_MCUF: 64 MCU_F
+ SG_ UDS_Resp_MCUF_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1811 UDS_PhysReq_MCUR: 64 CGW
+ SG_ UDS_Req_MCUR_Data : 7|64@0+ (1,0) [0|0] "" MCU_R
+
+BO_ 1819 UDS_PhysResp_MCUR: 64 MCU_R
+ SG_ UDS_Resp_MCUR_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1812 UDS_PhysReq_OBCDCDC: 64 CGW
+ SG_ UDS_Req_OBC_Data : 7|64@0+ (1,0) [0|0] "" OBC_DCDC
+
+BO_ 1820 UDS_PhysResp_OBCDCDC: 64 OBC_DCDC
+ SG_ UDS_Resp_OBC_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1813 UDS_PhysReq_TMS: 64 CGW
+ SG_ UDS_Req_TMS_Data : 7|64@0+ (1,0) [0|0] "" TMS
+
+BO_ 1821 UDS_PhysResp_TMS: 64 TMS
+ SG_ UDS_Resp_TMS_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1824 UDS_PhysReq_ESP: 64 CGW
+ SG_ UDS_Req_ESP_Data : 7|64@0+ (1,0) [0|0] "" ESP_IB
+
+BO_ 1832 UDS_PhysResp_ESP: 64 ESP_IB
+ SG_ UDS_Resp_ESP_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1825 UDS_PhysReq_EPS: 64 CGW
+ SG_ UDS_Req_EPS_Data : 7|64@0+ (1,0) [0|0] "" EPS_RWS
+
+BO_ 1833 UDS_PhysResp_EPS: 64 EPS_RWS
+ SG_ UDS_Resp_EPS_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1826 UDS_PhysReq_SUSP: 64 CGW
+ SG_ UDS_Req_SUSP_Data : 7|64@0+ (1,0) [0|0] "" SUSP_CDC
+
+BO_ 1834 UDS_PhysResp_SUSP: 64 SUSP_CDC
+ SG_ UDS_Resp_SUSP_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1827 UDS_PhysReq_EPB: 64 CGW
+ SG_ UDS_Req_EPB_Data : 7|64@0+ (1,0) [0|0] "" EPB
+
+BO_ 1835 UDS_PhysResp_EPB: 64 EPB
+ SG_ UDS_Resp_EPB_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1840 UDS_PhysReq_ADAS: 64 CGW
+ SG_ UDS_Req_ADAS_Data : 7|64@0+ (1,0) [0|0] "" ADAS_DCU
+
+BO_ 1848 UDS_PhysResp_ADAS: 64 ADAS_DCU
+ SG_ UDS_Resp_ADAS_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1841 UDS_PhysReq_FCR: 64 CGW
+ SG_ UDS_Req_FCR_Data : 7|64@0+ (1,0) [0|0] "" FCR_RADAR
+
+BO_ 1849 UDS_PhysResp_FCR: 64 FCR_RADAR
+ SG_ UDS_Resp_FCR_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1842 UDS_PhysReq_APA: 64 CGW
+ SG_ UDS_Req_APA_Data : 7|64@0+ (1,0) [0|0] "" APA_USS
+
+BO_ 1850 UDS_PhysResp_APA: 64 APA_USS
+ SG_ UDS_Resp_APA_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1856 UDS_PhysReq_BCM: 64 CGW
+ SG_ UDS_Req_BCM_Data : 7|64@0+ (1,0) [0|0] "" BCM_ZCU
+
+BO_ 1864 UDS_PhysResp_BCM: 64 BCM_ZCU
+ SG_ UDS_Resp_BCM_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1857 UDS_PhysReq_PEPS: 64 CGW
+ SG_ UDS_Req_PEPS_Data : 7|64@0+ (1,0) [0|0] "" PEPS
+
+BO_ 1865 UDS_PhysResp_PEPS: 64 PEPS
+ SG_ UDS_Resp_PEPS_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1858 UDS_PhysReq_TPMS: 64 CGW
+ SG_ UDS_Req_TPMS_Data : 7|64@0+ (1,0) [0|0] "" TPMS
+
+BO_ 1866 UDS_PhysResp_TPMS: 64 TPMS
+ SG_ UDS_Resp_TPMS_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1859 UDS_PhysReq_SRS: 64 CGW
+ SG_ UDS_Req_SRS_Data : 7|64@0+ (1,0) [0|0] "" SRS
+
+BO_ 1867 UDS_PhysResp_SRS: 64 SRS
+ SG_ UDS_Resp_SRS_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1872 UDS_PhysReq_IVI: 64 CGW
+ SG_ UDS_Req_IVI_Data : 7|64@0+ (1,0) [0|0] "" IVI_CDC
+
+BO_ 1880 UDS_PhysResp_IVI: 64 IVI_CDC
+ SG_ UDS_Resp_IVI_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1873 UDS_PhysReq_TBOX: 64 CGW
+ SG_ UDS_Req_TBOX_Data : 7|64@0+ (1,0) [0|0] "" TBOX
+
+BO_ 1881 UDS_PhysResp_TBOX: 64 TBOX
+ SG_ UDS_Resp_TBOX_Data : 7|64@0+ (1,0) [0|0] "" CGW
+
+BO_ 1874 UDS_PhysReq_HUD: 64 CGW
+ SG_ UDS_Req_HUD_Data : 7|64@0+ (1,0) [0|0] "" HUD
+
+BO_ 1882 UDS_PhysResp_HUD: 64 HUD
+ SG_ UDS_Resp_HUD_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+BO_ 1875 UDS_PhysReq_HVAC: 64 CGW
+ SG_ UDS_Req_HVAC_Data : 7|64@0+ (1,0) [0|0] "" HVAC
+
+BO_ 1883 UDS_PhysResp_HVAC: 64 HVAC
+ SG_ UDS_Resp_HVAC_Data : 7|64@0+ (1,0) [0|0] "" CGW,TBOX
+
+CM_ "Modern Smart Connected New Energy Vehicle (800V + Zonal + ADAS NOA) Full Vehicle CAN-FD Matrix";
+CM_ BU_ CGW "Central Computing & Gateway Unit (中央计算与网关控制器)";
+CM_ BU_ VCU "Vehicle Control Unit (整车动力域控制器)";
+CM_ BU_ BMS "Battery Management System - 800V Platform (高压电池管理系统)";
+CM_ BU_ MCU_F "Front SiC Motor Control Unit (前桥碳化硅电机控制器)";
+CM_ BU_ MCU_R "Rear SiC Motor Control Unit (后桥碳化硅电机控制器)";
+CM_ BU_ OBC_DCDC "Bidirectional On-Board Charger & DC/DC Converter (双向充电机与直流转换器)";
+CM_ BU_ TMS "Integrated Thermal Management System - OctoValve HeatPump (集成八通阀热泵控制器)";
+CM_ BU_ ESP_IB "One-Box Electro-Hydraulic Brake & Stability System (线控制动与车身稳定系统)";
+CM_ BU_ EPS_RWS "Electric Power Steering & Rear Wheel Steering (线控转向与后轮转向系统)";
+CM_ BU_ SUSP_CDC "Dual-Chamber Air Suspension & Continuous Damping Control (双腔空悬与魔毯阻尼控制器)";
+CM_ BU_ EPB "Dual-Channel Electronic Parking Brake (双控电子驻车系统)";
+CM_ BU_ ADAS_DCU "High-Level Autonomous Driving Domain Controller (高阶智能驾驶域控制器)";
+CM_ BU_ FCR_RADAR "Front 4D Imaging Millimeter-Wave Radar (前向4D成像毫米波雷达)";
+CM_ BU_ APA_USS "Automated Valet Parking & 12-Ch Ultrasonic Radar Unit (自动泊车与超声波控制器)";
+CM_ BU_ BCM_ZCU "Zonal Body Control Module (区域车身控制器)";
+CM_ BU_ PEPS "UWB/BLE/NFC Digital Key & Passive Entry System (超宽带数字钥匙与无钥匙进入模块)";
+CM_ BU_ TPMS "Direct Tire Pressure Monitoring System (直接式胎压监测模块)";
+CM_ BU_ SRS "Supplemental Restraint System & Crash Safety Unit (安全气囊与高压碰撞断电控制器)";
+CM_ BU_ IVI_CDC "Smart Cockpit Domain Controller (智能座舱域控制器)";
+CM_ BU_ TBOX "5G-V2X Telematics & High-Precision GNSS Box (5G车联网与高精定位终端)";
+CM_ BU_ HUD "Augmented Reality Head-Up Display (增强现实抬头显示系统)";
+CM_ BU_ HVAC "Tri-Zone Automatic Climate, Fragrance & Air Quality Controller (三温区空调与香氛空气净化系统)";
+
+CM_ BO_ 80 "AUTOSAR CAN NM Frame with Partial Networking (PNI)";
+CM_ BO_ 96 "Global POSIX Time Synchronization, Power Mode & SecOC Freshness";
+CM_ BO_ 128 "Safety-Critical Crash Event & Pyro-Fuse HV Cut-off Command (ASIL-D)";
+CM_ BO_ 256 "Dual-Motor Torque Vectoring & HV State Machine Control (ASIL-D)";
+CM_ BO_ 258 "Shifter Gear Position, Pedal Override & CLTC/Dynamic Range";
+CM_ BO_ 304 "Vehicle Dynamics, OneBox CRBS Regen Blending & AEB Execution (ASIL-D)";
+CM_ BO_ 320 "Front Pinion/Wheel Angle, Capacitive Hands-Off & Rear-Wheel Steer (ASIL-D)";
+CM_ BO_ 336 "Dual-Chamber Air Suspension Leveling & Road-Preview CDC Damping";
+CM_ BO_ 384 "800V HV Battery Contactor Status, 10s Peak Power & Isolation (ASIL-C/D)";
+CM_ BO_ 512 "ADAS Closed-Loop Longitudinal/Lateral Actuation & Road Preview (ASIL-D)";
+CM_ BO_ 514 "Urban/Highway NOA Status, SR Environment Model & ADS Blue Indicator";
+CM_ BO_ 624 "Octo-Valve Heat Pump, Compressor, WPTC & Electronic Expansion Valves";
+CM_ BO_ 640 "Zonal Doors, Flush Handles, Frameless Windows, EC Roof & Active Spoiler";
+CM_ BO_ 656 "CCC 3.0 UWB/BLE Digital Key Ranging, Azimuth & Immobilizer Auth";
+CM_ BO_ 768 "Cockpit Vehicle Control Settings, DMS/OMS Warnings & Scene Modes";
+CM_ BO_ 770 "Map Electronic Horizon & Supercharger Pre-conditioning Trigger";
+CM_ BO_ 800 "5G-V2X GLOSA Traffic Light Advisory, RTK-GNSS & Mobile App Remote Cmd";
+CM_ BO_ 2015 "ISO-15765-2 CAN-FD Functional Diagnostic Broadcast Request (0x7DF)";
+
+CM_ SG_ 96 CGW_SecOC_FreshnessVal "AUTOSAR SecOC Freshness Counter for Anti-Replay Protection";
+CM_ SG_ 128 SRS_HV_PyroFuseCutReq "Explosive Pyro-fuse Trigger to Cut 800V HV Loop Instantly on Crash";
+CM_ SG_ 258 VCU_BrakeLightReq_Regen "Request Brake Lamp Illumination when One-Pedal Decel > 1.3 m/s2 (ECE R13H)";
+CM_ SG_ 384 BMS_ThermalRunawayWarn "GB 38031 Battery Thermal Diffusion Emergency Warning";
+CM_ SG_ 514 ADAS_ADS_BlueLightReq "Autonomous Driving Exterior Turquoise/Blue Marker Light Request";
+CM_ SG_ 770 IVI_NavDestIsSuperChg "Triggers En-route BMS Active Battery Heating/Cooling before Supercharging";
+
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "DBName" STRING ;
+BA_DEF_  "Baudrate" INT 0 1000000;
+BA_DEF_  "BaudrateCANFD" INT 0 8000000;
+BA_DEF_ BU_  "NmAsrNode" ENUM  "no","yes";
+BA_DEF_ BU_  "NmAsrNodeIdentifier" HEX 0 255;
+BA_DEF_ BU_  "ILUsed" ENUM  "no","yes";
+BA_DEF_ BO_  "GenMsgSendType" ENUM  "Cyclic","Event","IfActive","CE";
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "GenMsgCycleTimeFast" INT 0 65535;
+BA_DEF_ BO_  "GenMsgNrOfRepetition" INT 0 255;
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_ BO_  "CANFD_BRS" ENUM  "0","1";
+BA_DEF_ BO_  "DiagRequest" ENUM  "no","yes";
+BA_DEF_ BO_  "DiagResponse" ENUM  "no","yes";
+BA_DEF_ BO_  "DiagState" ENUM  "no","yes";
+BA_DEF_ BO_  "NmAsrMessage" ENUM  "no","yes";
+BA_DEF_ SG_  "GenSigSendType" ENUM  "Cyclic","OnWrite","OnWriteWithRepetition","OnChange","OnChangeWithRepetition","IfActive","IfActiveWithRepetition","NoSigSendType";
+BA_DEF_ SG_  "GenSigStartValue" FLOAT -1000000000 1000000000;
+
+BA_DEF_DEF_  "BusType" "CAN FD";
+BA_DEF_DEF_  "DBName" "Full_SmartEV_Matrix";
+BA_DEF_DEF_  "Baudrate" 500000;
+BA_DEF_DEF_  "BaudrateCANFD" 2000000;
+BA_DEF_DEF_  "NmAsrNode" "yes";
+BA_DEF_DEF_  "NmAsrNodeIdentifier" 0;
+BA_DEF_DEF_  "ILUsed" "yes";
+BA_DEF_DEF_  "GenMsgSendType" "Cyclic";
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "GenMsgCycleTimeFast" 0;
+BA_DEF_DEF_  "GenMsgNrOfRepetition" 0;
+BA_DEF_DEF_  "VFrameFormat" "StandardCAN_FD";
+BA_DEF_DEF_  "CANFD_BRS" "1";
+BA_DEF_DEF_  "DiagRequest" "no";
+BA_DEF_DEF_  "DiagResponse" "no";
+BA_DEF_DEF_  "DiagState" "no";
+BA_DEF_DEF_  "NmAsrMessage" "no";
+BA_DEF_DEF_  "GenSigSendType" "Cyclic";
+BA_DEF_DEF_  "GenSigStartValue" 0;
+
+BA_ "BusType" "CAN FD";
+BA_ "DBName" "Full_SmartEV_Matrix";
+BA_ "Baudrate" 500000;
+BA_ "BaudrateCANFD" 2000000;
+
+BA_ "NmAsrNodeIdentifier" BU_ CGW 1;
+BA_ "NmAsrNodeIdentifier" BU_ VCU 16;
+BA_ "NmAsrNodeIdentifier" BU_ BMS 17;
+BA_ "NmAsrNodeIdentifier" BU_ MCU_F 18;
+BA_ "NmAsrNodeIdentifier" BU_ MCU_R 19;
+BA_ "NmAsrNodeIdentifier" BU_ OBC_DCDC 20;
+BA_ "NmAsrNodeIdentifier" BU_ TMS 21;
+BA_ "NmAsrNodeIdentifier" BU_ ESP_IB 32;
+BA_ "NmAsrNodeIdentifier" BU_ EPS_RWS 33;
+BA_ "NmAsrNodeIdentifier" BU_ SUSP_CDC 34;
+BA_ "NmAsrNodeIdentifier" BU_ EPB 35;
+BA_ "NmAsrNodeIdentifier" BU_ ADAS_DCU 48;
+BA_ "NmAsrNodeIdentifier" BU_ FCR_RADAR 49;
+BA_ "NmAsrNodeIdentifier" BU_ APA_USS 50;
+BA_ "NmAsrNodeIdentifier" BU_ BCM_ZCU 64;
+BA_ "NmAsrNodeIdentifier" BU_ PEPS 65;
+BA_ "NmAsrNodeIdentifier" BU_ TPMS 66;
+BA_ "NmAsrNodeIdentifier" BU_ SRS 67;
+BA_ "NmAsrNodeIdentifier" BU_ IVI_CDC 80;
+BA_ "NmAsrNodeIdentifier" BU_ TBOX 81;
+BA_ "NmAsrNodeIdentifier" BU_ HUD 82;
+BA_ "NmAsrNodeIdentifier" BU_ HVAC 83;
+
+BA_ "NmAsrMessage" BO_ 80 1;
+BA_ "GenMsgSendType" BO_ 80 1;
+BA_ "GenMsgCycleTime" BO_ 80 500;
+BA_ "GenMsgCycleTime" BO_ 96 100;
+BA_ "GenMsgSendType" BO_ 128 3;
+BA_ "GenMsgCycleTime" BO_ 128 20;
+BA_ "GenMsgCycleTimeFast" BO_ 128 5;
+BA_ "GenMsgNrOfRepetition" BO_ 128 5;
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 258 10;
+BA_ "GenMsgCycleTime" BO_ 272 10;
+BA_ "GenMsgCycleTime" BO_ 274 10;
+BA_ "GenMsgCycleTime" BO_ 304 10;
+BA_ "GenMsgCycleTime" BO_ 306 10;
+BA_ "GenMsgCycleTime" BO_ 320 10;
+BA_ "GenMsgCycleTime" BO_ 336 20;
+BA_ "GenMsgCycleTime" BO_ 352 50;
+BA_ "GenMsgCycleTime" BO_ 384 20;
+BA_ "GenMsgCycleTime" BO_ 386 100;
+BA_ "GenMsgCycleTime" BO_ 388 100;
+BA_ "GenMsgCycleTime" BO_ 512 20;
+BA_ "GenMsgCycleTime" BO_ 514 50;
+BA_ "GenMsgCycleTime" BO_ 528 20;
+BA_ "GenMsgCycleTime" BO_ 544 20;
+BA_ "GenMsgCycleTime" BO_ 608 100;
+BA_ "GenMsgCycleTime" BO_ 624 100;
+BA_ "GenMsgCycleTime" BO_ 640 50;
+BA_ "GenMsgCycleTime" BO_ 642 50;
+BA_ "GenMsgCycleTime" BO_ 656 50;
+BA_ "GenMsgCycleTime" BO_ 672 200;
+BA_ "GenMsgCycleTime" BO_ 768 50;
+BA_ "GenMsgCycleTime" BO_ 770 100;
+BA_ "GenMsgCycleTime" BO_ 800 100;
+BA_ "GenMsgCycleTime" BO_ 816 100;
+BA_ "GenMsgCycleTime" BO_ 832 100;
+
+BA_ "DiagState" BO_ 2015 1;
+BA_ "DiagRequest" BO_ 2015 1;
+BA_ "GenMsgSendType" BO_ 2015 1;
+BA_ "DiagRequest" BO_ 1808 1;
+BA_ "GenMsgSendType" BO_ 1808 1;
+BA_ "DiagResponse" BO_ 1816 1;
+BA_ "GenMsgSendType" BO_ 1816 1;
+BA_ "DiagRequest" BO_ 1809 1;
+BA_ "GenMsgSendType" BO_ 1809 1;
+BA_ "DiagResponse" BO_ 1817 1;
+BA_ "GenMsgSendType" BO_ 1817 1;
+BA_ "DiagRequest" BO_ 1810 1;
+BA_ "GenMsgSendType" BO_ 1810 1;
+BA_ "DiagResponse" BO_ 1818 1;
+BA_ "GenMsgSendType" BO_ 1818 1;
+BA_ "DiagRequest" BO_ 1811 1;
+BA_ "GenMsgSendType" BO_ 1811 1;
+BA_ "DiagResponse" BO_ 1819 1;
+BA_ "GenMsgSendType" BO_ 1819 1;
+BA_ "DiagRequest" BO_ 1812 1;
+BA_ "GenMsgSendType" BO_ 1812 1;
+BA_ "DiagResponse" BO_ 1820 1;
+BA_ "GenMsgSendType" BO_ 1820 1;
+BA_ "DiagRequest" BO_ 1813 1;
+BA_ "GenMsgSendType" BO_ 1813 1;
+BA_ "DiagResponse" BO_ 1821 1;
+BA_ "GenMsgSendType" BO_ 1821 1;
+BA_ "DiagRequest" BO_ 1824 1;
+BA_ "GenMsgSendType" BO_ 1824 1;
+BA_ "DiagResponse" BO_ 1832 1;
+BA_ "GenMsgSendType" BO_ 1832 1;
+BA_ "DiagRequest" BO_ 1825 1;
+BA_ "GenMsgSendType" BO_ 1825 1;
+BA_ "DiagResponse" BO_ 1833 1;
+BA_ "GenMsgSendType" BO_ 1833 1;
+BA_ "DiagRequest" BO_ 1826 1;
+BA_ "GenMsgSendType" BO_ 1826 1;
+BA_ "DiagResponse" BO_ 1834 1;
+BA_ "GenMsgSendType" BO_ 1834 1;
+BA_ "DiagRequest" BO_ 1827 1;
+BA_ "GenMsgSendType" BO_ 1827 1;
+BA_ "DiagResponse" BO_ 1835 1;
+BA_ "GenMsgSendType" BO_ 1835 1;
+BA_ "DiagRequest" BO_ 1840 1;
+BA_ "GenMsgSendType" BO_ 1840 1;
+BA_ "DiagResponse" BO_ 1848 1;
+BA_ "GenMsgSendType" BO_ 1848 1;
+BA_ "DiagRequest" BO_ 1841 1;
+BA_ "GenMsgSendType" BO_ 1841 1;
+BA_ "DiagResponse" BO_ 1849 1;
+BA_ "GenMsgSendType" BO_ 1849 1;
+BA_ "DiagRequest" BO_ 1842 1;
+BA_ "GenMsgSendType" BO_ 1842 1;
+BA_ "DiagResponse" BO_ 1850 1;
+BA_ "GenMsgSendType" BO_ 1850 1;
+BA_ "DiagRequest" BO_ 1856 1;
+BA_ "GenMsgSendType" BO_ 1856 1;
+BA_ "DiagResponse" BO_ 1864 1;
+BA_ "GenMsgSendType" BO_ 1864 1;
+BA_ "DiagRequest" BO_ 1857 1;
+BA_ "GenMsgSendType" BO_ 1857 1;
+BA_ "DiagResponse" BO_ 1865 1;
+BA_ "GenMsgSendType" BO_ 1865 1;
+BA_ "DiagRequest" BO_ 1858 1;
+BA_ "GenMsgSendType" BO_ 1858 1;
+BA_ "DiagResponse" BO_ 1866 1;
+BA_ "GenMsgSendType" BO_ 1866 1;
+BA_ "DiagRequest" BO_ 1859 1;
+BA_ "GenMsgSendType" BO_ 1859 1;
+BA_ "DiagResponse" BO_ 1867 1;
+BA_ "GenMsgSendType" BO_ 1867 1;
+BA_ "DiagRequest" BO_ 1872 1;
+BA_ "GenMsgSendType" BO_ 1872 1;
+BA_ "DiagResponse" BO_ 1880 1;
+BA_ "GenMsgSendType" BO_ 1880 1;
+BA_ "DiagRequest" BO_ 1873 1;
+BA_ "GenMsgSendType" BO_ 1873 1;
+BA_ "DiagResponse" BO_ 1881 1;
+BA_ "GenMsgSendType" BO_ 1881 1;
+BA_ "DiagRequest" BO_ 1874 1;
+BA_ "GenMsgSendType" BO_ 1874 1;
+BA_ "DiagResponse" BO_ 1882 1;
+BA_ "GenMsgSendType" BO_ 1882 1;
+BA_ "DiagRequest" BO_ 1875 1;
+BA_ "GenMsgSendType" BO_ 1875 1;
+BA_ "DiagResponse" BO_ 1883 1;
+BA_ "GenMsgSendType" BO_ 1883 1;
+
+BA_ "GenSigStartValue" SG_ 96 CGW_AmbientTemp_Filtered 130;
+BA_ "GenSigStartValue" SG_ 272 MCUF_StatorTemp 65;
+BA_ "GenSigStartValue" SG_ 272 MCUF_RotorTempEst 65;
+BA_ "GenSigStartValue" SG_ 272 MCUF_SiC_IGBT_Temp 65;
+BA_ "GenSigStartValue" SG_ 272 MCUF_CoolantInletTemp 65;
+BA_ "GenSigStartValue" SG_ 274 MCUR_StatorTemp 65;
+BA_ "GenSigStartValue" SG_ 274 MCUR_RotorTempEst 65;
+BA_ "GenSigStartValue" SG_ 274 MCUR_SiC_IGBT_Temp 65;
+BA_ "GenSigStartValue" SG_ 274 MCUR_CoolantInletTemp 65;
+BA_ "GenSigStartValue" SG_ 386 BMS_MaxCellTemp 65;
+BA_ "GenSigStartValue" SG_ 386 BMS_MinCellTemp 65;
+BA_ "GenSigStartValue" SG_ 386 BMS_AvgCellTemp 65;
+BA_ "GenSigStartValue" SG_ 386 BMS_CoolantInletTemp 130;
+BA_ "GenSigStartValue" SG_ 386 BMS_CoolantOutletTemp 130;
+BA_ "GenSigStartValue" SG_ 608 OBC_Temp 65;
+BA_ "GenSigStartValue" SG_ 608 DCDC_Temp 65;
+BA_ "GenSigStartValue" SG_ 608 DCDC_LV_OutputVolt 140;
+BA_ "GenSigStartValue" SG_ 640 BCM_12V_BattSOC 180;
+BA_ "GenSigStartValue" SG_ 640 BCM_12V_BattVolt 128;
+BA_ "GenSigStartValue" SG_ 640 BCM_12V_BattTemp 65;
+BA_ "GenSigStartValue" SG_ 672 TPMS_Press_FL 100;
+BA_ "GenSigStartValue" SG_ 672 TPMS_Press_FR 100;
+BA_ "GenSigStartValue" SG_ 672 TPMS_Press_RL 100;
+BA_ "GenSigStartValue" SG_ 672 TPMS_Press_RR 100;
+BA_ "GenSigStartValue" SG_ 672 TPMS_Temp_FL 75;
+BA_ "GenSigStartValue" SG_ 672 TPMS_Temp_FR 75;
+BA_ "GenSigStartValue" SG_ 672 TPMS_Temp_RL 75;
+BA_ "GenSigStartValue" SG_ 672 TPMS_Temp_RR 75;
+BA_ "GenSigStartValue" SG_ 768 IVI_HVAC_TempSet_FL 12;
+BA_ "GenSigStartValue" SG_ 768 IVI_HVAC_TempSet_FR 12;
+BA_ "GenSigStartValue" SG_ 768 IVI_HVAC_TempSet_Rear 12;
+BA_ "GenSigStartValue" SG_ 800 TBOX_RemoteAC_TargetTemp 12;
+BA_ "GenSigStartValue" SG_ 832 HVAC_SetTempAct_FL 12;
+BA_ "GenSigStartValue" SG_ 832 HVAC_SetTempAct_FR 12;
+BA_ "GenSigStartValue" SG_ 832 HVAC_SetTempAct_Rear 12;
+BA_ "GenSigStartValue" SG_ 832 HVAC_InCarTemp_Front 124;
+
+VAL_ 80 CGW_WakeupReason 6 "OTA_Timer_Wakeup" 5 "Sentry_Alarm_Wakeup" 4 "TBOX_Remote_Wakeup" 3 "Charging_Plug_Wakeup" 2 "UWB_PEPS_Approach" 1 "Door_Brake_LocalWake" 0 "Bus_Sleep_None" ;
+VAL_ 96 CGW_VehPowerMode 4 "Crank_HV_Start" 3 "Run_ON" 2 "ACC_Comfort" 1 "Awake_Standby" 0 "Off_Sleep" ;
+VAL_ 96 CGW_VehUsageMode 6 "OTA_Flashing_Lock" 5 "Exhibition_Showroom" 4 "Transport_Logistics" 3 "Valet_Service" 2 "Camp_Pet_Scene" 1 "Normal_Driving" 0 "Abandoned_Locked" ;
+VAL_ 96 CGW_OTA_GlobalSts 5 "Rollback_Active" 4 "Install_Complete" 3 "Flashing_Critical_HV_Lock" 2 "PreCheck_Pending" 1 "Downloading_Bg" 0 "Idle_NoTask" ;
+VAL_ 128 SRS_CrashOutputSts 4 "Rollover_Crash" 3 "Severe_HV_Cut_Crash" 2 "Moderate_Airbag_Deploy" 1 "Minor_BeltPretension_Only" 0 "No_Crash" ;
+VAL_ 128 SRS_HV_PyroFuseCutReq 1 "Fire_PyroFuse_CutHV" 0 "Normal_NoAction" ;
+VAL_ 128 SRS_BeltBuckle_Driver 3 "Sensor_Fault" 2 "Unbuckled" 1 "Buckled" 0 "Not_Equipped" ;
+VAL_ 256 VCU_PTReadySts 3 "PT_Fault_Limphome" 2 "PT_HV_Ready_Drive" 1 "PT_HV_Initializing" 0 "PT_Off" ;
+VAL_ 256 VCU_HVStateMachine 7 "Emergency_ActiveDischg" 6 "Normal_ShuttingDown" 5 "AC_DC_Charging_Active" 4 "Propulsion_Drive_Ready" 3 "Precharge_Ongoing" 2 "HVIL_IsoCheck" 1 "Wakeup_SelfTest" 0 "HV_Sleep_Disconnected" ;
+VAL_ 256 VCU_FrontMtrModeReq 4 "Active_Short_Circuit_ASC" 3 "Active_Discharge" 2 "Speed_Control" 1 "Torque_Control" 0 "Standby_Freewheel" ;
+VAL_ 256 VCU_RearMtrModeReq 4 "Active_Short_Circuit_ASC" 3 "Active_Discharge" 2 "Speed_Control" 1 "Torque_Control" 0 "Standby_Freewheel" ;
+VAL_ 258 VCU_ActGearPos 7 "Fault_Invalid" 4 "D_Drive" 3 "N_Neutral" 2 "R_Reverse" 1 "P_Park" 0 "Init" ;
+VAL_ 258 VCU_ParkLockSts 3 "Error_Stuck" 2 "Transitioning" 1 "Locked_In_P" 0 "Unlocked" ;
+VAL_ 258 VCU_DriveModeAct 7 "Track_Race" 6 "OffRoad_Mud" 5 "Snow_Ice" 4 "Custom_Individual" 3 "Sport_Plus" 2 "Sport" 1 "Comfort_Normal" 0 "Eco_Range" ;
+VAL_ 258 VCU_RegenLevelAct 3 "High_Strong" 2 "Standard_Medium" 1 "Low_Light" 0 "Coast_Off" ;
+VAL_ 258 VCU_ADAS_LongCtrlAuth 3 "Forbid_Fault" 2 "Active_Granted" 1 "Ready_Allow" 0 "Not_Allowed" ;
+VAL_ 272 MCUF_WorkModeSts 5 "Fault_SafeState" 4 "ActiveDischarge" 3 "SpeedCtrl_Act" 2 "TorqueCtrl_Act" 1 "Ready_Standby" 0 "Init_Off" ;
+VAL_ 274 MCUR_WorkModeSts 5 "Fault_SafeState" 4 "ActiveDischarge" 3 "SpeedCtrl_Act" 2 "TorqueCtrl_Act" 1 "Ready_Standby" 0 "Init_Off" ;
+VAL_ 304 ESP_AVH_AutoHoldSts 3 "Fault" 2 "Active_Holding" 1 "Standby_Armed" 0 "Off" ;
+VAL_ 304 ESP_StandstillSts 3 "Invalid" 2 "Moving" 1 "Standstill_Confirmed" 0 "Rolling_LowSpd" ;
+VAL_ 306 ESP_WhlDir_FL 3 "Invalid" 2 "Backward" 1 "Forward" 0 "Standstill" ;
+VAL_ 306 ESP_WhlDir_FR 3 "Invalid" 2 "Backward" 1 "Forward" 0 "Standstill" ;
+VAL_ 306 ESP_WhlDir_RL 3 "Invalid" 2 "Backward" 1 "Forward" 0 "Standstill" ;
+VAL_ 306 ESP_WhlDir_RR 3 "Invalid" 2 "Backward" 1 "Forward" 0 "Standstill" ;
+VAL_ 320 EPS_LatCtrlActiveSts 4 "MRM_EmergencySteer" 3 "APA_ParkSteer_Act" 2 "ADAS_NOA_LCC_Act" 1 "LKA_Nudge_Act" 0 "Manual_DriverOnly" ;
+VAL_ 320 EPS_HandsOffDetectSts 3 "Sensor_Fault" 2 "Hands_On_Firm" 1 "Hands_On_Light" 0 "Hands_Off_Detected" ;
+VAL_ 320 RWS_RearSteerWorkSts 4 "Fault_LockedCenter" 3 "CrabWalk_InPhase" 2 "HighSpd_InPhase_Stable" 1 "LowSpd_CounterPhase_Agile" 0 "Centered_Standby" ;
+VAL_ 336 SUSP_ActualHeightLevel 5 "OffRoad_ExtraHigh_Plus40mm" 4 "High_Plus20mm" 3 "Standard_Normal_0mm" 2 "Aero_Low_Minus20mm" 1 "EasyEntry_Load_Minus40mm" 0 "Invalid_Calibrating" ;
+VAL_ 336 CDC_DampingModeAct 3 "Sport_Firm" 2 "Normal_Balanced" 1 "Comfort_MagicCarpet" 0 "Passive_Default" ;
+VAL_ 352 EPB_ActuatorSts_L 4 "Fault" 3 "Releasing" 2 "Applying" 1 "Applied_Clamped" 0 "Released" ;
+VAL_ 352 EPB_ActuatorSts_R 4 "Fault" 3 "Releasing" 2 "Applying" 1 "Applied_Clamped" 0 "Released" ;
+VAL_ 384 BMS_MainPosRelaySts 3 "Welded_StuckFault" 2 "Open_Fault" 1 "Closed_Conducting" 0 "Open_Disconnected" ;
+VAL_ 384 BMS_MainNegRelaySts 3 "Welded_StuckFault" 2 "Open_Fault" 1 "Closed_Conducting" 0 "Open_Disconnected" ;
+VAL_ 384 BMS_ThermalRunawayWarn 3 "Level3_ThermalRunaway_Evacuate" 2 "Level2_GasSmoke_Detected" 1 "Level1_OverTempRate_Alert" 0 "Normal_Safe" ;
+VAL_ 386 BMS_ThermalReqMode 4 "FastChg_PreConditioning" 3 "Max_Active_Cooling" 2 "Eco_Chiller_Cooling" 1 "Active_PTC_Heating" 0 "No_Thermal_Req" ;
+VAL_ 388 BMS_ChargingState 7 "Chg_Fault_Aborted" 6 "V2L_V2G_Discharging" 5 "Chg_Complete_Trickle" 4 "DC_SuperCharging_800V" 3 "AC_SlowCharging" 2 "Handshake_InsulationTest" 1 "PlugConnected_Standby" 0 "Disconnected_Idle" ;
+VAL_ 512 ADAS_LongCtrlModeReq 4 "AEB_EmergencyFullBrake" 3 "Comfort_Stop_Hold" 2 "Active_Accel_Decel_Ctrl" 1 "Standby_Follow" 0 "No_Request" ;
+VAL_ 512 ADAS_LatCtrlModeReq 4 "AES_EmergencyEvadeSteer" 3 "APA_AngleCtrl" 2 "NOA_LCC_AngleOverlay" 1 "LKA_TorqueOverlay" 0 "No_Request" ;
+VAL_ 512 ADAS_RoadPreviewBumpType 4 "Manhole_Pothole_Deep" 3 "SpeedBump_Sharp" 2 "Wavy_Undulating_Road" 1 "Rough_Gravel_Asphalt" 0 "Smooth_Flat_Road" ;
+VAL_ 514 ADAS_ACC_WorkSts 5 "Fault_Unavailable" 4 "Driver_Override" 3 "Active_StandstillWait" 2 "Active_Following" 1 "Standby" 0 "Off" ;
+VAL_ 514 ADAS_NOA_NaviPilotSts 6 "MRM_PullOver_Stopping" 5 "Takeover_Immediate_Red" 4 "Urban_City_NOA_Active" 3 "Highway_NOA_Active" 2 "LCC_LaneCenter_Degraded" 1 "NOA_Ready_Available" 0 "Off_Passive" ;
+VAL_ 514 ADAS_ALC_AutoLaneChgSts 5 "Aborted_RiskDetected" 4 "LaneChange_Completed" 3 "Changing_Right" 2 "Changing_Left" 1 "Waiting_Gap_Confirm" 0 "Idle" ;
+VAL_ 514 ADAS_TrafficLightColor 4 "Yellow_Flashing" 3 "Green_Go" 2 "Yellow_Caution" 1 "Red_Stop" 0 "None_Unrecognized" ;
+VAL_ 514 ADAS_CIPV_ObjType 6 "TrafficCone_Barrier" 5 "Bicycle_E-Bike" 4 "Pedestrian" 3 "Heavy_Truck_Bus" 2 "Motorcycle" 1 "Passenger_Car_SUV" 0 "No_Target" ;
+VAL_ 514 ADAS_ADS_BlueLightReq 1 "Illuminate_ADS_TurquoiseLamp" 0 "Off" ;
+VAL_ 544 APA_SystemSts 7 "Fault_Error" 6 "Park_Completed" 5 "Emergency_Paused" 4 "HPA_MemoryCruising" 3 "RPA_RemoteParking_Act" 2 "APA_InCarParking_Act" 1 "Searching_Slot" 0 "Off_Standby" ;
+VAL_ 608 OBC_WorkMode 5 "Fault" 4 "V2G_GridTie_Dischg" 3 "V2L_AC220V_Output" 2 "AC_Charging_HV" 1 "Precharge_GridSync" 0 "Sleep_Standby" ;
+VAL_ 624 TMS_HeatPumpWorkMode 6 "Defrost_IceMelting_Cycle" 5 "EDrive_WasteHeat_Harvest" 4 "Cabin_Heat_Plus_Batt_Heat" 3 "Cabin_Cool_Plus_Batt_Chiller" 2 "Pure_HeatPump_Heating" 1 "Pure_AC_Cooling" 0 "Off_Idle" ;
+VAL_ 640 BCM_CentralLockSts 3 "Selective_DriverOnly_Unlocked" 2 "SuperLocked_Deadbolt" 1 "All_Locked" 0 "All_Unlocked" ;
+VAL_ 640 BCM_FlushHandleSts_FL 3 "IceBreaker_ForceDeploy" 2 "Moving" 1 "Deployed_PoppedOut" 0 "Retracted_Flush" ;
+VAL_ 642 BCM_LightSwitchPos 3 "Auto_Light_On" 2 "Manual_LowBeam" 1 "Position_ParkLight" 0 "Off" ;
+VAL_ 642 BCM_ADB_MatrixBeamAct 3 "Fault" 2 "Active_Shadowing_AntiGlare" 1 "Standby_LowSpd" 0 "Off" ;
+VAL_ 656 PEPS_ActiveKeyType 5 "Cloud_Remote_VirtualKey" 4 "NFC_Card_Watch_B-Pillar" 3 "UWB_Phone_DigitalKey" 2 "BLE_Phone_Key" 1 "RF_Physical_Fob" 0 "No_Valid_Key" ;
+VAL_ 672 TPMS_WarnSts_FL 3 "Rapid_Leak_Emergency" 2 "High_Pressure_OverTemp" 1 "Low_Pressure_Warn" 0 "Normal_OK" ;
+VAL_ 768 IVI_CampPetNapSceneMode 4 "CarWash_SealedMode" 3 "Nap_RestMode" 2 "Pet_KeepClimate_Mode" 1 "Camping_StayHV_Mode" 0 "Normal_Off" ;
+VAL_ 768 IVI_DMS_FatigueLevel 3 "Severe_MicroSleep_PullOver" 2 "Moderate_Yawning_VoiceAlert" 1 "Mild_Fatigue" 0 "Alert_Normal" ;
+VAL_ 768 IVI_OMS_ChildLeftWarn 2 "Emergency_Alarm_AC_On_NotifyApp" 1 "LifeSign_Detected_AfterLock" 0 "Clear_NoChildPetLeft" ;
+VAL_ 800 TBOX_GNSS_FixQuality 4 "RTK_Fixed_Centimeter" 3 "RTK_Float_Decimeter" 2 "DGPS_SubMeter" 1 "Standard_3D_Fix" 0 "No_Fix_DeadReckoning" ;
+VAL_ 816 HUD_DisplayModeAct 4 "Snow_Yellow_HighContrast" 3 "Minimalist_Focus" 2 "AR_Navi_ADAS_FullFusion" 1 "Standard_Classic" 0 "Off" ;
+VAL_ 832 HVAC_RecircModeSts 2 "Auto_AQS_Tunnel_Control" 1 "Internal_Recirculation" 0 "Fresh_Outside_Air" ;

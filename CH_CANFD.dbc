@@ -1,0 +1,221 @@
+VERSION "2.0_CH_CANFD_SubNetwork"
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIG_VALTYPE_VAL_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: CGW ESP_IB EPS_RWS SUSP_CDC EPB
+
+BO_ 81 CGW_CH_NM_Frame: 8 CGW
+ SG_ CGW_NM_SourceNodeID : 7|8@0+ (1,0) [0|255] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ CGW_NM_RepeatMsgReq : 8|1@0+ (1,0) [0|1] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ CGW_PN_ChassisCluster : 25|1@0+ (1,0) [0|1] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+
+BO_ 97 CGW_CH_SysMode_100ms: 16 CGW
+ SG_ CGW_VehPowerMode : 14|3@0+ (1,0) [0|7] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ CGW_OTA_GlobalSts : 22|3@0+ (1,0) [0|7] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ CGW_TotalOdometer : 79|24@0+ (0.1,0) [0|1677721.5] "km" ESP_IB,SUSP_CDC,EPB
+ SG_ CGW_AmbientTemp_Filtered : 103|8@0+ (0.5,-40) [-40|87.5] "degC" ESP_IB,SUSP_CDC
+
+BO_ 132 CGW_Routed_PT_To_CH_10ms: 24 CGW
+ SG_ GW_PT_Checksum : 7|8@0+ (1,0) [0|255] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ GW_PT_RollingCnt : 11|4@0+ (1,0) [0|15] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ GW_VCU_PTReadySts : 13|2@0+ (1,0) [0|3] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ GW_VCU_ActGearPos : 18|3@0+ (1,0) [0|7] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ GW_VCU_BrakePedalPressed : 19|1@0+ (1,0) [0|1] "" ESP_IB,EPB
+ SG_ GW_VCU_AccelPedalOverride : 20|1@0+ (1,0) [0|1] "" ESP_IB
+ SG_ GW_VCU_DriveModeAct : 27|4@0+ (1,0) [0|15] "" ESP_IB,EPS_RWS,SUSP_CDC
+ SG_ GW_VCU_RawAccelPedalPos : 39|8@0+ (0.4,0) [0|100] "%" ESP_IB,EPB
+ SG_ GW_VCU_ActWheelTrqTotal : 47|16@0- (1,0) [-15000|15000] "Nm" ESP_IB,SUSP_CDC
+ SG_ GW_VCU_MaxAvailWheelTrq : 63|16@0+ (1,0) [0|15000] "Nm" ESP_IB
+ SG_ GW_VCU_MinAvailRegenTrq : 79|16@0- (1,0) [-15000|0] "Nm" ESP_IB
+ SG_ GW_BMS_MaxRegenPower_10s : 95|16@0+ (0.1,0) [0|1200] "kW" ESP_IB
+ SG_ GW_MCUF_ActTorque : 111|16@0- (0.1,0) [-1000|1000] "Nm" ESP_IB
+ SG_ GW_MCUR_ActTorque : 127|16@0- (0.1,0) [-1000|1000] "Nm" ESP_IB
+
+BO_ 134 CGW_Routed_ADAS_To_CH_20ms: 32 CGW
+ SG_ GW_ADAS_Checksum : 7|8@0+ (1,0) [0|255] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ GW_ADAS_RollingCnt : 11|4@0+ (1,0) [0|15] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+ SG_ GW_ADAS_LongCtrlModeReq : 14|3@0+ (1,0) [0|7] "" ESP_IB
+ SG_ GW_ADAS_AEB_DecelReqSts : 16|2@0+ (1,0) [0|3] "" ESP_IB
+ SG_ GW_ADAS_PrefillBrakeReq : 17|1@0+ (1,0) [0|1] "" ESP_IB
+ SG_ GW_ADAS_BrakeHoldReq : 19|2@0+ (1,0) [0|3] "" ESP_IB,EPB
+ SG_ GW_ADAS_EPB_ApplyReq : 21|2@0+ (1,0) [0|3] "" EPB
+ SG_ GW_ADAS_LatCtrlModeReq : 26|3@0+ (1,0) [0|7] "" EPS_RWS,ESP_IB
+ SG_ GW_ADAS_SteerVibWarnReq : 28|2@0+ (1,0) [0|3] "" EPS_RWS
+ SG_ GW_APA_SteerCtrlActive : 29|1@0+ (1,0) [0|1] "" EPS_RWS
+ SG_ GW_APA_MEB_BrakeTrig : 30|1@0+ (1,0) [0|1] "" ESP_IB
+ SG_ GW_ADAS_TargetLongAccel : 39|16@0- (0.01,0) [-15|10] "m/s2" ESP_IB
+ SG_ GW_ADAS_TargetSteerWhlAng : 55|16@0- (0.1,0) [-900|900] "deg" EPS_RWS
+ SG_ GW_ADAS_TargetSteerTrq : 71|16@0- (0.01,0) [-10|10] "Nm" EPS_RWS
+ SG_ GW_ADAS_RWS_RearAngleReq : 87|16@0- (0.01,0) [-15|15] "deg" EPS_RWS
+ SG_ GW_APA_TargetSteerWhlAng : 103|16@0- (0.1,0) [-900|900] "deg" EPS_RWS
+ SG_ GW_ADAS_PreviewBumpType : 114|3@0+ (1,0) [0|7] "" SUSP_CDC
+ SG_ GW_ADAS_PreviewBumpDist : 127|8@0+ (0.2,0) [0|50] "m" SUSP_CDC
+ SG_ GW_ADAS_PreviewBumpHeight : 135|8@0- (1,0) [-128|127] "mm" SUSP_CDC
+ SG_ GW_ADAS_CDC_PreDampReq : 143|8@0+ (1,0) [0|100] "%" SUSP_CDC
+
+BO_ 148 CGW_Routed_BodyIVI_To_CH_50ms: 16 CGW
+ SG_ GW_SRS_CrashOutputSts : 2|3@0+ (1,0) [0|7] "" ESP_IB,EPB,SUSP_CDC
+ SG_ GW_SRS_DriverBeltBuckle : 4|2@0+ (1,0) [0|3] "" ESP_IB,EPB
+ SG_ GW_BCM_AllDoorsClosed : 5|1@0+ (1,0) [0|1] "" ESP_IB,EPB,SUSP_CDC
+ SG_ GW_BCM_DriverSeatOccupy : 7|2@0+ (1,0) [0|3] "" ESP_IB,EPB
+ SG_ GW_IVI_ESP_OffSwitchReq : 9|2@0+ (1,0) [0|3] "" ESP_IB
+ SG_ GW_IVI_AVH_SwitchReq : 11|2@0+ (1,0) [0|3] "" ESP_IB
+ SG_ GW_IVI_HDC_SwitchReq : 13|2@0+ (1,0) [0|3] "" ESP_IB
+ SG_ GW_IVI_EPS_FeelSetReq : 15|2@0+ (1,0) [0|3] "" EPS_RWS
+ SG_ GW_IVI_RWS_CrabWalkReq : 17|2@0+ (1,0) [0|3] "" EPS_RWS
+ SG_ GW_IVI_SuspHeightSetReq : 20|3@0+ (1,0) [0|7] "" SUSP_CDC
+ SG_ GW_IVI_SuspDampSetReq : 22|2@0+ (1,0) [0|3] "" SUSP_CDC
+ SG_ GW_TPMS_Press_FL : 31|8@0+ (2.5,0) [0|637.5] "kPa" ESP_IB,SUSP_CDC
+ SG_ GW_TPMS_Press_FR : 39|8@0+ (2.5,0) [0|637.5] "kPa" ESP_IB,SUSP_CDC
+
+BO_ 304 ESP_VehDyn_Brake_10ms: 32 ESP_IB
+ SG_ ESP_Checksum : 7|8@0+ (1,0) [0|255] "" EPS_RWS,SUSP_CDC,EPB,CGW
+ SG_ ESP_RollingCnt : 11|4@0+ (1,0) [0|15] "" EPS_RWS,SUSP_CDC,EPB,CGW
+ SG_ ESP_VehSpeed_Valid : 12|1@0+ (1,0) [0|1] "" EPS_RWS,SUSP_CDC,EPB,CGW
+ SG_ ESP_ABS_Active : 13|1@0+ (1,0) [0|1] "" SUSP_CDC,CGW
+ SG_ ESP_TCS_Active : 14|1@0+ (1,0) [0|1] "" CGW
+ SG_ ESP_VDC_Active : 15|1@0+ (1,0) [0|1] "" SUSP_CDC,CGW
+ SG_ ESP_AEB_DecelActive : 17|1@0+ (1,0) [0|1] "" CGW
+ SG_ ESP_AVH_AutoHoldSts : 19|2@0+ (1,0) [0|3] "" EPB,CGW
+ SG_ ESP_StandstillSts : 26|2@0+ (1,0) [0|3] "" EPB,SUSP_CDC,CGW
+ SG_ ESP_BrakeLightReq : 27|1@0+ (1,0) [0|1] "" CGW
+ SG_ ESP_VehSpeed : 39|16@0+ (0.01,0) [0|350] "km/h" EPS_RWS,SUSP_CDC,EPB,CGW
+ SG_ ESP_LongAccel : 55|16@0- (0.001,0) [-20|20] "m/s2" SUSP_CDC,EPB,CGW
+ SG_ ESP_LatAccel : 71|16@0- (0.001,0) [-20|20] "m/s2" EPS_RWS,SUSP_CDC,CGW
+ SG_ ESP_YawRate : 87|16@0- (0.01,0) [-150|150] "deg/s" EPS_RWS,SUSP_CDC,CGW
+ SG_ ESP_MasterCylPress : 103|16@0+ (0.1,0) [0|250] "bar" CGW
+ SG_ ESP_ReqRegenWheelTrq : 127|16@0- (1,0) [-15000|0] "Nm" CGW
+ SG_ ESP_ActHydBrakeWheelTrq : 143|16@0+ (1,0) [0|25000] "Nm" CGW
+ SG_ ESP_RoadSlopeEst : 159|16@0- (0.1,0) [-45|45] "%" EPB,SUSP_CDC,CGW
+ SG_ ESP_SurfaceMuEst : 191|8@0+ (0.01,0) [0|1.2] "" CGW
+
+BO_ 306 ESP_WheelSpeed_Pulse_10ms: 24 ESP_IB
+ SG_ ESP_Whl_Checksum : 7|8@0+ (1,0) [0|255] "" EPS_RWS,SUSP_CDC,CGW
+ SG_ ESP_Whl_RollingCnt : 11|4@0+ (1,0) [0|15] "" EPS_RWS,SUSP_CDC,CGW
+ SG_ ESP_WhlDir_FL : 13|2@0+ (1,0) [0|3] "" CGW
+ SG_ ESP_WhlDir_FR : 15|2@0+ (1,0) [0|3] "" CGW
+ SG_ ESP_WhlDir_RL : 17|2@0+ (1,0) [0|3] "" CGW
+ SG_ ESP_WhlDir_RR : 19|2@0+ (1,0) [0|3] "" CGW
+ SG_ ESP_WhlSpdValid_Mask : 23|4@0+ (1,0) [0|15] "" EPS_RWS,CGW
+ SG_ ESP_WhlSpd_FL : 31|16@0+ (0.01,0) [0|350] "km/h" EPS_RWS,CGW
+ SG_ ESP_WhlSpd_FR : 47|16@0+ (0.01,0) [0|350] "km/h" EPS_RWS,CGW
+ SG_ ESP_WhlSpd_RL : 63|16@0+ (0.01,0) [0|350] "km/h" EPS_RWS,CGW
+ SG_ ESP_WhlSpd_RR : 79|16@0+ (0.01,0) [0|350] "km/h" EPS_RWS,CGW
+ SG_ ESP_WhlPulseCnt_FL : 95|16@0+ (1,0) [0|65535] "" CGW
+ SG_ ESP_WhlPulseCnt_FR : 111|16@0+ (1,0) [0|65535] "" CGW
+ SG_ ESP_WhlPulseCnt_RL : 127|16@0+ (1,0) [0|65535] "" CGW
+ SG_ ESP_WhlPulseCnt_RR : 143|16@0+ (1,0) [0|65535] "" CGW
+
+BO_ 320 EPS_RWS_Steering_10ms: 24 EPS_RWS
+ SG_ EPS_Checksum : 7|8@0+ (1,0) [0|255] "" ESP_IB,SUSP_CDC,CGW
+ SG_ EPS_RollingCnt : 11|4@0+ (1,0) [0|15] "" ESP_IB,SUSP_CDC,CGW
+ SG_ EPS_CalibratedSts : 12|1@0+ (1,0) [0|1] "" ESP_IB,CGW
+ SG_ EPS_LatCtrlAvail_ADAS : 14|2@0+ (1,0) [0|3] "" CGW
+ SG_ EPS_LatCtrlActiveSts : 17|3@0+ (1,0) [0|7] "" ESP_IB,CGW
+ SG_ EPS_HandsOffDetectSts : 19|2@0+ (1,0) [0|3] "" CGW
+ SG_ EPS_DriverOverrideFlg : 20|1@0+ (1,0) [0|1] "" CGW
+ SG_ EPS_FaultLevel : 25|2@0+ (1,0) [0|3] "" ESP_IB,CGW
+ SG_ RWS_RearSteerWorkSts : 28|3@0+ (1,0) [0|7] "" ESP_IB,CGW
+ SG_ RWS_CrabWalkModeAct : 29|1@0+ (1,0) [0|1] "" ESP_IB,CGW
+ SG_ EPS_SteerWheelAngle : 39|16@0- (0.1,0) [-900|900] "deg" ESP_IB,SUSP_CDC,CGW
+ SG_ EPS_SteerWheelSpd : 55|16@0- (0.1,0) [-1500|1500] "deg/s" ESP_IB,SUSP_CDC,CGW
+ SG_ EPS_DriverTorsionBarTrq : 71|16@0- (0.01,0) [-20|20] "Nm" ESP_IB,CGW
+ SG_ RWS_RearWheelAngleAct : 119|16@0- (0.01,0) [-15|15] "deg" ESP_IB,SUSP_CDC,CGW
+
+BO_ 336 SUSP_CDC_AirSusp_20ms: 24 SUSP_CDC
+ SG_ SUSP_Checksum : 7|8@0+ (1,0) [0|255] "" ESP_IB,CGW
+ SG_ SUSP_RollingCnt : 11|4@0+ (1,0) [0|15] "" ESP_IB,CGW
+ SG_ SUSP_TargetHeightLevel : 14|3@0+ (1,0) [0|7] "" ESP_IB,CGW
+ SG_ SUSP_ActualHeightLevel : 18|3@0+ (1,0) [0|7] "" ESP_IB,CGW
+ SG_ SUSP_EasyEntryActive : 21|1@0+ (1,0) [0|1] "" CGW
+ SG_ CDC_DampingModeAct : 27|2@0+ (1,0) [0|3] "" ESP_IB,CGW
+ SG_ CDC_RoadPreviewActive : 28|1@0+ (1,0) [0|1] "" CGW
+ SG_ SUSP_FaultSeverity : 31|2@0+ (1,0) [0|3] "" ESP_IB,CGW
+ SG_ SUSP_HeightPos_FL : 39|16@0- (0.1,0) [-150|150] "mm" ESP_IB,CGW
+ SG_ SUSP_HeightPos_FR : 55|16@0- (0.1,0) [-150|150] "mm" ESP_IB,CGW
+ SG_ SUSP_HeightPos_RL : 71|16@0- (0.1,0) [-150|150] "mm" ESP_IB,CGW
+ SG_ SUSP_HeightPos_RR : 87|16@0- (0.1,0) [-150|150] "mm" ESP_IB,CGW
+
+BO_ 352 EPB_ParkBrake_50ms: 8 EPB
+ SG_ EPB_Checksum : 7|8@0+ (1,0) [0|255] "" ESP_IB,CGW
+ SG_ EPB_RollingCnt : 11|4@0+ (1,0) [0|15] "" ESP_IB,CGW
+ SG_ EPB_ActuatorSts_L : 14|3@0+ (1,0) [0|7] "" ESP_IB,CGW
+ SG_ EPB_ActuatorSts_R : 18|3@0+ (1,0) [0|7] "" ESP_IB,CGW
+ SG_ EPB_SwitchInputSts : 20|2@0+ (1,0) [0|3] "" ESP_IB,CGW
+ SG_ EPB_DynamicDecelActive : 21|1@0+ (1,0) [0|1] "" ESP_IB,CGW
+ SG_ EPB_FaultSts : 23|2@0+ (1,0) [0|3] "" ESP_IB,CGW
+
+BO_ 2015 UDS_CH_FuncReq: 64 CGW
+ SG_ UDS_CH_FuncData : 7|64@0+ (1,0) [0|0] "" ESP_IB,EPS_RWS,SUSP_CDC,EPB
+
+BO_ 1824 UDS_PhysReq_ESP: 64 CGW
+ SG_ UDS_Req_ESP : 7|64@0+ (1,0) [0|0] "" ESP_IB
+
+BO_ 1832 UDS_PhysResp_ESP: 64 ESP_IB
+ SG_ UDS_Resp_ESP : 7|64@0+ (1,0) [0|0] "" CGW
+
+BO_ 1825 UDS_PhysReq_EPS: 64 CGW
+ SG_ UDS_Req_EPS : 7|64@0+ (1,0) [0|0] "" EPS_RWS
+
+BO_ 1833 UDS_PhysResp_EPS: 64 EPS_RWS
+ SG_ UDS_Resp_EPS : 7|64@0+ (1,0) [0|0] "" CGW
+
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "DBName" STRING ;
+BA_DEF_  "Baudrate" INT 0 1000000;
+BA_DEF_  "BaudrateCANFD" INT 0 8000000;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_DEF_  "BusType" "CAN FD";
+BA_DEF_DEF_  "DBName" "CH_CANFD";
+BA_DEF_DEF_  "Baudrate" 500000;
+BA_DEF_DEF_  "BaudrateCANFD" 2000000;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "VFrameFormat" "StandardCAN_FD";
+
+BA_ "DBName" "CH_CANFD";
+BA_ "GenMsgCycleTime" BO_ 97 100;
+BA_ "GenMsgCycleTime" BO_ 132 10;
+BA_ "GenMsgCycleTime" BO_ 134 20;
+BA_ "GenMsgCycleTime" BO_ 148 50;
+BA_ "GenMsgCycleTime" BO_ 304 10;
+BA_ "GenMsgCycleTime" BO_ 306 10;
+BA_ "GenMsgCycleTime" BO_ 320 10;
+BA_ "GenMsgCycleTime" BO_ 336 20;
+BA_ "GenMsgCycleTime" BO_ 352 50;
+
+VAL_ 304 ESP_AVH_AutoHoldSts 3 "Fault" 2 "Active_Holding" 1 "Standby" 0 "Off" ;
+VAL_ 320 EPS_LatCtrlActiveSts 4 "MRM_Emergency" 3 "APA_Act" 2 "NOA_LCC_Act" 1 "LKA_Act" 0 "Manual" ;
+VAL_ 320 EPS_HandsOffDetectSts 3 "Fault" 2 "HandsOn_Firm" 1 "HandsOn_Light" 0 "HandsOff" ;
+VAL_ 336 SUSP_ActualHeightLevel 5 "OffRoad_Plus40" 4 "High_Plus20" 3 "Normal_0" 2 "Aero_Minus20" 1 "EasyEntry_Minus40" 0 "Init" ;
+VAL_ 352 EPB_ActuatorSts_L 4 "Fault" 3 "Releasing" 2 "Applying" 1 "Clamped" 0 "Released" ;

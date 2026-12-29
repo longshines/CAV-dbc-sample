@@ -1,0 +1,233 @@
+VERSION "2.0_ADAS_CANFD_SubNetwork"
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIG_VALTYPE_VAL_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: CGW ADAS_DCU FCR_RADAR APA_USS
+
+BO_ 82 CGW_ADAS_NM_Frame: 8 CGW
+ SG_ CGW_NM_SourceNodeID : 7|8@0+ (1,0) [0|255] "" ADAS_DCU,FCR_RADAR,APA_USS
+ SG_ CGW_NM_RepeatMsgReq : 8|1@0+ (1,0) [0|1] "" ADAS_DCU,FCR_RADAR,APA_USS
+ SG_ CGW_PN_ADASCluster : 26|1@0+ (1,0) [0|1] "" ADAS_DCU,FCR_RADAR,APA_USS
+
+BO_ 98 CGW_ADAS_TimeSync_100ms: 16 CGW
+ SG_ CGW_Sync_Checksum : 7|8@0+ (1,0) [0|255] "" ADAS_DCU,APA_USS
+ SG_ CGW_Sync_AliveCnt : 11|4@0+ (1,0) [0|15] "" ADAS_DCU,APA_USS
+ SG_ CGW_VehPowerMode : 14|3@0+ (1,0) [0|7] "" ADAS_DCU,FCR_RADAR,APA_USS
+ SG_ CGW_OTA_GlobalSts : 22|3@0+ (1,0) [0|7] "" ADAS_DCU,FCR_RADAR,APA_USS
+ SG_ CGW_UnixTimestamp_Sec : 31|32@0+ (1,0) [0|4294967295] "s" ADAS_DCU
+ SG_ CGW_UnixTimestamp_Ms : 63|16@0+ (1,0) [0|999] "ms" ADAS_DCU
+ SG_ CGW_SecOC_FreshnessVal : 79|16@0+ (1,0) [0|65535] "" ADAS_DCU
+
+BO_ 136 CGW_Routed_PT_CH_Dyn_10ms: 32 CGW
+ SG_ GW_Dyn_Checksum : 7|8@0+ (1,0) [0|255] "" ADAS_DCU,FCR_RADAR,APA_USS
+ SG_ GW_Dyn_RollingCnt : 11|4@0+ (1,0) [0|15] "" ADAS_DCU,FCR_RADAR,APA_USS
+ SG_ GW_VCU_ActGearPos : 14|3@0+ (1,0) [0|7] "" ADAS_DCU,FCR_RADAR,APA_USS
+ SG_ GW_VCU_BrakePedalPressed : 15|1@0+ (1,0) [0|1] "" ADAS_DCU,APA_USS
+ SG_ GW_VCU_AccelPedalOverride : 16|1@0+ (1,0) [0|1] "" ADAS_DCU,APA_USS
+ SG_ GW_VCU_ADAS_LongCtrlAuth : 18|2@0+ (1,0) [0|3] "" ADAS_DCU
+ SG_ GW_ESP_CDD_DecelAvail : 19|1@0+ (1,0) [0|1] "" ADAS_DCU
+ SG_ GW_ESP_AEB_DecelActive : 20|1@0+ (1,0) [0|1] "" ADAS_DCU
+ SG_ GW_ESP_StandstillSts : 22|2@0+ (1,0) [0|3] "" ADAS_DCU,APA_USS
+ SG_ GW_EPS_LatCtrlAvail : 24|2@0+ (1,0) [0|3] "" ADAS_DCU,APA_USS
+ SG_ GW_EPS_HandsOffDetectSts : 26|2@0+ (1,0) [0|3] "" ADAS_DCU
+ SG_ GW_EPS_DriverOverrideFlg : 27|1@0+ (1,0) [0|1] "" ADAS_DCU,APA_USS
+ SG_ GW_ESP_VehSpeed : 39|16@0+ (0.01,0) [0|350] "km/h" ADAS_DCU,FCR_RADAR,APA_USS
+ SG_ GW_ESP_LongAccel : 55|16@0- (0.001,0) [-20|20] "m/s2" ADAS_DCU,FCR_RADAR
+ SG_ GW_ESP_LatAccel : 71|16@0- (0.001,0) [-20|20] "m/s2" ADAS_DCU,FCR_RADAR
+ SG_ GW_ESP_YawRate : 87|16@0- (0.01,0) [-150|150] "deg/s" ADAS_DCU,FCR_RADAR,APA_USS
+ SG_ GW_EPS_SteerWheelAngle : 103|16@0- (0.1,0) [-900|900] "deg" ADAS_DCU,FCR_RADAR,APA_USS
+ SG_ GW_EPS_DriverTorsionTrq : 119|16@0- (0.01,0) [-20|20] "Nm" ADAS_DCU
+ SG_ GW_RWS_RearWheelAngleAct : 135|16@0- (0.01,0) [-15|15] "deg" ADAS_DCU,APA_USS
+ SG_ GW_VCU_RawAccelPedalPos : 151|8@0+ (0.4,0) [0|100] "%" ADAS_DCU
+
+BO_ 306 CGW_Direct_WheelPulse_10ms: 24 CGW
+ SG_ ESP_Whl_Checksum : 7|8@0+ (1,0) [0|255] "" ADAS_DCU,APA_USS
+ SG_ ESP_Whl_RollingCnt : 11|4@0+ (1,0) [0|15] "" ADAS_DCU,APA_USS
+ SG_ ESP_WhlDir_FL : 13|2@0+ (1,0) [0|3] "" ADAS_DCU,APA_USS
+ SG_ ESP_WhlDir_FR : 15|2@0+ (1,0) [0|3] "" ADAS_DCU,APA_USS
+ SG_ ESP_WhlDir_RL : 17|2@0+ (1,0) [0|3] "" ADAS_DCU,APA_USS
+ SG_ ESP_WhlDir_RR : 19|2@0+ (1,0) [0|3] "" ADAS_DCU,APA_USS
+ SG_ ESP_WhlSpd_FL : 31|16@0+ (0.01,0) [0|350] "km/h" ADAS_DCU,APA_USS
+ SG_ ESP_WhlSpd_FR : 47|16@0+ (0.01,0) [0|350] "km/h" ADAS_DCU,APA_USS
+ SG_ ESP_WhlSpd_RL : 63|16@0+ (0.01,0) [0|350] "km/h" ADAS_DCU,APA_USS
+ SG_ ESP_WhlSpd_RR : 79|16@0+ (0.01,0) [0|350] "km/h" ADAS_DCU,APA_USS
+ SG_ ESP_WhlPulseCnt_FL : 95|16@0+ (1,0) [0|65535] "" ADAS_DCU,APA_USS
+ SG_ ESP_WhlPulseCnt_FR : 111|16@0+ (1,0) [0|65535] "" ADAS_DCU,APA_USS
+ SG_ ESP_WhlPulseCnt_RL : 127|16@0+ (1,0) [0|65535] "" ADAS_DCU,APA_USS
+ SG_ ESP_WhlPulseCnt_RR : 143|16@0+ (1,0) [0|65535] "" ADAS_DCU,APA_USS
+
+BO_ 150 CGW_Routed_BodyNavi_50ms: 24 CGW
+ SG_ GW_BCM_TurnStalkInput : 2|3@0+ (1,0) [0|7] "" ADAS_DCU
+ SG_ GW_BCM_TurnLightSts_L : 3|1@0+ (1,0) [0|1] "" ADAS_DCU,APA_USS
+ SG_ GW_BCM_TurnLightSts_R : 4|1@0+ (1,0) [0|1] "" ADAS_DCU,APA_USS
+ SG_ GW_BCM_AllDoorsClosed : 5|1@0+ (1,0) [0|1] "" ADAS_DCU,APA_USS
+ SG_ GW_BCM_MirrorFoldSts : 7|2@0+ (1,0) [0|3] "" ADAS_DCU,APA_USS
+ SG_ GW_SRS_DriverBeltBuckle : 9|2@0+ (1,0) [0|3] "" ADAS_DCU,APA_USS
+ SG_ GW_IVI_NOA_EnableReq : 11|2@0+ (1,0) [0|3] "" ADAS_DCU
+ SG_ GW_IVI_DMS_FatigueLvl : 14|3@0+ (1,0) [0|7] "" ADAS_DCU
+ SG_ GW_BCM_FrontWiperSts : 18|3@0+ (1,0) [0|7] "" ADAS_DCU
+ SG_ GW_IVI_APA_FuncCmd : 23|4@0+ (1,0) [0|15] "" APA_USS
+ SG_ GW_IVI_APA_SlotSelectID : 31|8@0+ (1,0) [0|255] "" APA_USS
+ SG_ GW_IVI_NavRoadClass : 34|3@0+ (1,0) [0|7] "" ADAS_DCU
+ SG_ GW_TBOX_GNSS_FixQuality : 37|3@0+ (1,0) [0|7] "" ADAS_DCU
+ SG_ GW_IVI_NavCurrSpdLimit : 47|8@0+ (1,0) [0|250] "km/h" ADAS_DCU
+ SG_ GW_IVI_NavNextTurnDist : 55|16@0+ (1,0) [0|65535] "m" ADAS_DCU
+ SG_ GW_PEPS_UWB_KeyDist : 71|16@0+ (0.01,0) [0|100] "m" APA_USS
+ SG_ GW_TBOX_GNSS_Longitude : 87|32@0- (0.0000001,0) [-180|180] "deg" ADAS_DCU
+ SG_ GW_TBOX_GNSS_Latitude : 119|32@0- (0.0000001,0) [-90|90] "deg" ADAS_DCU
+
+BO_ 512 ADAS_MotionCtrl_20ms: 32 ADAS_DCU
+ SG_ ADAS_MC_Checksum : 7|8@0+ (1,0) [0|255] "" CGW
+ SG_ ADAS_MC_RollingCnt : 11|4@0+ (1,0) [0|15] "" CGW
+ SG_ ADAS_LongCtrlModeReq : 14|3@0+ (1,0) [0|7] "" CGW
+ SG_ ADAS_AEB_DecelReqSts : 16|2@0+ (1,0) [0|3] "" CGW
+ SG_ ADAS_PrefillBrakeReq : 17|1@0+ (1,0) [0|1] "" CGW
+ SG_ ADAS_BrakeHoldReq : 19|2@0+ (1,0) [0|3] "" CGW
+ SG_ ADAS_EPB_ApplyReq : 21|2@0+ (1,0) [0|3] "" CGW
+ SG_ ADAS_TargetGearReq : 24|3@0+ (1,0) [0|7] "" CGW
+ SG_ ADAS_LatCtrlModeReq : 27|3@0+ (1,0) [0|7] "" CGW
+ SG_ ADAS_SteerVibWarnReq : 29|2@0+ (1,0) [0|3] "" CGW
+ SG_ ADAS_PreCrashBeltTightReq : 31|1@0+ (1,0) [0|1] "" CGW
+ SG_ ADAS_TargetLongAccel : 39|16@0- (0.01,0) [-15|10] "m/s2" CGW
+ SG_ ADAS_TargetWheelTrqReq : 71|16@0- (1,0) [-10000|10000] "Nm" CGW
+ SG_ ADAS_TargetSteerWhlAng : 87|16@0- (0.1,0) [-900|900] "deg" CGW
+ SG_ ADAS_TargetSteerTrqOverlay : 119|16@0- (0.01,0) [-10|10] "Nm" CGW
+ SG_ ADAS_RWS_RearAngleReq : 135|16@0- (0.01,0) [-15|15] "deg" CGW
+ SG_ ADAS_TurnLightCtrlReq : 146|3@0+ (1,0) [0|7] "" CGW
+ SG_ ADAS_IHBC_HighBeamReq : 149|2@0+ (1,0) [0|3] "" CGW
+ SG_ ADAS_RoadPreviewBumpType : 154|3@0+ (1,0) [0|7] "" CGW
+ SG_ ADAS_RoadPreviewBumpDist : 167|8@0+ (0.2,0) [0|50] "m" CGW
+ SG_ ADAS_RoadPreviewBumpHeight : 175|8@0- (1,0) [-128|127] "mm" CGW
+ SG_ ADAS_CDC_PreDampStiffReq : 183|8@0+ (1,0) [0|100] "%" CGW
+
+BO_ 514 ADAS_FuncState_HMI_50ms: 32 ADAS_DCU
+ SG_ ADAS_HMI_Checksum : 7|8@0+ (1,0) [0|255] "" CGW
+ SG_ ADAS_HMI_RollingCnt : 11|4@0+ (1,0) [0|15] "" CGW
+ SG_ ADAS_ACC_WorkSts : 14|3@0+ (1,0) [0|7] "" CGW
+ SG_ ADAS_LCC_PilotSts : 18|3@0+ (1,0) [0|7] "" CGW
+ SG_ ADAS_NOA_NaviPilotSts : 22|4@0+ (1,0) [0|15] "" CGW
+ SG_ ADAS_ALC_AutoLaneChgSts : 30|4@0+ (1,0) [0|15] "" CGW
+ SG_ ADAS_TakeoverReqLevel : 34|3@0+ (1,0) [0|7] "" CGW
+ SG_ ADAS_MRM_MinRiskManeuver : 39|2@0+ (1,0) [0|3] "" CGW
+ SG_ ADAS_FCW_WarnLevel : 41|2@0+ (1,0) [0|3] "" CGW
+ SG_ ADAS_BSD_LeftWarn : 47|2@0+ (1,0) [0|3] "" CGW
+ SG_ ADAS_BSD_RightWarn : 49|2@0+ (1,0) [0|3] "" CGW
+ SG_ ADAS_DOW_DoorOpenWarn_L : 51|2@0+ (1,0) [0|3] "" CGW
+ SG_ ADAS_DOW_DoorOpenWarn_R : 53|2@0+ (1,0) [0|3] "" CGW
+ SG_ ADAS_TrafficLightColor : 59|3@0+ (1,0) [0|7] "" CGW
+ SG_ ADAS_LiDAR_CameraBlockSts : 63|3@0+ (1,0) [0|7] "" CGW
+ SG_ ADAS_ACC_SetSpeed : 71|8@0+ (1,0) [0|250] "km/h" CGW
+ SG_ ADAS_TSR_SpeedLimitVal : 87|8@0+ (1,0) [0|250] "km/h" CGW
+ SG_ ADAS_CIPV_ObjType : 99|4@0+ (1,0) [0|15] "" CGW
+ SG_ ADAS_CIPV_LongDist : 111|16@0+ (0.05,0) [0|300] "m" CGW
+ SG_ ADAS_CIPV_LatDist : 127|16@0- (0.05,0) [-50|50] "m" CGW
+ SG_ ADAS_LaneCurvature_C2 : 159|16@0- (0.00001,0) [-0.1|0.1] "1/m" CGW
+ SG_ ADAS_NOA_RemainDistToAct : 191|16@0+ (1,0) [0|10000] "m" CGW
+ SG_ ADAS_ADS_BlueLightReq : 208|1@0+ (1,0) [0|1] "" CGW
+
+BO_ 528 FCR_Radar_TrackSummary_20ms: 24 FCR_RADAR
+ SG_ FCR_Checksum : 7|8@0+ (1,0) [0|255] "" ADAS_DCU
+ SG_ FCR_RollingCnt : 11|4@0+ (1,0) [0|15] "" ADAS_DCU
+ SG_ FCR_RadarWorkSts : 14|3@0+ (1,0) [0|7] "" ADAS_DCU,CGW
+ SG_ FCR_BlindnessBlockFlg : 15|1@0+ (1,0) [0|1] "" ADAS_DCU,CGW
+ SG_ FCR_ValidObjCount : 23|7@0+ (1,0) [0|127] "" ADAS_DCU
+ SG_ FCR_Obj01_TrackID : 31|8@0+ (1,0) [0|255] "" ADAS_DCU
+ SG_ FCR_Obj01_Class : 35|4@0+ (1,0) [0|15] "" ADAS_DCU
+ SG_ FCR_Obj01_DistX : 47|16@0+ (0.02,0) [0|350] "m" ADAS_DCU
+ SG_ FCR_Obj01_DistY : 63|16@0- (0.02,0) [-100|100] "m" ADAS_DCU
+ SG_ FCR_Obj01_HeightZ : 79|8@0- (0.1,0) [-5|15] "m" ADAS_DCU
+ SG_ FCR_Obj01_RelVelX : 87|16@0- (0.02,0) [-120|120] "m/s" ADAS_DCU
+ SG_ FCR_Obj01_RelAccelX : 119|16@0- (0.01,0) [-20|20] "m/s2" ADAS_DCU
+ SG_ FCR_TTC_PrimaryTarget : 143|8@0+ (0.05,0) [0|12.75] "s" ADAS_DCU
+
+BO_ 544 APA_USS_Parking_20ms: 32 APA_USS
+ SG_ APA_Checksum : 7|8@0+ (1,0) [0|255] "" ADAS_DCU,CGW
+ SG_ APA_RollingCnt : 11|4@0+ (1,0) [0|15] "" ADAS_DCU,CGW
+ SG_ APA_SystemSts : 15|4@0+ (1,0) [0|15] "" ADAS_DCU,CGW
+ SG_ APA_MEB_LowSpdBrakeTrig : 23|1@0+ (1,0) [0|1] "" CGW
+ SG_ APA_GearReq : 26|3@0+ (1,0) [0|7] "" CGW
+ SG_ APA_EPB_Req : 28|2@0+ (1,0) [0|3] "" CGW
+ SG_ APA_SteerCtrlActive : 29|1@0+ (1,0) [0|1] "" CGW
+ SG_ APA_FoldMirrorReq : 31|2@0+ (1,0) [0|3] "" CGW
+ SG_ APA_StopDistRemain : 39|16@0+ (0.01,0) [0|50] "m" CGW
+ SG_ APA_TargetSteerWhlAng : 63|16@0- (0.1,0) [-900|900] "deg" CGW
+ SG_ APA_ParkProgressPct : 79|8@0+ (1,0) [0|100] "%" CGW
+ SG_ USS_Dist_FL_Corner : 87|8@0+ (2,0) [0|510] "cm" ADAS_DCU,CGW
+ SG_ USS_Dist_FL_Mid : 95|8@0+ (2,0) [0|510] "cm" ADAS_DCU,CGW
+ SG_ USS_Dist_FR_Mid : 103|8@0+ (2,0) [0|510] "cm" ADAS_DCU,CGW
+ SG_ USS_Dist_FR_Corner : 111|8@0+ (2,0) [0|510] "cm" ADAS_DCU,CGW
+ SG_ USS_Dist_RL_Mid : 127|8@0+ (2,0) [0|510] "cm" ADAS_DCU,CGW
+ SG_ USS_Dist_RR_Mid : 135|8@0+ (2,0) [0|510] "cm" ADAS_DCU,CGW
+
+BO_ 2015 UDS_ADAS_FuncReq: 64 CGW
+ SG_ UDS_ADAS_FuncData : 7|64@0+ (1,0) [0|0] "" ADAS_DCU,FCR_RADAR,APA_USS
+
+BO_ 1840 UDS_PhysReq_ADAS: 64 CGW
+ SG_ UDS_Req_ADAS : 7|64@0+ (1,0) [0|0] "" ADAS_DCU
+
+BO_ 1848 UDS_PhysResp_ADAS: 64 ADAS_DCU
+ SG_ UDS_Resp_ADAS : 7|64@0+ (1,0) [0|0] "" CGW
+
+BO_ 1842 UDS_PhysReq_APA: 64 CGW
+ SG_ UDS_Req_APA : 7|64@0+ (1,0) [0|0] "" APA_USS
+
+BO_ 1850 UDS_PhysResp_APA: 64 APA_USS
+ SG_ UDS_Resp_APA : 7|64@0+ (1,0) [0|0] "" CGW
+
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "DBName" STRING ;
+BA_DEF_  "Baudrate" INT 0 1000000;
+BA_DEF_  "BaudrateCANFD" INT 0 8000000;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_DEF_  "BusType" "CAN FD";
+BA_DEF_DEF_  "DBName" "ADAS_CANFD";
+BA_DEF_DEF_  "Baudrate" 500000;
+BA_DEF_DEF_  "BaudrateCANFD" 2000000;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "VFrameFormat" "StandardCAN_FD";
+
+BA_ "DBName" "ADAS_CANFD";
+BA_ "GenMsgCycleTime" BO_ 98 100;
+BA_ "GenMsgCycleTime" BO_ 136 10;
+BA_ "GenMsgCycleTime" BO_ 306 10;
+BA_ "GenMsgCycleTime" BO_ 150 50;
+BA_ "GenMsgCycleTime" BO_ 512 20;
+BA_ "GenMsgCycleTime" BO_ 514 50;
+BA_ "GenMsgCycleTime" BO_ 528 20;
+BA_ "GenMsgCycleTime" BO_ 544 20;
+
+VAL_ 512 ADAS_LongCtrlModeReq 4 "AEB_FullBrake" 3 "Stop_Hold" 2 "Active_Ctrl" 1 "Standby" 0 "No_Req" ;
+VAL_ 514 ADAS_NOA_NaviPilotSts 6 "MRM_Stop" 5 "Takeover_Red" 4 "City_NOA" 3 "Highway_NOA" 2 "LCC_Degraded" 1 "Ready" 0 "Off" ;
+VAL_ 514 ADAS_ADS_BlueLightReq 1 "ADS_BlueLamp_On" 0 "Off" ;
+VAL_ 544 APA_SystemSts 6 "Completed" 4 "HPA_Cruising" 3 "RPA_RemoteAct" 2 "APA_InCarAct" 1 "Searching" 0 "Off" ;

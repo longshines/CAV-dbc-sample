@@ -1,0 +1,243 @@
+VERSION "2.0_PT_CANFD_SubNetwork"
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIG_VALTYPE_VAL_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: CGW VCU BMS MCU_F MCU_R OBC_DCDC TMS
+
+BO_ 80 CGW_PT_NM_Frame: 8 CGW
+ SG_ CGW_NM_SourceNodeID : 7|8@0+ (1,0) [0|255] "" VCU,BMS,MCU_F,MCU_R,OBC_DCDC,TMS
+ SG_ CGW_NM_RepeatMsgReq : 8|1@0+ (1,0) [0|1] "" VCU,BMS,MCU_F,MCU_R,OBC_DCDC,TMS
+ SG_ CGW_NM_ActiveWakeup : 12|1@0+ (1,0) [0|1] "" VCU,BMS,OBC_DCDC,TMS
+ SG_ CGW_WakeupReason : 23|8@0+ (1,0) [0|255] "" VCU,BMS,OBC_DCDC,TMS
+ SG_ CGW_PN_PowertrainCluster : 24|1@0+ (1,0) [0|1] "" VCU,BMS,MCU_F,MCU_R,OBC_DCDC,TMS
+
+BO_ 96 CGW_SysMode_Time_100ms: 16 CGW
+ SG_ CGW_Sync_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,BMS,TMS
+ SG_ CGW_Sync_AliveCnt : 11|4@0+ (1,0) [0|15] "" VCU,BMS,TMS
+ SG_ CGW_VehPowerMode : 14|3@0+ (1,0) [0|7] "" VCU,BMS,MCU_F,MCU_R,OBC_DCDC,TMS
+ SG_ CGW_OTA_GlobalSts : 22|3@0+ (1,0) [0|7] "" VCU,BMS,MCU_F,MCU_R,OBC_DCDC,TMS
+ SG_ CGW_UnixTimestamp_Sec : 31|32@0+ (1,0) [0|4294967295] "s" VCU,BMS
+ SG_ CGW_TotalOdometer : 79|24@0+ (0.1,0) [0|1677721.5] "km" VCU,BMS
+ SG_ CGW_AmbientTemp_Filtered : 103|8@0+ (0.5,-40) [-40|87.5] "degC" VCU,BMS,TMS
+
+BO_ 130 CGW_Routed_FastCtrl_10ms: 32 CGW
+ SG_ CGW_Fast_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,BMS,MCU_F,MCU_R
+ SG_ CGW_Fast_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,BMS,MCU_F,MCU_R
+ SG_ GW_SRS_CrashOutputSts : 14|3@0+ (1,0) [0|7] "" VCU,BMS,MCU_F,MCU_R
+ SG_ GW_SRS_HV_PyroFuseCutReq : 15|1@0+ (1,0) [0|1] "" VCU,BMS,MCU_F,MCU_R
+ SG_ GW_ESP_VehSpeedValid : 16|1@0+ (1,0) [0|1] "" VCU,BMS
+ SG_ GW_ESP_ABS_Active : 17|1@0+ (1,0) [0|1] "" VCU,MCU_F,MCU_R
+ SG_ GW_ESP_TCS_VDC_Active : 18|1@0+ (1,0) [0|1] "" VCU,MCU_F,MCU_R
+ SG_ GW_ESP_AEB_DecelActive : 19|1@0+ (1,0) [0|1] "" VCU
+ SG_ GW_ADAS_LongCtrlModeReq : 22|3@0+ (1,0) [0|7] "" VCU
+ SG_ GW_ADAS_TargetGearReq : 26|3@0+ (1,0) [0|7] "" VCU
+ SG_ GW_APA_GearReq : 29|3@0+ (1,0) [0|7] "" VCU
+ SG_ GW_ESP_VehSpeed : 39|16@0+ (0.01,0) [0|350] "km/h" VCU,BMS,TMS
+ SG_ GW_ESP_ReqRegenWheelTrq : 55|16@0- (1,0) [-15000|0] "Nm" VCU
+ SG_ GW_ESP_RoadSlopeEst : 71|16@0- (0.1,0) [-45|45] "%" VCU
+ SG_ GW_ESP_SurfaceMuEst : 87|8@0+ (0.01,0) [0|1.2] "" VCU,MCU_F,MCU_R
+ SG_ GW_ADAS_TargetLongAccel : 95|16@0- (0.01,0) [-15|10] "m/s2" VCU
+ SG_ GW_ADAS_TargetWheelTrqReq : 111|16@0- (1,0) [-10000|10000] "Nm" VCU
+ SG_ GW_EPS_SteerWheelAngle : 127|16@0- (0.1,0) [-900|900] "deg" VCU
+
+BO_ 146 CGW_Routed_CabinBody_50ms: 16 CGW
+ SG_ GW_BCM_DriverDoorAjar : 0|1@0+ (1,0) [0|1] "" VCU
+ SG_ GW_BCM_ChgCapSts_AC : 2|2@0+ (1,0) [0|3] "" VCU,BMS
+ SG_ GW_BCM_ChgCapSts_DC : 4|2@0+ (1,0) [0|3] "" VCU,BMS
+ SG_ GW_PEPS_ImmobilizerAuth : 6|2@0+ (1,0) [0|3] "" VCU
+ SG_ GW_HVAC_AC_CompReq : 7|1@0+ (1,0) [0|1] "" VCU,TMS
+ SG_ GW_IVI_DriveModeSetReq : 11|4@0+ (1,0) [0|15] "" VCU,TMS
+ SG_ GW_IVI_RegenLevelSetReq : 13|2@0+ (1,0) [0|3] "" VCU
+ SG_ GW_IVI_OnePedalSwitchReq : 15|2@0+ (1,0) [0|3] "" VCU
+ SG_ GW_IVI_V2L_DischgSwitch : 17|2@0+ (1,0) [0|3] "" VCU,BMS,OBC_DCDC
+ SG_ GW_IVI_NavDestIsSuperChg : 18|1@0+ (1,0) [0|1] "" VCU,BMS,TMS
+ SG_ GW_TBOX_RemoteChgCmd : 20|2@0+ (1,0) [0|3] "" VCU,BMS,OBC_DCDC
+ SG_ GW_TBOX_RemoteBattHeatCmd : 22|2@0+ (1,0) [0|3] "" VCU,BMS,TMS
+ SG_ GW_IVI_ChgTargetSOC_Req : 31|8@0+ (1,0) [0|100] "%" BMS
+ SG_ GW_HVAC_InCarTemp : 39|8@0+ (0.5,-40) [-40|87.5] "degC" VCU,TMS
+ SG_ GW_BCM_12V_BattVolt : 47|8@0+ (0.1,0) [0|25.5] "V" VCU,OBC_DCDC
+
+BO_ 256 VCU_TorqueCtrl_10ms: 24 VCU
+ SG_ VCU_Tq_Checksum : 7|8@0+ (1,0) [0|255] "" MCU_F,MCU_R,BMS,CGW
+ SG_ VCU_Tq_RollingCnt : 11|4@0+ (1,0) [0|15] "" MCU_F,MCU_R,BMS,CGW
+ SG_ VCU_PTReadySts : 13|2@0+ (1,0) [0|3] "" MCU_F,MCU_R,BMS,CGW
+ SG_ VCU_HVStateMachine : 19|4@0+ (1,0) [0|15] "" BMS,MCU_F,MCU_R,OBC_DCDC,TMS,CGW
+ SG_ VCU_FrontMtrModeReq : 22|3@0+ (1,0) [0|7] "" MCU_F
+ SG_ VCU_RearMtrModeReq : 26|3@0+ (1,0) [0|7] "" MCU_R
+ SG_ VCU_FrontMtrTrqReq : 39|16@0- (0.1,0) [-1000|1000] "Nm" MCU_F
+ SG_ VCU_RearMtrTrqReq : 55|16@0- (0.1,0) [-1000|1000] "Nm" MCU_R
+ SG_ VCU_ActWheelTrqTotal : 103|16@0- (1,0) [-15000|15000] "Nm" CGW
+ SG_ VCU_MaxAvailWheelTrq : 119|16@0+ (1,0) [0|15000] "Nm" CGW
+ SG_ VCU_MinAvailRegenWheelTrq : 135|16@0- (1,0) [-15000|0] "Nm" CGW
+ SG_ VCU_RegenTorqueCutReq_ESP : 144|1@0+ (1,0) [0|1] "" MCU_F,MCU_R
+ SG_ VCU_AllowedPowerDischarge : 159|16@0+ (0.1,0) [0|1000] "kW" MCU_F,MCU_R
+ SG_ VCU_AllowedPowerRegen : 175|16@0+ (0.1,0) [0|1000] "kW" MCU_F,MCU_R,CGW
+
+BO_ 258 VCU_DriverInput_Gear_10ms: 16 VCU
+ SG_ VCU_Drv_Checksum : 7|8@0+ (1,0) [0|255] "" CGW
+ SG_ VCU_Drv_RollingCnt : 11|4@0+ (1,0) [0|15] "" CGW
+ SG_ VCU_ActGearPos : 14|3@0+ (1,0) [0|7] "" MCU_F,MCU_R,CGW
+ SG_ VCU_ParkLockSts : 20|2@0+ (1,0) [0|3] "" CGW
+ SG_ VCU_BrakePedalPressed : 21|1@0+ (1,0) [0|1] "" CGW
+ SG_ VCU_AccelPedalOverride : 23|1@0+ (1,0) [0|1] "" CGW
+ SG_ VCU_RawAccelPedalPos : 31|8@0+ (0.4,0) [0|100] "%" CGW
+ SG_ VCU_OnePedalModeAct : 41|1@0+ (1,0) [0|1] "" CGW
+ SG_ VCU_BrakeLightReq_Regen : 42|1@0+ (1,0) [0|1] "" CGW
+ SG_ VCU_DriveModeAct : 46|4@0+ (1,0) [0|15] "" TMS,CGW
+ SG_ VCU_RegenLevelAct : 49|2@0+ (1,0) [0|3] "" CGW
+ SG_ VCU_ADAS_LongCtrlAuth : 52|2@0+ (1,0) [0|3] "" CGW
+ SG_ VCU_CLTC_RemainRange : 95|16@0+ (1,0) [0|1500] "km" CGW
+ SG_ VCU_Dynamic_RemainRange : 111|16@0+ (1,0) [0|1500] "km" CGW
+
+BO_ 272 MCU_F_Feedback_10ms: 24 MCU_F
+ SG_ MCUF_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,CGW
+ SG_ MCUF_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,CGW
+ SG_ MCUF_WorkModeSts : 14|3@0+ (1,0) [0|7] "" VCU,CGW
+ SG_ MCUF_FaultSeverity : 17|2@0+ (1,0) [0|3] "" VCU,CGW
+ SG_ MCUF_ActiveDischargeSts : 19|2@0+ (1,0) [0|3] "" VCU,BMS
+ SG_ MCUF_ActSpeed : 31|16@0- (1,0) [-25000|25000] "rpm" VCU,CGW
+ SG_ MCUF_ActTorque : 47|16@0- (0.1,0) [-1000|1000] "Nm" VCU,CGW
+ SG_ MCUF_MaxAvailPosTrq : 63|16@0+ (0.1,0) [0|1000] "Nm" VCU
+ SG_ MCUF_MinAvailNegTrq : 79|16@0- (0.1,0) [-1000|0] "Nm" VCU
+ SG_ MCUF_DcBusVoltage : 95|16@0+ (0.1,0) [0|1200] "V" VCU,BMS
+ SG_ MCUF_DcBusCurrent : 111|16@0- (0.1,0) [-1000|1000] "A" VCU,BMS
+ SG_ MCUF_StatorTemp : 143|8@0+ (1,-40) [-40|215] "degC" VCU,TMS,CGW
+ SG_ MCUF_SiC_IGBT_Temp : 159|8@0+ (1,-40) [-40|215] "degC" VCU,TMS
+
+BO_ 274 MCU_R_Feedback_10ms: 24 MCU_R
+ SG_ MCUR_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,CGW
+ SG_ MCUR_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,CGW
+ SG_ MCUR_WorkModeSts : 14|3@0+ (1,0) [0|7] "" VCU,CGW
+ SG_ MCUR_FaultSeverity : 17|2@0+ (1,0) [0|3] "" VCU,CGW
+ SG_ MCUR_ActiveDischargeSts : 19|2@0+ (1,0) [0|3] "" VCU,BMS
+ SG_ MCUR_ActSpeed : 31|16@0- (1,0) [-25000|25000] "rpm" VCU,CGW
+ SG_ MCUR_ActTorque : 47|16@0- (0.1,0) [-1000|1000] "Nm" VCU,CGW
+ SG_ MCUR_MaxAvailPosTrq : 63|16@0+ (0.1,0) [0|1000] "Nm" VCU
+ SG_ MCUR_MinAvailNegTrq : 79|16@0- (0.1,0) [-1000|0] "Nm" VCU
+ SG_ MCUR_DcBusVoltage : 95|16@0+ (0.1,0) [0|1200] "V" VCU,BMS
+ SG_ MCUR_DcBusCurrent : 111|16@0- (0.1,0) [-1000|1000] "A" VCU,BMS
+ SG_ MCUR_StatorTemp : 143|8@0+ (1,-40) [-40|215] "degC" VCU,TMS,CGW
+ SG_ MCUR_SiC_IGBT_Temp : 159|8@0+ (1,-40) [-40|215] "degC" VCU,TMS
+
+BO_ 384 BMS_HV_PowerState_20ms: 32 BMS
+ SG_ BMS_Pwr_Checksum : 7|8@0+ (1,0) [0|255] "" VCU,MCU_F,MCU_R,OBC_DCDC,CGW
+ SG_ BMS_Pwr_RollingCnt : 11|4@0+ (1,0) [0|15] "" VCU,MCU_F,MCU_R,OBC_DCDC,CGW
+ SG_ BMS_MainPosRelaySts : 13|2@0+ (1,0) [0|3] "" VCU,CGW
+ SG_ BMS_MainNegRelaySts : 15|2@0+ (1,0) [0|3] "" VCU,CGW
+ SG_ BMS_ThermalRunawayWarn : 23|2@0+ (1,0) [0|3] "" VCU,CGW
+ SG_ BMS_IsolationWarnLevel : 26|2@0+ (1,0) [0|3] "" VCU,CGW
+ SG_ BMS_FaultSeverity : 30|3@0+ (1,0) [0|7] "" VCU,CGW
+ SG_ BMS_HV_LoopClosed : 31|1@0+ (1,0) [0|1] "" VCU,MCU_F,MCU_R
+ SG_ BMS_PackVolt_Internal : 39|16@0+ (0.1,0) [0|1200] "V" VCU,MCU_F,MCU_R,OBC_DCDC,CGW
+ SG_ BMS_PackCurrent : 71|16@0- (0.1,0) [-1500|1500] "A" VCU,MCU_F,MCU_R,CGW
+ SG_ BMS_SOC_Display : 87|8@0+ (0.4,0) [0|100] "%" VCU,CGW
+ SG_ BMS_SOH : 111|8@0+ (0.5,0) [0|100] "%" VCU,CGW
+ SG_ BMS_MaxDischgPower_10s : 135|16@0+ (0.1,0) [0|1200] "kW" VCU
+ SG_ BMS_MaxRegenPower_10s : 167|16@0+ (0.1,0) [0|1200] "kW" VCU,CGW
+
+BO_ 386 BMS_Thermal_Chg_100ms: 24 BMS
+ SG_ BMS_ThermalReqMode : 7|3@0+ (1,0) [0|7] "" VCU,TMS
+ SG_ BMS_ChargingState : 11|4@0+ (1,0) [0|15] "" VCU,OBC_DCDC,CGW
+ SG_ BMS_MaxCellVolt : 23|16@0+ (0.001,0) [0|6] "V" VCU,CGW
+ SG_ BMS_MinCellVolt : 39|16@0+ (0.001,0) [0|6] "V" VCU,CGW
+ SG_ BMS_MaxCellTemp : 55|8@0+ (1,-40) [-40|215] "degC" VCU,TMS,CGW
+ SG_ BMS_MinCellTemp : 63|8@0+ (1,-40) [-40|215] "degC" VCU,TMS,CGW
+ SG_ BMS_TargetThermalPower : 71|16@0- (0.1,0) [-30|30] "kW" VCU,TMS
+ SG_ BMS_ReqChgVoltage : 87|16@0+ (0.1,0) [0|1200] "V" OBC_DCDC,CGW
+ SG_ BMS_ReqChgCurrent : 103|16@0+ (0.1,0) [0|1000] "A" OBC_DCDC,CGW
+ SG_ BMS_RemainChgTime_Min : 119|16@0+ (1,0) [0|1440] "min" CGW
+
+BO_ 608 OBC_DCDC_State_100ms: 16 OBC_DCDC
+ SG_ OBC_WorkMode : 3|4@0+ (1,0) [0|15] "" VCU,BMS,CGW
+ SG_ OBC_CC_PlugSts : 6|3@0+ (1,0) [0|7] "" VCU,BMS,CGW
+ SG_ OBC_ElecLockSts : 15|2@0+ (1,0) [0|3] "" VCU,BMS,CGW
+ SG_ OBC_AC_GridVolt : 23|16@0+ (0.1,0) [0|500] "V" VCU,BMS,CGW
+ SG_ OBC_AC_GridCurr : 39|16@0- (0.1,0) [-100|100] "A" VCU,BMS,CGW
+ SG_ DCDC_WorkSts : 50|3@0+ (1,0) [0|7] "" VCU,BMS,CGW
+ SG_ DCDC_LV_OutputVolt : 63|8@0+ (0.1,0) [0|25.5] "V" VCU,CGW
+ SG_ DCDC_LV_OutputCurr : 71|16@0+ (0.1,0) [0|500] "A" VCU,CGW
+
+BO_ 624 TMS_ThermalLoop_100ms: 16 TMS
+ SG_ TMS_HeatPumpWorkMode : 3|4@0+ (1,0) [0|15] "" VCU,BMS,CGW
+ SG_ TMS_OctoValvePosSts : 7|4@0+ (1,0) [0|15] "" VCU,BMS
+ SG_ TMS_CompressorActSpd : 15|16@0+ (1,0) [0|12000] "rpm" VCU,CGW
+ SG_ TMS_WPTC_HeaterPwr : 31|16@0+ (0.01,0) [0|15] "kW" VCU,BMS,CGW
+ SG_ TMS_BattPumpDuty : 47|8@0+ (0.5,0) [0|100] "%" VCU,BMS
+ SG_ TMS_EDrivePumpDuty : 55|8@0+ (0.5,0) [0|100] "%" VCU,MCU_F,MCU_R
+ SG_ TMS_TotalThermalHVPower : 63|16@0+ (0.01,0) [0|30] "kW" VCU,BMS,CGW
+
+BO_ 2015 UDS_PT_FuncReq: 64 CGW
+ SG_ UDS_PT_FuncData : 7|64@0+ (1,0) [0|0] "" VCU,BMS,MCU_F,MCU_R,OBC_DCDC,TMS
+
+BO_ 1808 UDS_PhysReq_VCU: 64 CGW
+ SG_ UDS_Req_VCU : 7|64@0+ (1,0) [0|0] "" VCU
+
+BO_ 1816 UDS_PhysResp_VCU: 64 VCU
+ SG_ UDS_Resp_VCU : 7|64@0+ (1,0) [0|0] "" CGW
+
+BO_ 1809 UDS_PhysReq_BMS: 64 CGW
+ SG_ UDS_Req_BMS : 7|64@0+ (1,0) [0|0] "" BMS
+
+BO_ 1817 UDS_PhysResp_BMS: 64 BMS
+ SG_ UDS_Resp_BMS : 7|64@0+ (1,0) [0|0] "" CGW
+
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "DBName" STRING ;
+BA_DEF_  "Baudrate" INT 0 1000000;
+BA_DEF_  "BaudrateCANFD" INT 0 8000000;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_DEF_  "BusType" "CAN FD";
+BA_DEF_DEF_  "DBName" "PT_CANFD";
+BA_DEF_DEF_  "Baudrate" 500000;
+BA_DEF_DEF_  "BaudrateCANFD" 2000000;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "VFrameFormat" "StandardCAN_FD";
+
+BA_ "DBName" "PT_CANFD";
+BA_ "GenMsgCycleTime" BO_ 96 100;
+BA_ "GenMsgCycleTime" BO_ 130 10;
+BA_ "GenMsgCycleTime" BO_ 146 50;
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 258 10;
+BA_ "GenMsgCycleTime" BO_ 272 10;
+BA_ "GenMsgCycleTime" BO_ 274 10;
+BA_ "GenMsgCycleTime" BO_ 384 20;
+BA_ "GenMsgCycleTime" BO_ 386 100;
+BA_ "GenMsgCycleTime" BO_ 608 100;
+BA_ "GenMsgCycleTime" BO_ 624 100;
+
+VAL_ 256 VCU_PTReadySts 3 "PT_Fault" 2 "HV_Ready" 1 "Initializing" 0 "Off" ;
+VAL_ 258 VCU_ActGearPos 7 "Fault" 4 "D" 3 "N" 2 "R" 1 "P" 0 "Init" ;
+VAL_ 384 BMS_ThermalRunawayWarn 3 "Lv3_Evacuate" 2 "Lv2_Smoke" 1 "Lv1_TempAlert" 0 "Safe" ;
+VAL_ 386 BMS_ChargingState 6 "V2L_Dischg" 5 "Complete" 4 "DC_SuperChg" 3 "AC_SlowChg" 1 "Plugged" 0 "Idle" ;

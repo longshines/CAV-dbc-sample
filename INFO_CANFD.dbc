@@ -1,0 +1,248 @@
+VERSION "2.0_INFO_CANFD_SubNetwork"
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIG_VALTYPE_VAL_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: CGW IVI_CDC TBOX HUD HVAC
+
+BO_ 84 CGW_INFO_NM_Frame: 8 CGW
+ SG_ CGW_NM_SourceNodeID : 7|8@0+ (1,0) [0|255] "" IVI_CDC,TBOX,HUD,HVAC
+ SG_ CGW_NM_RepeatMsgReq : 8|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX,HUD,HVAC
+ SG_ CGW_NM_ActiveWakeup : 12|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX
+ SG_ CGW_WakeupReason : 23|8@0+ (1,0) [0|255] "" IVI_CDC,TBOX
+ SG_ CGW_PN_CabinCluster : 27|1@0+ (1,0) [0|1] "" IVI_CDC,HUD,HVAC
+
+BO_ 100 CGW_INFO_TimeMode_100ms: 16 CGW
+ SG_ CGW_VehPowerMode : 14|3@0+ (1,0) [0|7] "" IVI_CDC,TBOX,HUD,HVAC
+ SG_ CGW_VehUsageMode : 19|4@0+ (1,0) [0|15] "" IVI_CDC,TBOX
+ SG_ CGW_OTA_GlobalSts : 22|3@0+ (1,0) [0|7] "" IVI_CDC,TBOX,HUD,HVAC
+ SG_ CGW_UnixTimestamp_Sec : 31|32@0+ (1,0) [0|4294967295] "s" IVI_CDC,TBOX
+ SG_ CGW_TotalOdometer : 79|24@0+ (0.1,0) [0|1677721.5] "km" IVI_CDC,TBOX
+ SG_ CGW_AmbientTemp_Filtered : 103|8@0+ (0.5,-40) [-40|87.5] "degC" IVI_CDC,HVAC,TBOX
+
+BO_ 140 CGW_Routed_PT_CH_Disp_20ms: 32 CGW
+ SG_ GW_VCU_PTReadySts : 1|2@0+ (1,0) [0|3] "" IVI_CDC,HUD,TBOX
+ SG_ GW_VCU_ActGearPos : 4|3@0+ (1,0) [0|7] "" IVI_CDC,HUD,TBOX
+ SG_ GW_VCU_DriveModeAct : 11|4@0+ (1,0) [0|15] "" IVI_CDC,HUD
+ SG_ GW_VCU_RegenLevelAct : 13|2@0+ (1,0) [0|3] "" IVI_CDC,HUD
+ SG_ GW_VCU_OnePedalModeAct : 14|1@0+ (1,0) [0|1] "" IVI_CDC
+ SG_ GW_ESP_ABS_TCS_VDC_Act : 15|1@0+ (1,0) [0|1] "" IVI_CDC,HUD
+ SG_ GW_ESP_AVH_AutoHoldSts : 17|2@0+ (1,0) [0|3] "" IVI_CDC,HUD
+ SG_ GW_EPB_ParkBrakeSts : 20|3@0+ (1,0) [0|7] "" IVI_CDC,HUD
+ SG_ GW_EPS_HandsOffWarn : 22|2@0+ (1,0) [0|3] "" IVI_CDC,HUD
+ SG_ GW_RWS_CrabWalkModeAct : 23|1@0+ (1,0) [0|1] "" IVI_CDC
+ SG_ GW_SUSP_ActualHeightLvl : 26|3@0+ (1,0) [0|7] "" IVI_CDC
+ SG_ GW_BMS_ThermalRunaway : 28|2@0+ (1,0) [0|3] "" IVI_CDC,HUD,TBOX
+ SG_ GW_BMS_ChargingState : 35|4@0+ (1,0) [0|15] "" IVI_CDC,HUD,TBOX
+ SG_ GW_ESP_VehSpeed : 47|16@0+ (0.01,0) [0|350] "km/h" IVI_CDC,HUD,TBOX
+ SG_ GW_BMS_SOC_Display : 63|8@0+ (0.4,0) [0|100] "%" IVI_CDC,HUD,TBOX
+ SG_ GW_VCU_CLTC_RemainRange : 71|16@0+ (1,0) [0|1500] "km" IVI_CDC,HUD,TBOX
+ SG_ GW_VCU_Dyn_RemainRange : 87|16@0+ (1,0) [0|1500] "km" IVI_CDC,HUD
+ SG_ GW_BMS_PackVolt : 103|16@0+ (0.1,0) [0|1200] "V" IVI_CDC,TBOX
+ SG_ GW_BMS_PackCurrent : 119|16@0- (0.1,0) [-1500|1500] "A" IVI_CDC,TBOX
+ SG_ GW_BMS_RemainChgTimeMin : 135|16@0+ (1,0) [0|1440] "min" IVI_CDC,HUD,TBOX
+ SG_ GW_EPS_SteerWheelAngle : 151|16@0- (0.1,0) [-900|900] "deg" IVI_CDC
+
+BO_ 514 CGW_Direct_ADAS_HMI_50ms: 32 CGW
+ SG_ ADAS_HMI_Checksum : 7|8@0+ (1,0) [0|255] "" IVI_CDC,HUD,TBOX
+ SG_ ADAS_HMI_RollingCnt : 11|4@0+ (1,0) [0|15] "" IVI_CDC,HUD,TBOX
+ SG_ ADAS_ACC_WorkSts : 14|3@0+ (1,0) [0|7] "" IVI_CDC,HUD,TBOX
+ SG_ ADAS_LCC_PilotSts : 18|3@0+ (1,0) [0|7] "" IVI_CDC,HUD,TBOX
+ SG_ ADAS_NOA_NaviPilotSts : 22|4@0+ (1,0) [0|15] "" IVI_CDC,HUD,TBOX
+ SG_ ADAS_ALC_AutoLaneChgSts : 30|4@0+ (1,0) [0|15] "" IVI_CDC,HUD
+ SG_ ADAS_TakeoverReqLevel : 34|3@0+ (1,0) [0|7] "" IVI_CDC,HUD,TBOX
+ SG_ ADAS_FCW_WarnLevel : 41|2@0+ (1,0) [0|3] "" IVI_CDC,HUD
+ SG_ ADAS_BSD_LeftWarn : 47|2@0+ (1,0) [0|3] "" IVI_CDC,HUD
+ SG_ ADAS_BSD_RightWarn : 49|2@0+ (1,0) [0|3] "" IVI_CDC,HUD
+ SG_ ADAS_TrafficLightColor : 59|3@0+ (1,0) [0|7] "" IVI_CDC,HUD
+ SG_ ADAS_ACC_SetSpeed : 71|8@0+ (1,0) [0|250] "km/h" IVI_CDC,HUD
+ SG_ ADAS_TSR_SpeedLimitVal : 87|8@0+ (1,0) [0|250] "km/h" IVI_CDC,HUD
+ SG_ ADAS_CIPV_ObjType : 99|4@0+ (1,0) [0|15] "" IVI_CDC,HUD
+ SG_ ADAS_CIPV_LongDist : 111|16@0+ (0.05,0) [0|300] "m" IVI_CDC,HUD
+ SG_ ADAS_CIPV_LatDist : 127|16@0- (0.05,0) [-50|50] "m" IVI_CDC,HUD
+ SG_ ADAS_LaneCurvature_C2 : 159|16@0- (0.00001,0) [-0.1|0.1] "1/m" IVI_CDC,HUD
+ SG_ ADAS_NOA_RemainDistToAct : 191|16@0+ (1,0) [0|10000] "m" IVI_CDC,HUD
+
+BO_ 154 CGW_Routed_BodySafety_50ms: 24 CGW
+ SG_ GW_BCM_CentralLockSts : 1|2@0+ (1,0) [0|3] "" IVI_CDC,TBOX
+ SG_ GW_BCM_DoorAjar_Mask : 7|6@0+ (1,0) [0|63] "" IVI_CDC,HUD,TBOX
+ SG_ GW_BCM_TurnLight_L : 8|1@0+ (1,0) [0|1] "" IVI_CDC,HUD
+ SG_ GW_BCM_TurnLight_R : 9|1@0+ (1,0) [0|1] "" IVI_CDC,HUD
+ SG_ GW_BCM_LowBeamSts : 10|1@0+ (1,0) [0|1] "" IVI_CDC,HUD,TBOX
+ SG_ GW_BCM_HighBeamSts : 11|1@0+ (1,0) [0|1] "" IVI_CDC,HUD,TBOX
+ SG_ GW_BCM_SentryAlarmTrig : 12|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX
+ SG_ GW_SRS_CrashECallTrig : 13|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX
+ SG_ GW_SRS_DriverBeltBuckle : 15|2@0+ (1,0) [0|3] "" IVI_CDC,HUD
+ SG_ GW_PEPS_ActiveUserID : 20|5@0+ (1,0) [0|31] "" IVI_CDC,HUD,HVAC,TBOX
+ SG_ GW_APA_SystemSts : 27|4@0+ (1,0) [0|15] "" IVI_CDC,HUD,TBOX
+ SG_ GW_TPMS_Press_FL : 39|8@0+ (2.5,0) [0|637.5] "kPa" IVI_CDC,HUD,TBOX
+ SG_ GW_TPMS_Press_FR : 47|8@0+ (2.5,0) [0|637.5] "kPa" IVI_CDC,HUD,TBOX
+ SG_ GW_TPMS_Press_RL : 55|8@0+ (2.5,0) [0|637.5] "kPa" IVI_CDC,HUD,TBOX
+ SG_ GW_TPMS_Press_RR : 63|8@0+ (2.5,0) [0|637.5] "kPa" IVI_CDC,HUD,TBOX
+ SG_ GW_BCM_WinPos_FL : 71|8@0+ (0.5,0) [0|100] "%" IVI_CDC,HVAC,TBOX
+ SG_ GW_BCM_12V_BattSOC : 79|8@0+ (0.5,0) [0|100] "%" IVI_CDC,TBOX
+ SG_ GW_BCM_SolarIrrad_L : 87|16@0+ (1,0) [0|1500] "W/m2" IVI_CDC,HUD,HVAC
+
+BO_ 768 IVI_VehSetting_Ctrl_50ms: 32 IVI_CDC
+ SG_ IVI_Ctrl_Checksum : 7|8@0+ (1,0) [0|255] "" HUD,HVAC,CGW
+ SG_ IVI_Ctrl_RollingCnt : 11|4@0+ (1,0) [0|15] "" HUD,HVAC,CGW
+ SG_ IVI_DriveModeSetReq : 15|4@0+ (1,0) [0|15] "" CGW
+ SG_ IVI_RegenLevelSetReq : 17|2@0+ (1,0) [0|3] "" CGW
+ SG_ IVI_OnePedalSwitchReq : 19|2@0+ (1,0) [0|3] "" CGW
+ SG_ IVI_ESP_OffSwitchReq : 23|2@0+ (1,0) [0|3] "" CGW
+ SG_ IVI_AVH_SwitchReq : 25|2@0+ (1,0) [0|3] "" CGW
+ SG_ IVI_HDC_SwitchReq : 27|2@0+ (1,0) [0|3] "" CGW
+ SG_ IVI_EPS_FeelSetReq : 29|2@0+ (1,0) [0|3] "" CGW
+ SG_ IVI_RWS_CrabWalkReq : 31|2@0+ (1,0) [0|3] "" CGW
+ SG_ IVI_SuspHeightSetReq : 34|3@0+ (1,0) [0|7] "" CGW
+ SG_ IVI_SuspDampSetReq : 36|2@0+ (1,0) [0|3] "" CGW
+ SG_ IVI_SpoilerModeSetReq : 41|3@0+ (1,0) [0|7] "" CGW
+ SG_ IVI_NOA_EnableSwitchReq : 43|2@0+ (1,0) [0|3] "" CGW
+ SG_ IVI_APA_SlotSelectID : 55|8@0+ (1,0) [0|255] "" CGW
+ SG_ IVI_APA_FuncCmd : 59|4@0+ (1,0) [0|15] "" CGW
+ SG_ IVI_SentryModeSwitchReq : 61|2@0+ (1,0) [0|3] "" TBOX,CGW
+ SG_ IVI_CampPetNapSceneMode : 66|3@0+ (1,0) [0|7] "" HVAC,TBOX,CGW
+ SG_ IVI_V2L_DischargeSwitch : 68|2@0+ (1,0) [0|3] "" CGW
+ SG_ IVI_ChgTargetSOC_Req : 79|8@0+ (1,0) [0|100] "%" TBOX,CGW
+ SG_ IVI_ChgPortCapCtrlReq : 82|3@0+ (1,0) [0|7] "" CGW
+ SG_ IVI_CentralLockCtrlReq : 84|2@0+ (1,0) [0|3] "" CGW
+ SG_ IVI_TrunkCtrlReq : 86|2@0+ (1,0) [0|3] "" CGW
+ SG_ IVI_WinPosReq_All : 95|8@0+ (1,0) [0|100] "%" CGW
+ SG_ IVI_EC_RoofDimReq : 103|8@0+ (1,0) [0|100] "%" CGW
+ SG_ IVI_AmbientLightColorReq : 111|8@0+ (1,0) [0|255] "" CGW
+ SG_ IVI_AmbientLightBrightReq : 119|8@0+ (1,0) [0|100] "%" CGW
+ SG_ IVI_DMS_FatigueLevel : 122|3@0+ (1,0) [0|7] "" HUD,TBOX,CGW
+ SG_ IVI_OMS_ChildLeftWarn : 133|2@0+ (1,0) [0|3] "" HVAC,TBOX,CGW
+ SG_ IVI_HVAC_PowerSwitchReq : 135|2@0+ (1,0) [0|3] "" HVAC
+ SG_ IVI_HVAC_TempSet_FL : 143|8@0+ (0.5,16) [16|32] "degC" HVAC
+ SG_ IVI_HVAC_TempSet_FR : 151|8@0+ (0.5,16) [16|32] "degC" HVAC
+ SG_ IVI_SeatHeatVentReq_FL : 167|4@0- (1,0) [-3|3] "" CGW
+ SG_ IVI_HUD_SwitchReq : 173|2@0+ (1,0) [0|3] "" HUD
+ SG_ IVI_HUD_HeightSetReq : 183|8@0+ (1,0) [0|100] "%" HUD
+
+BO_ 770 IVI_Navi_MapHorizon_100ms: 24 IVI_CDC
+ SG_ IVI_Nav_Checksum : 7|8@0+ (1,0) [0|255] "" HUD,CGW
+ SG_ IVI_Nav_RollingCnt : 11|4@0+ (1,0) [0|15] "" HUD,CGW
+ SG_ IVI_NaviActiveSts : 13|2@0+ (1,0) [0|3] "" HUD,CGW
+ SG_ IVI_NavRoadClass : 18|3@0+ (1,0) [0|7] "" CGW
+ SG_ IVI_NavTunnelAheadFlg : 19|1@0+ (1,0) [0|1] "" HVAC,CGW
+ SG_ IVI_NavDestIsSuperChg : 21|1@0+ (1,0) [0|1] "" CGW
+ SG_ IVI_NavTurnIconType : 31|5@0+ (1,0) [0|31] "" HUD,CGW
+ SG_ IVI_NavNextTurnDist : 47|16@0+ (1,0) [0|65535] "m" HUD,CGW
+ SG_ IVI_NavRemainTotalDist : 63|24@0+ (0.1,0) [0|1677721.5] "km" HUD,CGW
+ SG_ IVI_NavDestEstArriveSOC : 111|8@0+ (0.5,0) [0|100] "%" HUD,CGW
+ SG_ IVI_NavCurrRoadSpdLimit : 119|8@0+ (1,0) [0|250] "km/h" HUD,CGW
+
+BO_ 800 TBOX_Telematics_GNSS_100ms: 32 TBOX
+ SG_ TBOX_Checksum : 7|8@0+ (1,0) [0|255] "" IVI_CDC,HVAC,CGW
+ SG_ TBOX_RollingCnt : 11|4@0+ (1,0) [0|15] "" IVI_CDC,HVAC,CGW
+ SG_ TBOX_5G_NetSignalBar : 14|3@0+ (1,0) [0|7] "" IVI_CDC
+ SG_ TBOX_5G_ConnSts : 16|2@0+ (1,0) [0|3] "" IVI_CDC,CGW
+ SG_ TBOX_GNSS_FixQuality : 19|3@0+ (1,0) [0|7] "" IVI_CDC,CGW
+ SG_ TBOX_V2X_ActiveSts : 21|2@0+ (1,0) [0|3] "" IVI_CDC,HUD,CGW
+ SG_ TBOX_ECall_WorkSts : 24|3@0+ (1,0) [0|7] "" IVI_CDC,CGW
+ SG_ TBOX_OTA_DownloadPct : 31|8@0+ (1,0) [0|100] "%" IVI_CDC,CGW
+ SG_ TBOX_RemoteLockCmd : 35|2@0+ (1,0) [0|3] "" CGW
+ SG_ TBOX_RemoteAC_Cmd : 37|2@0+ (1,0) [0|3] "" HVAC,CGW
+ SG_ TBOX_RemoteAC_TargetTemp : 47|8@0+ (0.5,16) [16|32] "degC" HVAC
+ SG_ TBOX_RemoteBattPreHeatCmd : 53|2@0+ (1,0) [0|3] "" CGW
+ SG_ TBOX_RemoteChgStartStopCmd : 55|2@0+ (1,0) [0|3] "" CGW
+ SG_ TBOX_RemoteFlashHornCmd : 57|2@0+ (1,0) [0|3] "" CGW
+ SG_ TBOX_RemoteWinVentCmd : 59|2@0+ (1,0) [0|3] "" CGW
+ SG_ TBOX_GNSS_Longitude : 71|32@0- (0.0000001,0) [-180|180] "deg" IVI_CDC,CGW
+ SG_ TBOX_GNSS_Latitude : 103|32@0- (0.0000001,0) [-90|90] "deg" IVI_CDC,CGW
+ SG_ TBOX_V2X_GLOSA_RecSpd : 167|8@0+ (1,0) [0|150] "km/h" IVI_CDC,HUD,CGW
+ SG_ TBOX_V2X_RedLightRemainSec : 175|8@0+ (1,0) [0|255] "s" IVI_CDC,HUD,CGW
+
+BO_ 816 HUD_AR_DisplaySts_100ms: 16 HUD
+ SG_ HUD_PowerSts : 13|2@0+ (1,0) [0|3] "" IVI_CDC
+ SG_ HUD_DisplayModeAct : 18|3@0+ (1,0) [0|7] "" IVI_CDC
+ SG_ HUD_AR_CalibSts : 21|2@0+ (1,0) [0|3] "" IVI_CDC,CGW
+ SG_ HUD_MirrorHeightPosAct : 31|8@0+ (1,0) [0|100] "%" IVI_CDC
+ SG_ HUD_AutoBrightnessAct : 39|8@0+ (1,0) [0|100] "%" IVI_CDC
+
+BO_ 832 HVAC_CabinClimate_100ms: 24 HVAC
+ SG_ HVAC_SystemPowerSts : 12|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX,CGW
+ SG_ HVAC_AutoModeSts : 13|1@0+ (1,0) [0|1] "" IVI_CDC,TBOX
+ SG_ HVAC_AC_CompReq : 14|1@0+ (1,0) [0|1] "" CGW
+ SG_ HVAC_RecircModeSts : 17|2@0+ (1,0) [0|3] "" IVI_CDC,TBOX
+ SG_ HVAC_BlowerSpdLevelAct : 35|4@0+ (1,0) [0|15] "" IVI_CDC,TBOX
+ SG_ HVAC_SetTempAct_FL : 47|8@0+ (0.5,16) [16|32] "degC" IVI_CDC,TBOX
+ SG_ HVAC_SetTempAct_FR : 55|8@0+ (0.5,16) [16|32] "degC" IVI_CDC,TBOX
+ SG_ HVAC_InCarTemp_Front : 71|8@0+ (0.5,-40) [-40|87.5] "degC" IVI_CDC,TBOX,CGW
+ SG_ HVAC_PM25_InCarVal : 103|16@0+ (1,0) [0|999] "ug/m3" IVI_CDC,TBOX
+ SG_ HVAC_CO2_Concentration : 135|16@0+ (1,0) [0|5000] "ppm" IVI_CDC,TBOX
+ SG_ HVAC_APTC_AirHeaterPwr : 167|16@0+ (0.01,0) [0|10] "kW" CGW
+
+BO_ 2015 UDS_INFO_FuncReq: 64 CGW
+ SG_ UDS_INFO_FuncData : 7|64@0+ (1,0) [0|0] "" IVI_CDC,TBOX,HUD,HVAC
+
+BO_ 1872 UDS_PhysReq_IVI: 64 CGW
+ SG_ UDS_Req_IVI : 7|64@0+ (1,0) [0|0] "" IVI_CDC
+
+BO_ 1880 UDS_PhysResp_IVI: 64 IVI_CDC
+ SG_ UDS_Resp_IVI : 7|64@0+ (1,0) [0|0] "" CGW
+
+BO_ 1873 UDS_PhysReq_TBOX: 64 CGW
+ SG_ UDS_Req_TBOX : 7|64@0+ (1,0) [0|0] "" TBOX
+
+BO_ 1881 UDS_PhysResp_TBOX: 64 TBOX
+ SG_ UDS_Resp_TBOX : 7|64@0+ (1,0) [0|0] "" CGW
+
+BA_DEF_  "BusType" STRING ;
+BA_DEF_  "DBName" STRING ;
+BA_DEF_  "Baudrate" INT 0 1000000;
+BA_DEF_  "BaudrateCANFD" INT 0 8000000;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_DEF_  "BusType" "CAN FD";
+BA_DEF_DEF_  "DBName" "INFO_CANFD";
+BA_DEF_DEF_  "Baudrate" 500000;
+BA_DEF_DEF_  "BaudrateCANFD" 2000000;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "VFrameFormat" "StandardCAN_FD";
+
+BA_ "DBName" "INFO_CANFD";
+BA_ "GenMsgCycleTime" BO_ 100 100;
+BA_ "GenMsgCycleTime" BO_ 140 20;
+BA_ "GenMsgCycleTime" BO_ 514 50;
+BA_ "GenMsgCycleTime" BO_ 154 50;
+BA_ "GenMsgCycleTime" BO_ 768 50;
+BA_ "GenMsgCycleTime" BO_ 770 100;
+BA_ "GenMsgCycleTime" BO_ 800 100;
+BA_ "GenMsgCycleTime" BO_ 816 100;
+BA_ "GenMsgCycleTime" BO_ 832 100;
+
+VAL_ 514 ADAS_NOA_NaviPilotSts 6 "MRM_Stop" 5 "Takeover_Red" 4 "City_NOA" 3 "Highway_NOA" 2 "LCC" 1 "Ready" 0 "Off" ;
+VAL_ 768 IVI_CampPetNapSceneMode 4 "CarWash" 3 "Nap_Mode" 2 "Pet_Mode" 1 "Camp_Mode" 0 "Off" ;
+VAL_ 800 TBOX_GNSS_FixQuality 4 "RTK_Fixed" 3 "RTK_Float" 2 "DGPS" 1 "3D_Fix" 0 "No_Fix" ;
+VAL_ 816 HUD_DisplayModeAct 4 "Snow_HighContrast" 3 "Minimalist" 2 "AR_FullFusion" 1 "Classic" 0 "Off" ;
